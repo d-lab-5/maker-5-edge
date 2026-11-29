@@ -172,6 +172,7 @@ def test_categories_are_guessed_in_two_levels():
     guess = lambda n: _words(n, CATEGORY_WORDS)  # noqa: E731
     assert guess("USB sound card") == "media/audio", "not storage"
     assert guess("SanDisk 16 GB microSD card") == "controllers/storage"
+    assert guess("Example ThinkPad laptop 14 inch") == "controllers/computers"
     assert guess("Raspberry Pi 1 Model B") == "controllers/sbc"
     assert guess("Step-down 12 V to 5 V") == "power/converters"
     assert guess("Optocoupler PC817") == "components/semiconductors"

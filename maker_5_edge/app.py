@@ -41,6 +41,7 @@ from . import migrate as mg
 from . import orders as od
 from . import suppliers as sup
 from . import parts
+from . import pictures as pics
 from . import products as pr
 from . import wokwi
 from . import revisions as rv
@@ -697,6 +698,14 @@ def suppliers_apply():
     """The reviewed preview: expected lines, links and documents. The chat only
     proposes this; the person's click runs it."""
     return run(sup.apply, body().get("preview") or {})
+
+
+@app.post("/api/pictures/add")
+def pictures_add():
+    """A photo of the inbox onto an article or a unit in the cloud. The chat
+    only proposes this; the person's click runs it."""
+    b = body()
+    return run(pics.add, str(b.get("file") or ""), str(b.get("ownerId") or ""), bool(b.get("forget", True)))
 
 
 @app.get("/api/products/<p>/bom")

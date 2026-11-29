@@ -50,7 +50,11 @@ m5:ArticleCategories a skos:ConceptScheme ;
 m5:CategoryControllers a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
     skos:notation "controllers" ;
     skos:prefLabel "Controllers & computers"@en , "Steuerungen & Rechner"@de , "Contrôleurs & ordinateurs"@fr ;
-    skos:narrower m5:CategoryControllersSbc , m5:CategoryControllersMcu , m5:CategoryControllersRadioModules , m5:CategoryControllersStorage , m5:CategoryControllersPhones .
+    skos:narrower m5:CategoryControllersComputers , m5:CategoryControllersSbc , m5:CategoryControllersMcu , m5:CategoryControllersRadioModules , m5:CategoryControllersStorage , m5:CategoryControllersPhones .
+
+m5:CategoryControllersComputers a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryControllers ;
+    skos:notation "controllers/computers" ;
+    skos:prefLabel "PCs & laptops"@en , "PCs & Laptops"@de , "PC & ordinateurs portables"@fr .
 
 m5:CategoryControllersSbc a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryControllers ;
     skos:notation "controllers/sbc" ;

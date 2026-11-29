@@ -422,6 +422,17 @@ def supplier_apply(preview: Dict[str, Any]) -> dict:
 
 
 @server.tool()
+def picture_add(file: str, owner_id: str, what: str = "") -> dict:
+    """Put a photo the person attached (an inbox file of kind image) onto a
+    part in the cloud: an article a-… (what it looks like) or one unit u-…
+    (its rating plate, its state). Find the part with stock(words) first;
+    `what` names it for the person ("Thymio II, unit 2"). Only a photo the
+    person gave: never one fetched from the web. In the chat this is a
+    PROPOSAL the person confirms with a click."""
+    return act(f"picture onto {what or owner_id}", "POST", "/api/pictures/add", {"file": file, "ownerId": owner_id})
+
+
+@server.tool()
 def orders_open() -> list:
     """What was ordered and is expected (ADR-0023): each line's id, title,
     the shop's article number (sku), quantity and how many arrived, what it

@@ -103,3 +103,12 @@ shows it as kind `email` (or `pdf`); `supplier_read(file)` reads it.
 The documents carry the person's address and customer number: they stay in
 the organisation's private storage. Never quote that address or number back
 in the chat.
+
+## 6. Pictures of a part
+
+When the person attaches a photo (inbox kind `image`) and says what it shows,
+find the part with `stock(words)` (for one unit, its serial), then propose
+`picture_add(file, owner_id, what)`: an article `a-…` for what the product
+looks like, a unit `u-…` for this one (its rating plate, its state). Only a
+photo the person gave you; never one from the web, which is someone else's.
+Photos taken at the shelf come over by themselves when the item is checked in.

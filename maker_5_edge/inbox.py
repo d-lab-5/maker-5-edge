@@ -45,7 +45,7 @@ from .edge import knowledge as kn
 
 MAX_BYTES = 64 * 1024 * 1024
 TEXT_LIMIT = 20000               # characters returned per read
-KINDS = ("kicad", "step", "csv", "xlsx", "turtle", "json", "pdf", "email", "text", "unknown")
+KINDS = ("kicad", "step", "csv", "xlsx", "turtle", "json", "pdf", "email", "image", "text", "unknown")
 _ID = re.compile(r"^in-[0-9a-f]{10}$")
 
 
@@ -176,6 +176,8 @@ def extract(path: Path, kind: str) -> str:
         d = suppliers.read(data)
         text = d.pop("text", "")
         return json.dumps(d, ensure_ascii=False, indent=1) + ("\n\n" + text if text else "")
+    if kind == "image":                     # no text in it; the person says what it shows
+        return ""
     if kind == "pdf":
         return _pdf_text(path)
     if kind == "xlsx":
@@ -199,6 +201,10 @@ def detect(name: str, data: bytes, path: Optional[Path] = None) -> Dict:
     """What a file is, from its content: {kind, note}."""
     head = data[:4096]
     low = name.lower()
+    from .pictures import image_type
+    if image_type(head):
+        return {"kind": "image", "note": f"a photo ({image_type(head).split('/')[1]}, {len(data) // 1024} KB); "
+                "a part's picture? picture_add(file, owner_id)"}
     if head.startswith(b"%PDF"):
         try:
             text = _pdf_text(path) if path else ""

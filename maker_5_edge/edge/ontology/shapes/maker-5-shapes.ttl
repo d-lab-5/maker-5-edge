@@ -197,3 +197,13 @@ m5sh:PinSpecShape a sh:NodeShape ;
     sh:property [ sh:path m5:pinNumber ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
     sh:property [ sh:path m5:pinRole ; sh:maxCount 1 ; sh:node m5sh:InPinRoles ] .
 
+# ---- Connectors (ADR-0029) ----------------------------------------------
+m5sh:InConnectors a sh:NodeShape ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue m5:Connectors ;
+                  sh:message "A connector is one of m5:Connectors."@en ] .
+
+m5sh:ArticleConnectorsShape a sh:NodeShape ;
+    sh:targetClass m5:Article ;
+    sh:property [ sh:path m5:hasConnector ; sh:node m5sh:InConnectors ] ;
+    sh:property [ sh:path m5:hasPlug ; sh:node m5sh:InConnectors ] ;
+    sh:property [ sh:path m5:hasSocket ; sh:node m5sh:InConnectors ] .

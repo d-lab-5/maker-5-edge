@@ -300,3 +300,17 @@ m5:hasPin a owl:ObjectProperty ;
     rdfs:range m5:PinSpec ;
     rdfs:label "has pin"@en , "hat Pin"@de , "a la broche"@fr .
 
+# ---- Connectors (ADR-0029) ----------------------------------------------
+m5:hasConnector a owl:ObjectProperty ;
+    rdfs:domain m5:Article ;
+    rdfs:range skos:Concept ;
+    rdfs:label "has connector"@en , "hat Steckverbinder"@de , "a le connecteur"@fr ;
+    rdfs:comment "A connector the article has, from m5:Connectors. A cable or a power supply lists its ends; a device its ports."@en .
+m5:hasPlug a owl:ObjectProperty ;
+    rdfs:subPropertyOf m5:hasConnector ;
+    rdfs:label "has plug"@en , "hat Stecker"@de , "a la fiche"@fr ;
+    rdfs:comment "The male side: what goes in."@en .
+m5:hasSocket a owl:ObjectProperty ;
+    rdfs:subPropertyOf m5:hasConnector ;
+    rdfs:label "has socket"@en , "hat Buchse"@de , "a la prise"@fr ;
+    rdfs:comment "The female side: what takes a plug."@en .

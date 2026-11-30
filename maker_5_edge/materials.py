@@ -33,6 +33,11 @@ for it (edge/sync.py), else by NAME (edge/cloud.py space_slug).
     check_in(id, suggestion) an item into the stock, as the person decided on
                              the page (never the agent)
     drop(id)                 an item not to be checked in
+    connectors(q, group)     the connectors (ADR-0029), read from this edge's
+                             copy of the ontology, searched in any language
+    set_connectors(article, list, mode)
+                             an article's connectors, added or replaced; the
+                             cloud takes it only from an edge an admin linked
 
 Boxes are checked in and out on a phone, at the shelf; this edge only reads
 them, so the bench can ask where a part is and where its firmware is.
@@ -57,8 +62,78 @@ class NoSpace(LookupError):
     """The linked organisation has no workspace of the product's name."""
 
 
-def stock(q: str = "", category: str = "", profile: Optional[str] = None) -> List[Dict[str, Any]]:
-    return cloud.call("materials/list", {"q": q, "category": category}, profile).get("articles", [])
+def stock(q: str = "", category: str = "", connector: str = "", profile: Optional[str] = None) -> List[Dict[str, Any]]:
+    """The catalogue by words, a category, and a connector (a code, or a group code for all of its own)."""
+    return cloud.call("materials/list", {"q": q, "category": category, "connector": connector}, profile).get("articles", [])
+
+
+# ---- connectors (ADR-0029): the vocabulary is the ontology's m5:Connectors
+
+SIDES = ("plug", "socket")
+MAX_CONNECTORS = 20
+_CONNECTORS: Optional[List[Dict[str, Any]]] = None
+
+
+def _connector_list() -> List[Dict[str, Any]]:
+    """Every connector of the ontology's scheme, with its group (the top concept above it)."""
+    global _CONNECTORS
+    if _CONNECTORS is None:
+        from rdflib import Graph, Namespace
+        from rdflib.namespace import SKOS
+        from .edge import settings
+        g = Graph().parse(settings.ONTOLOGY / "tbox" / "maker-5-concepts.ttl", format="turtle")
+        m5 = Namespace("https://maker-5.cloud/ontology#")
+        out = []
+        for c in g.subjects(SKOS.inScheme, m5.Connectors):
+            top = g.value(c, SKOS.broader)
+            if top is None:
+                continue  # a group itself
+            text = lambda p, lang: next((str(o) for o in g.objects(c, p) if getattr(o, "language", None) == lang), "")
+            out.append({"code": str(g.value(c, SKOS.notation)), "group": str(g.value(top, SKOS.notation)),
+                        "name": text(SKOS.prefLabel, "en"), "de": text(SKOS.prefLabel, "de"), "fr": text(SKOS.prefLabel, "fr"),
+                        "words": " ".join(str(o) for o in g.objects(c, SKOS.altLabel)),
+                        "tell": text(SKOS.definition, "en")})
+        _CONNECTORS = sorted(out, key=lambda x: (x["group"], x["code"]))
+    return _CONNECTORS
+
+
+def connectors(q: str = "", group: str = "") -> List[Dict[str, Any]]:
+    """The connectors, by group (usb, video, audio, ac, dc, pc, net, board) and words in any language."""
+    words = q.lower().split()
+    found = []
+    for c in _connector_list():
+        hay = " ".join((c["code"], c["name"], c["de"], c["fr"], c["words"], c["tell"])).lower()
+        if (not group or c["group"] == group) and all(w in hay for w in words):
+            found.append({k: v for k, v in c.items() if k not in ("fr", "words") and v})
+    return found
+
+
+def set_connectors(article_id: str, given: List[Dict[str, Any]], mode: str = "add",
+                   profile: Optional[str] = None) -> Dict[str, Any]:
+    """An article's connectors: each {code, side: plug|socket, count}. add keeps what the article has
+    (a connector given again on the same side is replaced); replace sets the whole list. The cloud
+    takes it only while the person who linked this edge is an admin with two-step sign-in."""
+    if not re.fullmatch(r"a-[a-z0-9]{10}", str(article_id or "")):
+        raise ValueError("An article is named by its id, a-….")
+    if mode not in ("add", "replace"):
+        raise ValueError("mode is add or replace.")
+    known = {c["code"] for c in _connector_list()}
+    fresh = []
+    for x in given or []:
+        code, side, n = str(x.get("code", "")), x.get("side"), x.get("count", 1)
+        if code not in known:
+            raise ValueError(f"No connector {code!r}: look the codes up with connectors().")
+        if side and side not in SIDES:
+            raise ValueError("side is plug or socket.")
+        if not isinstance(n, int) or not 1 <= n <= 99:
+            raise ValueError("count is 1 to 99.")
+        fresh.append({"c": code, **({"side": side} if side else {}), **({"n": n} if n > 1 else {})})
+    had = [] if mode == "replace" else (article(article_id, profile).get("article") or {}).get("connectors") or []
+    same = lambda a, b: a["c"] == b["c"] and a.get("side", "") == b.get("side", "")
+    merged = [h for h in had if not any(same(h, f) for f in fresh)] + fresh
+    if len(merged) > MAX_CONNECTORS:
+        raise ValueError(f"At most {MAX_CONNECTORS} connectors on an article.")
+    return cloud.call("materials/article/connectors", {"articleId": article_id, "connectors": merged}, profile)
 
 
 def catalogue(profile: Optional[str] = None) -> List[Dict[str, Any]]:

@@ -182,6 +182,15 @@ Before describing what was scanned at the shelf (the intake), call
 intake_skill(): it says how to read the photos, reuse an article of the
 stock, and what intake_describe() takes. Checking in is the person's, on the
 Intake tab.
+Cables, power supplies and devices carry their connectors (ADR-0029):
+connectors() looks them up in any language, with how to tell look-alikes
+apart; stock(connector=...) finds what has one ("usb-c") or a group ("dc").
+set_connectors(article, ...) says what an article plugs in with (each
+code, plug or socket, how many; a cable both ends, a power supply its output
+plug and mains inlet); it waits for Confirm, adds to what the article has,
+and the cloud takes it only if the person who linked this edge is an admin.
+Take connectors from the datasheet, the product page, the photos or the
+person; never guess a barrel's size. Show the list before proposing it.
 Before giving a block a picture, call image_skill(): it says how (the
 Fritzing and Wokwi libraries first, then a drawing of your own as SVG, with
 each pin marked) and what image_draw() checks.

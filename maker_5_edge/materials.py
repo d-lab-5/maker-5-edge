@@ -256,11 +256,15 @@ def describe(item_id: str, suggestion: Dict[str, Any], profile: Optional[str] = 
     return cloud.call("materials/intake/describe", {"id": _item_id(item_id), "suggestion": suggestion or {}}, profile)
 
 
-def check_in(item_id: str, suggestion: Optional[Dict[str, Any]] = None, profile: Optional[str] = None) -> Dict[str, Any]:
-    """The item into the stock, as described (or with the person's changes), in one step in the cloud."""
+def check_in(item_id: str, suggestion: Optional[Dict[str, Any]] = None, place_id: Optional[str] = None,
+             profile: Optional[str] = None) -> Dict[str, Any]:
+    """The item into the stock, as described (or with the person's changes), in one step in the cloud.
+    A "What is this?" item (ADR-0028) has no place yet: place_id says where it goes."""
     body: Dict[str, Any] = {"id": _item_id(item_id)}
     if suggestion:
         body["suggestion"] = suggestion
+    if place_id:
+        body["placeId"] = str(place_id)
     return cloud.call("materials/intake/checkin", body, profile)
 
 

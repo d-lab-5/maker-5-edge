@@ -354,3 +354,738 @@ m5:SupplyInHand a skos:Concept ; skos:inScheme m5:SupplyStates ; skos:topConcept
 
 m5:SupplyToBuy a skos:Concept ; skos:inScheme m5:SupplyStates ; skos:topConceptOf m5:SupplyStates ;
     skos:prefLabel "To buy or build"@en , "Zu kaufen oder bauen"@de , "À acheter ou construire"@fr .
+
+m5:BoxKinds a skos:ConceptScheme ;
+    skos:prefLabel "Kinds of places"@en , "Arten von Lagerorten"@de , "Types d'emplacements"@fr ;
+    rdfs:comment "ADR-0027: a cabinet or bench on top, a shelf or drawer in it, a box, bag or folder in any of them. skos:notation is the value a box carries."@en ;
+    skos:hasTopConcept m5:BoxKindCabinet , m5:BoxKindBench .
+
+m5:BoxKindCabinet a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:topConceptOf m5:BoxKinds ;
+    skos:notation "cabinet" ;
+    skos:prefLabel "Cabinet"@en , "Schrank"@de , "Armoire"@fr .
+
+m5:BoxKindBench a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:topConceptOf m5:BoxKinds ;
+    skos:notation "bench" ;
+    skos:prefLabel "Bench"@en , "Werkbank"@de , "Établi"@fr .
+
+m5:BoxKindShelf a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindCabinet , m5:BoxKindBench ;
+    skos:notation "shelf" ;
+    skos:prefLabel "Shelf"@en , "Regal"@de , "Étagère"@fr .
+
+m5:BoxKindDrawer a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindCabinet , m5:BoxKindBench ;
+    skos:notation "drawer" ;
+    skos:prefLabel "Drawer"@en , "Schublade"@de , "Tiroir"@fr .
+
+m5:BoxKindBox a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindShelf , m5:BoxKindDrawer ;
+    skos:notation "box" ;
+    skos:prefLabel "Box"@en , "Kiste"@de , "Boîte"@fr .
+
+m5:BoxKindBag a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindShelf , m5:BoxKindDrawer ;
+    skos:notation "bag" ;
+    skos:prefLabel "Bag"@en , "Beutel"@de , "Sachet"@fr .
+
+m5:BoxKindFolder a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindShelf , m5:BoxKindDrawer ;
+    skos:notation "folder" ;
+    skos:prefLabel "Folder"@en , "Mappe"@de , "Pochette"@fr .
+
+# ---- Connectors (ADR-0029) ----------------------------------------------
+# What cables, power supplies and devices plug in with: grouped, named in
+# en/de/fr, with the words people search by (skos:altLabel) and how to tell
+# one from another (skos:definition). An article lists them as plugs or
+# sockets (m5:hasPlug, m5:hasSocket). Generated from one table; the codes
+# (skos:notation) are what the stock stores.
+
+m5:Connectors a skos:ConceptScheme ;
+    skos:prefLabel "Connectors"@en , "Steckverbinder"@de , "Connecteurs"@fr .
+
+
+m5:Connector-usb a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "usb" ;
+    skos:prefLabel "USB"@en , "USB"@de , "USB"@fr .
+
+m5:Connector-usb-a a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-a" ;
+    skos:prefLabel "USB-A"@en , "USB-A"@de , "USB-A"@fr ;
+    skos:altLabel "usb 2 usb 3 standard" ;
+    skos:definition "Flat rectangle, 12 × 4.5 mm; the common computer port. Blue inside when USB 3."@en , "Flaches Rechteck, 12 × 4,5 mm; der übliche Computeranschluss. Innen blau bei USB 3."@de .
+
+m5:Connector-usb-b a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-b" ;
+    skos:prefLabel "USB-B"@en , "USB-B"@de , "USB-B"@fr ;
+    skos:altLabel "printer drucker" ;
+    skos:definition "Square with two bevelled corners, about 8 × 7 mm; printers, interfaces."@en , "Quadratisch mit zwei abgeschrägten Ecken, etwa 8 × 7 mm; Drucker, Interfaces."@de .
+
+m5:Connector-usb-b-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-b-3" ;
+    skos:prefLabel "USB-B 3.0"@en , "USB-B 3.0"@de , "USB-B 3.0"@fr ;
+    skos:altLabel "superspeed" ;
+    skos:definition "USB-B with a raised hump on top; hard disks, docks."@en , "USB-B mit einem Aufsatz oben; Festplatten, Docks."@de .
+
+m5:Connector-usb-c a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-c" ;
+    skos:prefLabel "USB-C"@en , "USB-C"@de , "USB-C"@fr ;
+    skos:altLabel "type-c thunderbolt 3 4 pd" ;
+    skos:definition "Oval, symmetrical, 8.4 × 2.6 mm; plugs in either way. Also Thunderbolt 3/4."@en , "Oval, symmetrisch, 8,4 × 2,6 mm; passt beidseitig. Auch Thunderbolt 3/4."@de .
+
+m5:Connector-usb-mini-b a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-mini-b" ;
+    skos:prefLabel "Mini-USB"@en , "Mini-USB"@de , "Mini-USB"@fr ;
+    skos:altLabel "mini-b" ;
+    skos:definition "Trapezoid, 7 × 3 mm, five pins; older cameras, GPS, Arduino Nano."@en , "Trapez, 7 × 3 mm, fünf Pins; ältere Kameras, GPS, Arduino Nano."@de .
+
+m5:Connector-usb-micro-b a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-micro-b" ;
+    skos:prefLabel "Micro-USB"@en , "Micro-USB"@de , "Micro-USB"@fr ;
+    skos:altLabel "micro-b phone" ;
+    skos:definition "Flat trapezoid, 7 × 1.8 mm; older phones, ESP32 and Pi boards."@en , "Flaches Trapez, 7 × 1,8 mm; ältere Handys, ESP32- und Pi-Boards."@de .
+
+m5:Connector-usb-micro-b-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "usb-micro-b-3" ;
+    skos:prefLabel "Micro-USB 3.0"@en , "Micro-USB 3.0"@de , "Micro-USB 3.0"@fr ;
+    skos:altLabel "micro-b superspeed" ;
+    skos:definition "Micro-USB with a second part beside it; portable hard disks."@en , "Micro-USB mit einem zweiten Teil daneben; mobile Festplatten."@de .
+
+m5:Connector-lightning a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-usb ;
+    skos:notation "lightning" ;
+    skos:prefLabel "Lightning"@en , "Lightning"@de , "Lightning"@fr ;
+    skos:altLabel "apple iphone" ;
+    skos:definition "Apple, 8 pins, flat blade, plugs in either way."@en , "Apple, 8 Pins, flache Zunge, passt beidseitig."@de .
+
+m5:Connector-video a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "video" ;
+    skos:prefLabel "Video"@en , "Video"@de , "Vidéo"@fr .
+
+m5:Connector-hdmi a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "hdmi" ;
+    skos:prefLabel "HDMI"@en , "HDMI"@de , "HDMI"@fr ;
+    skos:altLabel "hdmi-a" ;
+    skos:definition "Trapezoid, 14 × 4.5 mm, 19 pins; TVs, monitors, PCs."@en , "Trapez, 14 × 4,5 mm, 19 Pins; Fernseher, Monitore, PCs."@de .
+
+m5:Connector-hdmi-mini a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "hdmi-mini" ;
+    skos:prefLabel "Mini-HDMI"@en , "Mini-HDMI"@de , "Mini-HDMI"@fr ;
+    skos:altLabel "hdmi-c" ;
+    skos:definition "HDMI type C, 10.4 × 2.4 mm; cameras, Pi Zero."@en , "HDMI Typ C, 10,4 × 2,4 mm; Kameras, Pi Zero."@de .
+
+m5:Connector-hdmi-micro a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "hdmi-micro" ;
+    skos:prefLabel "Micro-HDMI"@en , "Micro-HDMI"@de , "Micro-HDMI"@fr ;
+    skos:altLabel "hdmi-d" ;
+    skos:definition "HDMI type D, 5.8 × 2.1 mm; Raspberry Pi 4 and 5."@en , "HDMI Typ D, 5,8 × 2,1 mm; Raspberry Pi 4 und 5."@de .
+
+m5:Connector-displayport a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "displayport" ;
+    skos:prefLabel "DisplayPort"@en , "DisplayPort"@de , "DisplayPort"@fr ;
+    skos:altLabel "dp" ;
+    skos:definition "Rectangle with one bevelled corner, 16 × 5 mm; monitors, graphics cards."@en , "Rechteck mit einer abgeschrägten Ecke, 16 × 5 mm; Monitore, Grafikkarten."@de .
+
+m5:Connector-mini-displayport a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "mini-displayport" ;
+    skos:prefLabel "Mini DisplayPort"@en , "Mini DisplayPort"@de , "Mini DisplayPort"@fr ;
+    skos:altLabel "mdp thunderbolt 2" ;
+    skos:definition "Small, two bevelled corners; older Macs (also Thunderbolt 1/2), Quadro cards."@en , "Klein, zwei abgeschrägte Ecken; ältere Macs (auch Thunderbolt 1/2), Quadro-Karten."@de .
+
+m5:Connector-dvi-d a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "dvi-d" ;
+    skos:prefLabel "DVI-D"@en , "DVI-D"@de , "DVI-D"@fr ;
+    skos:altLabel "dvi digital" ;
+    skos:definition "Wide, 24 pins and a flat blade; digital only."@en , "Breit, 24 Pins und ein flacher Steg; nur digital."@de .
+
+m5:Connector-dvi-i a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "dvi-i" ;
+    skos:prefLabel "DVI-I"@en , "DVI-I"@de , "DVI-I"@fr ;
+    skos:altLabel "dvi analog" ;
+    skos:definition "DVI with four extra pins around the blade; digital and analogue."@en , "DVI mit vier Pins mehr um den Steg; digital und analog."@de .
+
+m5:Connector-vga a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "vga" ;
+    skos:prefLabel "VGA"@en , "VGA"@de , "VGA"@fr ;
+    skos:altLabel "d-sub 15 hd15" ;
+    skos:definition "Blue trapezoid, 15 pins in three rows; analogue monitors, projectors."@en , "Blaues Trapez, 15 Pins in drei Reihen; analoge Monitore, Beamer."@de .
+
+m5:Connector-s-video a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "s-video" ;
+    skos:prefLabel "S-Video"@en , "S-Video"@de , "S-Vidéo"@fr ;
+    skos:altLabel "mini-din 4 y/c" ;
+    skos:definition "Round, 4 pins (mini-DIN); older video gear."@en , "Rund, 4 Pins (Mini-DIN); ältere Videogeräte."@de .
+
+m5:Connector-scart a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "scart" ;
+    skos:prefLabel "SCART"@en , "SCART"@de , "Péritel"@fr ;
+    skos:altLabel "euro av peritel" ;
+    skos:definition "Wide, 21 pins, one bevelled corner; older European TVs."@en , "Breit, 21 Pins, eine abgeschrägte Ecke; ältere europäische Fernseher."@de .
+
+m5:Connector-bnc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "bnc" ;
+    skos:prefLabel "BNC"@en , "BNC"@de , "BNC"@fr ;
+    skos:altLabel "coax bayonet" ;
+    skos:definition "Round bayonet lock, quarter turn; video, test gear."@en , "Rund mit Bajonett, Vierteldrehung; Video, Messgeräte."@de .
+
+m5:Connector-audio a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "audio" ;
+    skos:prefLabel "Audio"@en , "Audio"@de , "Audio"@fr .
+
+m5:Connector-jack-35-trs a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "jack-35-trs" ;
+    skos:prefLabel "3.5 mm jack, stereo"@en , "Klinke 3,5 mm, stereo"@de , "Jack 3,5 mm, stéréo"@fr ;
+    skos:altLabel "klinke miniklinke aux headphone kopfhörer trs" ;
+    skos:definition "Round plug, two rings (three parts); headphones, line out."@en , "Runder Stecker, zwei Ringe (drei Teile); Kopfhörer, Line-Out."@de .
+
+m5:Connector-jack-35-trrs a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "jack-35-trrs" ;
+    skos:prefLabel "3.5 mm jack, headset"@en , "Klinke 3,5 mm, Headset"@de , "Jack 3,5 mm, casque-micro"@fr ;
+    skos:altLabel "klinke trrs mic" ;
+    skos:definition "Three rings (four parts): stereo plus microphone; phones, laptops."@en , "Drei Ringe (vier Teile): Stereo und Mikrofon; Handys, Laptops."@de .
+
+m5:Connector-jack-25 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "jack-25" ;
+    skos:prefLabel "2.5 mm jack"@en , "Klinke 2,5 mm"@de , "Jack 2,5 mm"@fr ;
+    skos:altLabel "klinke" ;
+    skos:definition "Thinner jack; older headsets, camera remotes."@en , "Dünnere Klinke; ältere Headsets, Kamera-Fernauslöser."@de .
+
+m5:Connector-jack-635 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "jack-635" ;
+    skos:prefLabel "6.35 mm jack"@en , "Klinke 6,35 mm"@de , "Jack 6,35 mm"@fr ;
+    skos:altLabel "klinke quarter inch guitar gitarre" ;
+    skos:definition "Large jack (¼ inch); instruments, studio headphones."@en , "Große Klinke (¼ Zoll); Instrumente, Studiokopfhörer."@de .
+
+m5:Connector-rca a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "rca" ;
+    skos:prefLabel "RCA (cinch)"@en , "Cinch (RCA)"@de , "RCA (cinch)"@fr ;
+    skos:altLabel "cinch phono composite" ;
+    skos:definition "Round pin in a ring; audio red/white, composite video yellow."@en , "Runder Stift im Ring; Audio rot/weiß, Composite-Video gelb."@de .
+
+m5:Connector-xlr-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "xlr-3" ;
+    skos:prefLabel "XLR, 3 pins"@en , "XLR, 3-polig"@de , "XLR, 3 broches"@fr ;
+    skos:altLabel "microphone mikrofon" ;
+    skos:definition "Round, latching, three pins; microphones, stage gear."@en , "Rund, verriegelnd, drei Pins; Mikrofone, Bühnentechnik."@de .
+
+m5:Connector-toslink a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "toslink" ;
+    skos:prefLabel "TOSLINK (optical)"@en , "TOSLINK (optisch)"@de , "TOSLINK (optique)"@fr ;
+    skos:altLabel "optical optisch spdif" ;
+    skos:definition "Square-ish optical plug; red light inside. Digital audio."@en , "Fast quadratischer optischer Stecker; rotes Licht. Digitales Audio."@de .
+
+m5:Connector-mini-toslink a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "mini-toslink" ;
+    skos:prefLabel "Mini-TOSLINK"@en , "Mini-TOSLINK"@de , "Mini-TOSLINK"@fr ;
+    skos:altLabel "optical 3.5" ;
+    skos:definition "Optical in a 3.5 mm jack shape; older Macs, players."@en , "Optisch in 3,5-mm-Klinkenform; ältere Macs, Player."@de .
+
+m5:Connector-din-midi a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "din-midi" ;
+    skos:prefLabel "DIN 5 (MIDI)"@en , "DIN 5 (MIDI)"@de , "DIN 5 (MIDI)"@fr ;
+    skos:altLabel "midi din" ;
+    skos:definition "Round, 5 pins in a half circle; MIDI, old hi-fi."@en , "Rund, 5 Pins im Halbkreis; MIDI, alte Hi-Fi-Geräte."@de .
+
+m5:Connector-speakon a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "speakon" ;
+    skos:prefLabel "Speakon"@en , "Speakon"@de , "Speakon"@fr ;
+    skos:altLabel "nl4 speaker" ;
+    skos:definition "Round, twist-locking; PA speakers."@en , "Rund, mit Drehverriegelung; PA-Lautsprecher."@de .
+
+m5:Connector-banana a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "banana" ;
+    skos:prefLabel "Banana plug, 4 mm"@en , "Bananenstecker, 4 mm"@de , "Fiche banane, 4 mm"@fr ;
+    skos:altLabel "bananenstecker lab" ;
+    skos:definition "Sprung 4 mm pin; speakers, lab power supplies, meters."@en , "Gefederter 4-mm-Stift; Lautsprecher, Labornetzteile, Messgeräte."@de .
+
+m5:Connector-speaker-clip a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-audio ;
+    skos:notation "speaker-clip" ;
+    skos:prefLabel "Speaker terminal (clip)"@en , "Lautsprecherklemme"@de , "Bornier à ressort"@fr ;
+    skos:altLabel "klemme bare wire" ;
+    skos:definition "Spring clip for bare wire; speakers, amplifiers."@en , "Federklemme für blanke Litze; Lautsprecher, Verstärker."@de .
+
+m5:Connector-ac a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "ac" ;
+    skos:prefLabel "Mains power"@en , "Netzstrom"@de , "Secteur"@fr .
+
+m5:Connector-schuko a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "schuko" ;
+    skos:prefLabel "Schuko (CEE 7/7)"@en , "Schuko (CEE 7/7)"@de , "Schuko (CEE 7/7)"@fr ;
+    skos:altLabel "type f e/f stecker" ;
+    skos:definition "Round, two pins and earth clips on the side; German mains."@en , "Rund, zwei Stifte und Schutzkontakt seitlich; deutscher Netzstecker."@de .
+
+m5:Connector-euro a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "euro" ;
+    skos:prefLabel "Euro plug (CEE 7/16)"@en , "Eurostecker (CEE 7/16)"@de , "Fiche Europe (CEE 7/16)"@fr ;
+    skos:altLabel "type c flach" ;
+    skos:definition "Flat, two thin pins, no earth; up to 2.5 A."@en , "Flach, zwei dünne Stifte, ohne Schutzleiter; bis 2,5 A."@de .
+
+m5:Connector-uk-bs1363 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "uk-bs1363" ;
+    skos:prefLabel "UK plug (BS 1363)"@en , "UK-Stecker (BS 1363)"@de , "Fiche UK (BS 1363)"@fr ;
+    skos:altLabel "type g" ;
+    skos:definition "Three flat rectangular pins, fused."@en , "Drei flache rechteckige Stifte, mit Sicherung."@de .
+
+m5:Connector-us-nema-1-15 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "us-nema-1-15" ;
+    skos:prefLabel "US plug, 2 pins (NEMA 1-15)"@en , "US-Stecker, 2-polig (NEMA 1-15)"@de , "Fiche US, 2 broches (NEMA 1-15)"@fr ;
+    skos:altLabel "type a" ;
+    skos:definition "Two flat parallel pins."@en , "Zwei flache parallele Stifte."@de .
+
+m5:Connector-us-nema-5-15 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "us-nema-5-15" ;
+    skos:prefLabel "US plug, earthed (NEMA 5-15)"@en , "US-Stecker mit Erde (NEMA 5-15)"@de , "Fiche US avec terre (NEMA 5-15)"@fr ;
+    skos:altLabel "type b" ;
+    skos:definition "Two flat pins and a round earth pin."@en , "Zwei flache Stifte und ein runder Erdstift."@de .
+
+m5:Connector-iec-c5 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "iec-c5" ;
+    skos:prefLabel "IEC C5/C6 (cloverleaf)"@en , "IEC C5/C6 (Mickey Mouse)"@de , "IEC C5/C6 (trèfle)"@fr ;
+    skos:altLabel "mickey mouse kleeblatt laptop" ;
+    skos:definition "Three round holes like a cloverleaf; laptop power bricks. C5 is the cable, C6 the inlet."@en , "Drei runde Löcher wie ein Kleeblatt; Laptop-Netzteile. C5 Kabel, C6 Buchse."@de .
+
+m5:Connector-iec-c7 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "iec-c7" ;
+    skos:prefLabel "IEC C7/C8 (figure 8)"@en , "IEC C7/C8 (Achter)"@de , "IEC C7/C8 (en 8)"@fr ;
+    skos:altLabel "figure eight achterstecker" ;
+    skos:definition "Two round holes, figure 8; radios, consoles, small power supplies. C7 cable, C8 inlet."@en , "Zwei runde Löcher, Form einer 8; Radios, Konsolen, kleine Netzteile. C7 Kabel, C8 Buchse."@de .
+
+m5:Connector-iec-c13 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "iec-c13" ;
+    skos:prefLabel "IEC C13/C14 (kettle)"@en , "IEC C13/C14 (Kaltgeräte)"@de , "IEC C13/C14"@fr ;
+    skos:altLabel "kaltgerätestecker pc monitor" ;
+    skos:definition "Three flat pins in a trapezoid; PCs, monitors. C13 cable, C14 inlet."@en , "Drei flache Kontakte im Trapez; PCs, Monitore. C13 Kabel, C14 Buchse."@de .
+
+m5:Connector-iec-c15 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "iec-c15" ;
+    skos:prefLabel "IEC C15/C16 (hot)"@en , "IEC C15/C16 (Warmgeräte)"@de , "IEC C15/C16"@fr ;
+    skos:altLabel "warmgeräte kettle" ;
+    skos:definition "C13 with a notch below; kettles, hot devices up to 120 °C."@en , "C13 mit Kerbe unten; Wasserkocher, warme Geräte bis 120 °C."@de .
+
+m5:Connector-iec-c19 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "iec-c19" ;
+    skos:prefLabel "IEC C19/C20"@en , "IEC C19/C20"@de , "IEC C19/C20"@fr ;
+    skos:altLabel "server 16a" ;
+    skos:definition "Larger, pins side by side; servers, UPS, 16 A."@en , "Größer, Kontakte nebeneinander; Server, USV, 16 A."@de .
+
+m5:Connector-dc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "dc" ;
+    skos:prefLabel "DC power"@en , "Gleichstrom"@de , "Courant continu"@fr .
+
+m5:Connector-barrel-55-21 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-55-21" ;
+    skos:prefLabel "Barrel 5.5 × 2.1 mm"@en , "Hohlstecker 5,5 × 2,1 mm"@de , "Jack DC 5,5 × 2,1 mm"@fr ;
+    skos:altLabel "hohlstecker dc jack arduino" ;
+    skos:definition "Round, 5.5 mm outside, 2.1 mm pin; Arduino, LED strips, routers, 12 V gear."@en , "Rund, 5,5 mm außen, 2,1-mm-Stift; Arduino, LED-Streifen, Router, 12-V-Geräte."@de .
+
+m5:Connector-barrel-55-25 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-55-25" ;
+    skos:prefLabel "Barrel 5.5 × 2.5 mm"@en , "Hohlstecker 5,5 × 2,5 mm"@de , "Jack DC 5,5 × 2,5 mm"@fr ;
+    skos:altLabel "hohlstecker dc jack laptop" ;
+    skos:definition "Like 5.5 × 2.1 but a wider hole; laptops, monitors. They look alike: measure."@en , "Wie 5,5 × 2,1, aber weiteres Loch; Laptops, Monitore. Sehen gleich aus: messen."@de .
+
+m5:Connector-barrel-35-135 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-35-135" ;
+    skos:prefLabel "Barrel 3.5 × 1.35 mm"@en , "Hohlstecker 3,5 × 1,35 mm"@de , "Jack DC 3,5 × 1,35 mm"@fr ;
+    skos:altLabel "hohlstecker dc small" ;
+    skos:definition "Small barrel; USB hubs, small gadgets."@en , "Kleiner Hohlstecker; USB-Hubs, kleine Geräte."@de .
+
+m5:Connector-barrel-40-17 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-40-17" ;
+    skos:prefLabel "Barrel 4.0 × 1.7 mm"@en , "Hohlstecker 4,0 × 1,7 mm"@de , "Jack DC 4,0 × 1,7 mm"@fr ;
+    skos:altLabel "hohlstecker sony psp" ;
+    skos:definition "Small barrel; Sony, some laptops."@en , "Kleiner Hohlstecker; Sony, manche Laptops."@de .
+
+m5:Connector-barrel-25-07 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-25-07" ;
+    skos:prefLabel "Barrel 2.5 × 0.7 mm"@en , "Hohlstecker 2,5 × 0,7 mm"@de , "Jack DC 2,5 × 0,7 mm"@fr ;
+    skos:altLabel "hohlstecker tiny" ;
+    skos:definition "Tiny barrel; small tablets, mini PCs."@en , "Winziger Hohlstecker; kleine Tablets, Mini-PCs."@de .
+
+m5:Connector-barrel-45-30 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-45-30" ;
+    skos:prefLabel "Barrel 4.5 × 3.0 mm (pin inside)"@en , "Hohlstecker 4,5 × 3,0 mm (mit Pin)"@de , "Jack DC 4,5 × 3,0 mm (avec broche)"@fr ;
+    skos:altLabel "dell hp blue tip" ;
+    skos:definition "Barrel with a centre pin; newer Dell and HP laptops."@en , "Hohlstecker mit Mittelstift; neuere Dell- und HP-Laptops."@de .
+
+m5:Connector-barrel-74-50 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "barrel-74-50" ;
+    skos:prefLabel "Barrel 7.4 × 5.0 mm (pin inside)"@en , "Hohlstecker 7,4 × 5,0 mm (mit Pin)"@de , "Jack DC 7,4 × 5,0 mm (avec broche)"@fr ;
+    skos:altLabel "dell hp" ;
+    skos:definition "Large barrel with a centre pin; older Dell and HP laptops."@en , "Großer Hohlstecker mit Mittelstift; ältere Dell- und HP-Laptops."@de .
+
+m5:Connector-lenovo-slim a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "lenovo-slim" ;
+    skos:prefLabel "Lenovo slim tip"@en , "Lenovo Slim-Tip"@de , "Lenovo slim tip"@fr ;
+    skos:altLabel "rectangular yellow" ;
+    skos:definition "Rectangular, 11 × 4.5 mm, yellow inside; ThinkPads from 2013."@en , "Rechteckig, 11 × 4,5 mm, innen gelb; ThinkPads ab 2013."@de .
+
+m5:Connector-magsafe a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "magsafe" ;
+    skos:prefLabel "MagSafe 1/2"@en , "MagSafe 1/2"@de , "MagSafe 1/2"@fr ;
+    skos:altLabel "apple macbook magnet" ;
+    skos:definition "Magnetic, five pins; MacBooks until 2016."@en , "Magnetisch, fünf Pins; MacBooks bis 2016."@de .
+
+m5:Connector-magsafe-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "magsafe-3" ;
+    skos:prefLabel "MagSafe 3"@en , "MagSafe 3"@de , "MagSafe 3"@fr ;
+    skos:altLabel "apple macbook magnet" ;
+    skos:definition "Magnetic, thinner; MacBooks from 2021."@en , "Magnetisch, flacher; MacBooks ab 2021."@de .
+
+m5:Connector-car-socket a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "car-socket" ;
+    skos:prefLabel "Car socket 12 V"@en , "Kfz-Steckdose 12 V"@de , "Prise allume-cigare 12 V"@fr ;
+    skos:altLabel "cigarette zigarettenanzünder" ;
+    skos:definition "The cigarette-lighter socket and its plug."@en , "Zigarettenanzünder-Buchse und ihr Stecker."@de .
+
+m5:Connector-xt30 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "xt30" ;
+    skos:prefLabel "XT30"@en , "XT30"@de , "XT30"@fr ;
+    skos:altLabel "amass rc lipo" ;
+    skos:definition "Small yellow two-pin, up to 30 A; RC models, small batteries."@en , "Kleiner gelber Zweipoler, bis 30 A; RC-Modelle, kleine Akkus."@de .
+
+m5:Connector-xt60 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "xt60" ;
+    skos:prefLabel "XT60"@en , "XT60"@de , "XT60"@fr ;
+    skos:altLabel "amass rc lipo" ;
+    skos:definition "Yellow two-pin, up to 60 A; LiPo batteries, e-bikes."@en , "Gelber Zweipoler, bis 60 A; LiPo-Akkus, E-Bikes."@de .
+
+m5:Connector-xt90 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "xt90" ;
+    skos:prefLabel "XT90"@en , "XT90"@de , "XT90"@fr ;
+    skos:altLabel "amass rc lipo" ;
+    skos:definition "Large yellow two-pin, up to 90 A."@en , "Großer gelber Zweipoler, bis 90 A."@de .
+
+m5:Connector-deans-t a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "deans-t" ;
+    skos:prefLabel "Deans (T-plug)"@en , "Deans (T-Stecker)"@de , "Deans (prise T)"@fr ;
+    skos:altLabel "t-plug rc" ;
+    skos:definition "Two flat blades in a T; RC models."@en , "Zwei flache Kontakte in T-Form; RC-Modelle."@de .
+
+m5:Connector-anderson a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "anderson" ;
+    skos:prefLabel "Anderson Powerpole"@en , "Anderson Powerpole"@de , "Anderson Powerpole"@fr ;
+    skos:altLabel "powerpole sb50" ;
+    skos:definition "Stackable sexless housings; 12 V, solar, ham radio."@en , "Stapelbare zwittrige Gehäuse; 12 V, Solar, Amateurfunk."@de .
+
+m5:Connector-jst-rcy a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-dc ;
+    skos:notation "jst-rcy" ;
+    skos:prefLabel "JST RCY (BEC)"@en , "JST RCY (BEC)"@de , "JST RCY (BEC)"@fr ;
+    skos:altLabel "bec red" ;
+    skos:definition "Small red two-pin; small batteries, servos' power."@en , "Kleiner roter Zweipoler; kleine Akkus, Servo-Stromversorgung."@de .
+
+m5:Connector-pc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "pc" ;
+    skos:prefLabel "Inside a PC"@en , "Im PC"@de , "Dans un PC"@fr .
+
+m5:Connector-atx-24 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "atx-24" ;
+    skos:prefLabel "ATX 24-pin"@en , "ATX 24-polig"@de , "ATX 24 broches"@fr ;
+    skos:altLabel "mainboard motherboard 20+4" ;
+    skos:definition "The mainboard's power, 2 × 12 pins (20+4)."@en , "Stromanschluss des Mainboards, 2 × 12 Pins (20+4)."@de .
+
+m5:Connector-eps-8 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "eps-8" ;
+    skos:prefLabel "EPS / CPU 8-pin"@en , "EPS / CPU 8-polig"@de , "EPS / CPU 8 broches"@fr ;
+    skos:altLabel "cpu 4+4 p4" ;
+    skos:definition "The CPU's power, 2 × 4 pins (4+4)."@en , "Strom für die CPU, 2 × 4 Pins (4+4)."@de .
+
+m5:Connector-pcie-6 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "pcie-6" ;
+    skos:prefLabel "PCIe 6-pin"@en , "PCIe 6-polig"@de , "PCIe 6 broches"@fr ;
+    skos:altLabel "graphics grafikkarte" ;
+    skos:definition "Graphics card power, 2 × 3 pins."@en , "Strom für Grafikkarten, 2 × 3 Pins."@de .
+
+m5:Connector-pcie-8 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "pcie-8" ;
+    skos:prefLabel "PCIe 8-pin"@en , "PCIe 8-polig"@de , "PCIe 8 broches"@fr ;
+    skos:altLabel "graphics grafikkarte 6+2" ;
+    skos:definition "Graphics card power, 2 × 4 pins (6+2)."@en , "Strom für Grafikkarten, 2 × 4 Pins (6+2)."@de .
+
+m5:Connector-12vhpwr a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "12vhpwr" ;
+    skos:prefLabel "12VHPWR / 12V-2x6"@en , "12VHPWR / 12V-2x6"@de , "12VHPWR / 12V-2x6"@fr ;
+    skos:altLabel "16 pin rtx" ;
+    skos:definition "16 pins (12 + 4 small); newer graphics cards."@en , "16 Pins (12 + 4 kleine); neuere Grafikkarten."@de .
+
+m5:Connector-molex-4 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "molex-4" ;
+    skos:prefLabel "Molex 4-pin (peripheral)"@en , "Molex 4-polig (Peripherie)"@de , "Molex 4 broches"@fr ;
+    skos:altLabel "peripheral ide lüfter" ;
+    skos:definition "Large white four-pin; old drives, fans."@en , "Großer weißer Vierpoler; alte Laufwerke, Lüfter."@de .
+
+m5:Connector-sata-power a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "sata-power" ;
+    skos:prefLabel "SATA power"@en , "SATA-Strom"@de , "SATA alimentation"@fr ;
+    skos:altLabel "15 pin" ;
+    skos:definition "L-shaped, 15 pins, wide; drives."@en , "L-förmig, 15 Pins, breit; Laufwerke."@de .
+
+m5:Connector-sata-data a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "sata-data" ;
+    skos:prefLabel "SATA data"@en , "SATA-Daten"@de , "SATA données"@fr ;
+    skos:altLabel "7 pin" ;
+    skos:definition "L-shaped, 7 pins, narrow; drives."@en , "L-förmig, 7 Pins, schmal; Laufwerke."@de .
+
+m5:Connector-m2 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "m2" ;
+    skos:prefLabel "M.2"@en , "M.2"@de , "M.2"@fr ;
+    skos:altLabel "nvme ngff ssd" ;
+    skos:definition "Card edge slot with a notch (B or M key); SSDs, Wi-Fi cards."@en , "Kartensteckplatz mit Kerbe (B- oder M-Key); SSDs, WLAN-Karten."@de .
+
+m5:Connector-fan-4 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-pc ;
+    skos:notation "fan-4" ;
+    skos:prefLabel "Fan 3/4-pin"@en , "Lüfter 3/4-polig"@de , "Ventilateur 3/4 broches"@fr ;
+    skos:altLabel "pwm lüfter" ;
+    skos:definition "Small header with a guide; 4 pins with PWM."@en , "Kleiner Stecker mit Führung; 4 Pins mit PWM."@de .
+
+m5:Connector-net a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "net" ;
+    skos:prefLabel "Network and radio"@en , "Netzwerk und Funk"@de , "Réseau et radio"@fr .
+
+m5:Connector-rj45 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "rj45" ;
+    skos:prefLabel "RJ45 (Ethernet)"@en , "RJ45 (Ethernet)"@de , "RJ45 (Ethernet)"@fr ;
+    skos:altLabel "lan ethernet 8p8c patch" ;
+    skos:definition "Clip plug, 8 contacts; network."@en , "Stecker mit Rastnase, 8 Kontakte; Netzwerk."@de .
+
+m5:Connector-rj11 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "rj11" ;
+    skos:prefLabel "RJ11 (phone)"@en , "RJ11 (Telefon)"@de , "RJ11 (téléphone)"@fr ;
+    skos:altLabel "rj12 dsl telefon 6p" ;
+    skos:definition "Smaller clip plug, 4–6 contacts; phone, DSL."@en , "Kleinerer Stecker mit Rastnase, 4–6 Kontakte; Telefon, DSL."@de .
+
+m5:Connector-tae a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "tae" ;
+    skos:prefLabel "TAE"@en , "TAE"@de , "TAE"@fr ;
+    skos:altLabel "telefon deutschland" ;
+    skos:definition "German phone plug, F or N coded."@en , "Deutscher Telefonstecker, F- oder N-kodiert."@de .
+
+m5:Connector-sfp a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "sfp" ;
+    skos:prefLabel "SFP / SFP+"@en , "SFP / SFP+"@de , "SFP / SFP+"@fr ;
+    skos:altLabel "transceiver fibre glasfaser" ;
+    skos:definition "Slot for a transceiver module; switches."@en , "Schacht für ein Transceiver-Modul; Switches."@de .
+
+m5:Connector-fibre-lc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "fibre-lc" ;
+    skos:prefLabel "Fibre LC"@en , "Glasfaser LC"@de , "Fibre LC"@fr ;
+    skos:altLabel "optical glasfaser lwl" ;
+    skos:definition "Small square fibre plug, often in pairs."@en , "Kleiner quadratischer Glasfaserstecker, oft paarweise."@de .
+
+m5:Connector-fibre-sc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "fibre-sc" ;
+    skos:prefLabel "Fibre SC"@en , "Glasfaser SC"@de , "Fibre SC"@fr ;
+    skos:altLabel "optical glasfaser lwl ftth" ;
+    skos:definition "Larger square push-pull fibre plug; fibre to the home."@en , "Größerer quadratischer Push-Pull-Glasfaserstecker; Glasfaser-Hausanschluss."@de .
+
+m5:Connector-coax-f a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "coax-f" ;
+    skos:prefLabel "F connector (satellite)"@en , "F-Stecker (SAT)"@de , "Connecteur F (satellite)"@fr ;
+    skos:altLabel "sat coax" ;
+    skos:definition "Screw-on coax; satellite, cable modems."@en , "Schraubbarer Koaxstecker; SAT, Kabelmodems."@de .
+
+m5:Connector-coax-iec a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "coax-iec" ;
+    skos:prefLabel "TV aerial (IEC)"@en , "Antennenstecker (IEC)"@de , "Prise d'antenne TV (IEC)"@fr ;
+    skos:altLabel "antenne coax koax" ;
+    skos:definition "Push-on coax plug; TV aerial, radio."@en , "Aufsteckbarer Koaxstecker; TV-Antenne, Radio."@de .
+
+m5:Connector-sma a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "sma" ;
+    skos:prefLabel "SMA"@en , "SMA"@de , "SMA"@fr ;
+    skos:altLabel "antenna antenne" ;
+    skos:definition "Small screw-on RF plug; antennas, SDR."@en , "Kleiner schraubbarer HF-Stecker; Antennen, SDR."@de .
+
+m5:Connector-rp-sma a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "rp-sma" ;
+    skos:prefLabel "RP-SMA"@en , "RP-SMA"@de , "RP-SMA"@fr ;
+    skos:altLabel "wifi wlan antenne" ;
+    skos:definition "SMA with the pin reversed; Wi-Fi antennas."@en , "SMA mit vertauschtem Pin; WLAN-Antennen."@de .
+
+m5:Connector-ufl a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "ufl" ;
+    skos:prefLabel "U.FL / IPEX"@en , "U.FL / IPEX"@de , "U.FL / IPEX"@fr ;
+    skos:altLabel "ipex mhf antenna pigtail" ;
+    skos:definition "Tiny snap-on RF plug on boards."@en , "Winziger aufsteckbarer HF-Stecker auf Platinen."@de .
+
+m5:Connector-db9 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "db9" ;
+    skos:prefLabel "D-sub 9 (serial)"@en , "D-Sub 9 (seriell)"@de , "D-sub 9 (série)"@fr ;
+    skos:altLabel "rs232 com serial de-9" ;
+    skos:definition "Trapezoid, 9 pins in two rows; serial ports, CAN."@en , "Trapez, 9 Pins in zwei Reihen; serielle Ports, CAN."@de .
+
+m5:Connector-db25 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "db25" ;
+    skos:prefLabel "D-sub 25"@en , "D-Sub 25"@de , "D-sub 25"@fr ;
+    skos:altLabel "parallel lpt" ;
+    skos:definition "Trapezoid, 25 pins; parallel printers, old serial."@en , "Trapez, 25 Pins; Parallel-Drucker, alte serielle Ports."@de .
+
+m5:Connector-board a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "board" ;
+    skos:prefLabel "On a board"@en , "Auf der Platine"@de , "Sur une carte"@fr .
+
+m5:Connector-header-254 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "header-254" ;
+    skos:prefLabel "Pin header 2.54 mm (DuPont)"@en , "Stiftleiste 2,54 mm (DuPont)"@de , "Barrette 2,54 mm (DuPont)"@fr ;
+    skos:altLabel "dupont jumper pin header breadboard" ;
+    skos:definition "Square pins in a 2.54 mm grid; jumper wires, breadboards."@en , "Vierkantstifte im 2,54-mm-Raster; Jumperkabel, Steckbretter."@de .
+
+m5:Connector-idc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "idc" ;
+    skos:prefLabel "IDC ribbon (2 rows)"@en , "IDC-Flachband (2-reihig)"@de , "IDC nappe (2 rangées)"@fr ;
+    skos:altLabel "ribbon flachbandkabel gpio 40" ;
+    skos:definition "Boxed 2-row header for ribbon cable; Pi GPIO, programmers."@en , "Zweireihiger Wannenstecker für Flachbandkabel; Pi-GPIO, Programmer."@de .
+
+m5:Connector-jst-xh a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "jst-xh" ;
+    skos:prefLabel "JST XH (2.5 mm)"@en , "JST XH (2,5 mm)"@de , "JST XH (2,5 mm)"@fr ;
+    skos:altLabel "balance lipo" ;
+    skos:definition "White, 2.5 mm pitch; LiPo balance leads, boards."@en , "Weiß, 2,5 mm Raster; LiPo-Balancer, Platinen."@de .
+
+m5:Connector-jst-ph a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "jst-ph" ;
+    skos:prefLabel "JST PH (2.0 mm)"@en , "JST PH (2,0 mm)"@de , "JST PH (2,0 mm)"@fr ;
+    skos:altLabel "lipo battery akku" ;
+    skos:definition "White, 2.0 mm pitch; small LiPo cells on dev boards."@en , "Weiß, 2,0 mm Raster; kleine LiPo-Zellen an Dev-Boards."@de .
+
+m5:Connector-jst-sh a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "jst-sh" ;
+    skos:prefLabel "JST SH (1.0 mm) / Qwiic / STEMMA QT"@en , "JST SH (1,0 mm) / Qwiic / STEMMA QT"@de , "JST SH (1,0 mm) / Qwiic / STEMMA QT"@fr ;
+    skos:altLabel "qwiic stemma qt i2c" ;
+    skos:definition "Tiny 4-pin, 1.0 mm; I²C sensor chains."@en , "Winziger Vierpoler, 1,0 mm; I²C-Sensorketten."@de .
+
+m5:Connector-grove a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "grove" ;
+    skos:prefLabel "Grove"@en , "Grove"@de , "Grove"@fr ;
+    skos:altLabel "seeed" ;
+    skos:definition "Four-pin 2.0 mm with a latch; Seeed modules."@en , "Vierpoler 2,0 mm mit Rastung; Seeed-Module."@de .
+
+m5:Connector-picoblade a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "picoblade" ;
+    skos:prefLabel "Molex PicoBlade (1.25 mm)"@en , "Molex PicoBlade (1,25 mm)"@de , "Molex PicoBlade (1,25 mm)"@fr ;
+    skos:altLabel "1.25" ;
+    skos:definition "Tiny 1.25 mm pitch; drones, small boards."@en , "Winzig, 1,25 mm Raster; Drohnen, kleine Platinen."@de .
+
+m5:Connector-screw-terminal a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "screw-terminal" ;
+    skos:prefLabel "Screw terminal"@en , "Schraubklemme"@de , "Bornier à vis"@fr ;
+    skos:altLabel "klemme terminal block" ;
+    skos:definition "Wire clamped by a screw."@en , "Draht unter einer Schraube geklemmt."@de .
+
+m5:Connector-lever-terminal a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "lever-terminal" ;
+    skos:prefLabel "Lever terminal (WAGO)"@en , "Hebelklemme (WAGO)"@de , "Borne à levier (WAGO)"@fr ;
+    skos:altLabel "wago 221 klemme" ;
+    skos:definition "Wire held by a lever; mains and low-voltage joints."@en , "Draht unter einem Hebel; Netz- und Kleinspannungsverbindungen."@de .
+
+m5:Connector-ffc a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "ffc" ;
+    skos:prefLabel "FFC / FPC (flat flex)"@en , "FFC / FPC (Flachflex)"@de , "FFC / FPC (nappe souple)"@fr ;
+    skos:altLabel "ribbon camera display" ;
+    skos:definition "Thin flat flexible cable; cameras, displays."@en , "Dünnes flaches flexibles Kabel; Kameras, Displays."@de .
+
+m5:Connector-sd a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "sd" ;
+    skos:prefLabel "SD card"@en , "SD-Karte"@de , "Carte SD"@fr ;
+    skos:altLabel "sdhc sdxc" ;
+    skos:definition "Card slot, 32 × 24 mm."@en , "Kartenschacht, 32 × 24 mm."@de .
+
+m5:Connector-microsd a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-board ;
+    skos:notation "microsd" ;
+    skos:prefLabel "microSD card"@en , "microSD-Karte"@de , "Carte microSD"@fr ;
+    skos:altLabel "tf" ;
+    skos:definition "Card slot, 15 × 11 mm."@en , "Kartenschacht, 15 × 11 mm."@de .

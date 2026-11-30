@@ -5,6 +5,7 @@
 @prefix schema:  <https://schema.org/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 
 # ============================================================
 # The Maker-5 T-Box, v0.1: a SEED for hardware-software co-design and
@@ -121,11 +122,40 @@ m5:articleCategory a owl:ObjectProperty ;
     rdfs:label "category"@en , "Kategorie"@de , "catégorie"@fr ;
     rdfs:comment "A concept from m5:ArticleCategories."@en .
 
-m5:installedIn a owl:ObjectProperty ;
+m5:installedIn a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:domain m5:Unit ;
     rdfs:range m5:Unit ;
     rdfs:label "installed in"@en , "eingebaut in"@de , "installé dans"@fr ;
-    rdfs:comment "The unit this one sits in: the SD card in the Pi."@en .
+    rdfs:comment "The unit this one sits in: the SD card in the Pi, the power supply in the PC. One at most (ADR-0027)."@en .
+
+# ---- Places (ADR-0027): one place for each thing -----------------------
+# A thing has ONE direct place: a box it is stored in, or a unit it is
+# installed in, never both. Where it is LOCATED follows: whatever sits in a
+# thing is wherever that thing is. Maker5 starts at the cabinet; rooms come
+# later, from DigitalHome.Cloud.
+
+m5:Box a owl:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:label "Place"@en , "Lagerort"@de , "Emplacement"@fr ;
+    rdfs:comment "Where things are kept: a cabinet, a bench, a shelf or drawer in it, a box, bag or folder. Its kind is from m5:BoxKinds."@en .
+
+m5:boxKind a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain m5:Box ;
+    rdfs:range skos:Concept ;
+    rdfs:label "kind of place"@en , "Art des Lagerorts"@de , "type d'emplacement"@fr ;
+    rdfs:comment "One of m5:BoxKinds. A cabinet or bench is on top; a shelf or drawer goes into one; a box, bag or folder into any of them."@en .
+
+m5:storedIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf m5:locatedIn ;
+    rdfs:range m5:Box ;
+    rdfs:label "stored in"@en , "gelagert in"@de , "rangé dans"@fr ;
+    rdfs:comment "The one place a unit or a box is kept in directly: the PC in Box 3, Box 3 in the drawer, the drawer in the cabinet."@en .
+
+m5:locatedIn a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:propertyChainAxiom ( m5:installedIn m5:locatedIn ) ;
+    rdfs:range m5:Box ;
+    rdfs:label "located in"@en , "befindet sich in"@de , "se trouve dans"@fr ;
+    rdfs:comment "Every place a thing is in, inferred: the power supply installed in the PC is located where the PC is, and in every place around that. Not functional, and it cannot be: OWL 2 DL allows no cardinality on a property built from a chain or declared transitive. The functional one is m5:storedIn."@en .
 
 m5:firmwareVersion a owl:DatatypeProperty ;
     rdfs:domain m5:Unit ;
@@ -238,3 +268,49 @@ m5:deployedAt a owl:DatatypeProperty ;
     rdfs:domain m5:Block ;
     rdfs:label "deployed at"@en , "installiert am"@de , "déployé le"@fr ;
     rdfs:comment "When an edge last deployed software to this board."@en .
+
+# ---- An article's datasheet (ADR-0026) ----------------------------------
+# What a part IS, kept with the article, for people (a table on the site)
+# and for agents (this Turtle): its ratings as schema.org PropertyValues with
+# UN/CEFACT unit codes, its interfaces, its pins, the maker's PDF. Written by
+# an admin, or proposed (by claude.ai) and accepted by one.
+
+m5:Datasheet a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Datasheet"@en , "Datenblatt"@de , "Fiche technique"@fr ;
+    rdfs:comment "The technical data of an article, in the organisation's own words and numbers. Values are schema:additionalProperty → schema:PropertyValue (schema:name, schema:value or schema:minValue/maxValue, schema:unitCode in UN/CEFACT); schema:url is the maker's datasheet."@en .
+
+m5:datasheetOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain m5:Datasheet ;
+    rdfs:range m5:Article ;
+    rdfs:label "datasheet of"@en , "Datenblatt von"@de , "fiche technique de"@fr .
+
+m5:interface a owl:DatatypeProperty ;
+    rdfs:domain m5:Datasheet ;
+    rdfs:range xsd:string ;
+    rdfs:label "interface"@en , "Schnittstelle"@de , "interface"@fr ;
+    rdfs:comment "A connector or bus the part offers, as written: USB-C, I²C, DC barrel 5.5 × 2.5 mm."@en .
+
+m5:PinSpec a owl:Class ;
+    rdfs:label "Pin of a part"@en , "Pin eines Teils"@de , "Broche d'une pièce"@fr ;
+    rdfs:comment "A pin as the datasheet gives it: its number, name and role. Not an m5:Pin, which belongs to a block of a design."@en .
+
+m5:hasPin a owl:ObjectProperty ;
+    rdfs:domain m5:Datasheet ;
+    rdfs:range m5:PinSpec ;
+    rdfs:label "has pin"@en , "hat Pin"@de , "a la broche"@fr .
+
+# ---- Connectors (ADR-0029) ----------------------------------------------
+m5:hasConnector a owl:ObjectProperty ;
+    rdfs:domain m5:Article ;
+    rdfs:range skos:Concept ;
+    rdfs:label "has connector"@en , "hat Steckverbinder"@de , "a le connecteur"@fr ;
+    rdfs:comment "A connector the article has, from m5:Connectors. A cable or a power supply lists its ends; a device its ports."@en .
+m5:hasPlug a owl:ObjectProperty ;
+    rdfs:subPropertyOf m5:hasConnector ;
+    rdfs:label "has plug"@en , "hat Stecker"@de , "a la fiche"@fr ;
+    rdfs:comment "The male side: what goes in."@en .
+m5:hasSocket a owl:ObjectProperty ;
+    rdfs:subPropertyOf m5:hasConnector ;
+    rdfs:label "has socket"@en , "hat Buchse"@de , "a la prise"@fr ;
+    rdfs:comment "The female side: what takes a plug."@en .

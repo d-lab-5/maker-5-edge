@@ -632,7 +632,8 @@ def intake_check_in(item: str):
     """A person's act on the page (ADR-0006, ADR-0022): refused from an agent."""
     if _by_agent():
         return jsonify({"errors": ["an item is checked in by a person, on the page"]}), 403
-    return run(mt.check_in, item, body().get("suggestion"))
+    b = body()
+    return run(mt.check_in, item, b.get("suggestion"), b.get("placeId") or None)
 
 
 @app.post("/api/intake/<item>/drop")

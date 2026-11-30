@@ -17,6 +17,13 @@ You cannot check in or drop an item, and you do not need to.
    in with one click).
 2. `intake_item(id)`: the item and its photos. Look at them.
 
+**"What is this?" items** (`ask: true`, ADR-0028) come from the phone or the
+PC with photos and a note, but no label and maybe no place: someone found a
+thing and doesn't know what it is. Identify it from the photos (the rating
+plate, the markings, the shape), look for it in the stock first, and say
+what you see before you describe it. The person picks its place, and prints
+its label, when they check it in.
+
 ## 2. What is it
 
 Only what a photo, the note or the label shows: a maker's name or logo, a

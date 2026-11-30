@@ -28,7 +28,7 @@
     }
     return V.site;
   }
-  const mark = (x) => (x.code.kind === "m5" ? `${x.family === "dhc" ? "DHC" : "M5"} ${x.code.value}` : x.code.value);
+  const mark = (x) => (!x.code ? t("in.askItem") : x.code.kind === "m5" ? `${x.family === "dhc" ? "DHC" : "M5"} ${x.code.value}` : x.code.value);
   const photoUrl = (x, p) => `/api/intake/${encodeURIComponent(x.id)}/photos/${encodeURIComponent(p.id)}.jpg`;
   const WHAT = ["device", "box", "bulk"];
 
@@ -59,7 +59,7 @@
       ${items.length ? `<ul class="intake__list">${items.map((x) => {
         const s = x.suggestion;
         const what = x.known ? t("in.known", { name: x.known.name || x.known.id })
-          : s ? `${t(`in.what.${s.what}`)}: ${s.article?.name || s.articleId || ""}${s.qty ? ` × ${s.qty}` : ""}` : t("in.notYet");
+          : s ? `${t(`in.what.${s.what}`)}: ${s.article?.name || s.articleId || ""}${s.qty ? ` × ${s.qty}` : ""}` : t(x.ask ? "in.askNotYet" : "in.notYet");
         return `<li class="intake__item is-${esc(x.status)}" data-id="${esc(x.id)}">
           ${x.photos.length ? `<img src="${esc(photoUrl(x, x.photos[0]))}" alt="" loading="lazy" class="intake__thumb">`
             : `<span class="intake__thumb intake__thumb--none" aria-hidden="true">?</span>`}
@@ -102,6 +102,9 @@
     const x = got.item, s = x.suggestion || {}, a = s.article || {};
     const cats = await categories();
     const known = x.known;
+    // a "What is this?" item (ADR-0028) has no place yet: the person picks one at check-in
+    let boxes = [];
+    if (!x.placeId && !known) { try { boxes = await core.api("GET", "/api/boxes"); } catch { boxes = []; } }
     const sure = (k) => (s.sure && s.sure[k] ? ` <small class="sure-${esc(s.sure[k])}">${esc(t(`in.sure.${s.sure[k]}`))}</small>` : "");
     const field = (name, label, value, attrs = "") => `<label>${esc(label)}${sure(name)}
       <input name="${name}" value="${esc(value ?? "")}" ${attrs}></label>`;
@@ -110,6 +113,10 @@
         `<a href="${esc(photoUrl(x, p))}" target="_blank" rel="noopener"><img src="${esc(photoUrl(x, p))}" alt="${esc(t("in.photo"))}"></a>`).join("")
         : `<p class="note">${esc(t("in.noPhoto"))}</p>`}</div>
       ${x.note || x.qty ? `<p class="note">${esc(t("in.taken"))}: ${esc(x.note || "")}${x.qty ? ` · ${x.qty}` : ""}</p>` : ""}
+      ${!x.placeId && !known ? `<label>${esc(t("in.where"))}<select name="placeId">
+        <option value="">${esc(t("in.wherePick"))}</option>
+        ${boxes.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}${b.kind ? ` · ${esc(b.kind)}` : ""}</option>`).join("")}
+      </select></label>` : ""}
       ${known ? `<p>${esc(t("in.knownMove", { name: known.name || known.id, place: x.placeName || "" }))}</p>` : `
       ${V.lines.length ? `<label>${esc(t("or.from"))}<select name="orderLineId">
         <option value="">${esc(t("or.none"))}</option>
@@ -212,8 +219,12 @@
           if (b === "drop") await core.api("POST", `/api/intake/${encodeURIComponent(id)}/drop`, {});
           else if (b === "save") await core.api("POST", `/api/intake/${encodeURIComponent(id)}/describe`, { suggestion: sg });
           else {
-            const r = await core.api("POST", `/api/intake/${encodeURIComponent(id)}/checkin`, sg ? { suggestion: sg } : {});
-            core.toast(t(known ? "in.done.moved" : `in.done.${r.kind}`, { place: x.placeName || "" }));
+            const pick = form.querySelector('[name="placeId"]');
+            if (pick && !pick.value) { core.toast(t("in.wherePlace"), true); return; }
+            const r = await core.api("POST", `/api/intake/${encodeURIComponent(id)}/checkin`,
+              { ...(sg ? { suggestion: sg } : {}), ...(pick ? { placeId: pick.value } : {}) });
+            const where = pick ? pick.options[pick.selectedIndex].textContent : x.placeName || "";
+            core.toast(t(known ? "in.done.moved" : `in.done.${r.kind}`, { place: where }));
           }
         } catch (err) { core.toast(failed(err), true); return; }
         form.onsubmit = null;

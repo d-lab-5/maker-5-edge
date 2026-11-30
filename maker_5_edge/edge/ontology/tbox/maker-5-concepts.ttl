@@ -354,3 +354,36 @@ m5:SupplyInHand a skos:Concept ; skos:inScheme m5:SupplyStates ; skos:topConcept
 
 m5:SupplyToBuy a skos:Concept ; skos:inScheme m5:SupplyStates ; skos:topConceptOf m5:SupplyStates ;
     skos:prefLabel "To buy or build"@en , "Zu kaufen oder bauen"@de , "À acheter ou construire"@fr .
+
+m5:BoxKinds a skos:ConceptScheme ;
+    skos:prefLabel "Kinds of places"@en , "Arten von Lagerorten"@de , "Types d'emplacements"@fr ;
+    rdfs:comment "ADR-0027: a cabinet or bench on top, a shelf or drawer in it, a box, bag or folder in any of them. skos:notation is the value a box carries."@en ;
+    skos:hasTopConcept m5:BoxKindCabinet , m5:BoxKindBench .
+
+m5:BoxKindCabinet a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:topConceptOf m5:BoxKinds ;
+    skos:notation "cabinet" ;
+    skos:prefLabel "Cabinet"@en , "Schrank"@de , "Armoire"@fr .
+
+m5:BoxKindBench a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:topConceptOf m5:BoxKinds ;
+    skos:notation "bench" ;
+    skos:prefLabel "Bench"@en , "Werkbank"@de , "Établi"@fr .
+
+m5:BoxKindShelf a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindCabinet , m5:BoxKindBench ;
+    skos:notation "shelf" ;
+    skos:prefLabel "Shelf"@en , "Regal"@de , "Étagère"@fr .
+
+m5:BoxKindDrawer a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindCabinet , m5:BoxKindBench ;
+    skos:notation "drawer" ;
+    skos:prefLabel "Drawer"@en , "Schublade"@de , "Tiroir"@fr .
+
+m5:BoxKindBox a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindShelf , m5:BoxKindDrawer ;
+    skos:notation "box" ;
+    skos:prefLabel "Box"@en , "Kiste"@de , "Boîte"@fr .
+
+m5:BoxKindBag a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindShelf , m5:BoxKindDrawer ;
+    skos:notation "bag" ;
+    skos:prefLabel "Bag"@en , "Beutel"@de , "Sachet"@fr .
+
+m5:BoxKindFolder a skos:Concept ; skos:inScheme m5:BoxKinds ; skos:broader m5:BoxKindShelf , m5:BoxKindDrawer ;
+    skos:notation "folder" ;
+    skos:prefLabel "Folder"@en , "Mappe"@de , "Pochette"@fr .

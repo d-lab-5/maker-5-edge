@@ -62,6 +62,18 @@ What was scanned at the shelf on the phone (ADR-0022): `intake_list()`,
 How to describe an item is in [intake.md](intake.md), which `intake_skill()`
 returns. A person checks items in on the Intake tab; there is no tool for it.
 
+## Connectors
+
+What an article plugs in with (ADR-0029): `connectors(query, group)` looks
+them up in any language and says how to tell look-alikes apart;
+`stock(connector=...)` finds articles with one (`usb-c`) or a group (`dc`).
+`set_connectors(article, connectors, mode)` proposes them, each with its
+code, plug or socket and a count: a cable lists both ends, a power supply
+its output plug and its mains inlet, a power strip its sockets. It adds to
+what the article has unless `mode` is `replace`. The cloud takes it only if
+the person who linked this edge is an admin of the organisation. Never guess
+a barrel's size; ask, or leave it out.
+
 ## Files
 
 A file the person drops (on the Files tab, or on the chat with 📎) is kept in

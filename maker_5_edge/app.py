@@ -563,7 +563,18 @@ def set_wire(p: str, wire: str):
 
 @app.get("/api/stock")
 def stock():
-    return run(mt.stock, request.args.get("q", ""), request.args.get("category", ""))
+    return run(mt.stock, request.args.get("q", ""), request.args.get("category", ""), request.args.get("connector", ""))
+
+
+@app.get("/api/connectors")
+def connectors():
+    return run(mt.connectors, request.args.get("q", ""), request.args.get("group", ""))
+
+
+@app.post("/api/stock/<article_id>/connectors")
+def stock_connectors(article_id: str):
+    b = body()
+    return run(mt.set_connectors, article_id, b.get("connectors") or [], b.get("mode") or "add")
 
 
 @app.get("/api/catalogue")

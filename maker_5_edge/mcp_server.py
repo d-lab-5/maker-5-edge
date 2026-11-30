@@ -187,12 +187,38 @@ def propose(product: str, title: str, concerns: Optional[List[str]] = None) -> d
 # The organisation's stock lives in the cloud (ADR-0008, ADR-0010 in maker-5-shared).
 
 @server.tool()
-def stock(query: str = "", category: str = "") -> list:
+def stock(query: str = "", category: str = "", connector: str = "") -> list:
     """The organisation's stock, shared by its workspaces: articles (id, name, category, maker, part
-    number, place) with onHand, reserved and free. Search by words; a
+    number, place, connectors) with onHand, reserved and free. Search by words; a
     category is a code of catalogue(), a top one ("controllers") or a sub one
-    ("controllers/sbc"); a top one holds its subs."""
-    return _get("/api/stock?" + urllib.parse.urlencode(_clean(q=query, category=category)))
+    ("controllers/sbc"); a top one holds its subs. connector is a code of
+    connectors() ("usb-c", "barrel-55-25") or a group ("dc") for all of its own."""
+    return _get("/api/stock?" + urllib.parse.urlencode(_clean(q=query, category=category, connector=connector)))
+
+
+@server.tool()
+def connectors(query: str = "", group: str = "") -> list:
+    """The connectors the stock knows (ADR-0029), by group: usb, video, audio,
+    ac (mains), dc, pc (inside a PC), net (network and radio), board. Each
+    with its code, its name in en and de, and how to tell it from its
+    look-alikes (tell). Search by words in any language ("hohlstecker 2.5",
+    "kaltgeräte", "type-c"). The codes go into set_connectors() and stock()."""
+    return _get("/api/connectors?" + urllib.parse.urlencode(_clean(q=query, group=group)))
+
+
+@server.tool()
+def set_connectors(article: str, connectors: List[Dict[str, Any]], mode: str = "add") -> dict:
+    """Say what an article plugs in with; waits for Confirm. connectors: each
+    {code (from connectors()), side: plug | socket, count}. A cable lists
+    both ends, a power supply its output plug and its mains inlet, a power
+    strip its sockets with the count. mode add keeps what the article has;
+    replace sets the whole list. Take them from the datasheet, the product
+    page, the photos or the person: never guess a barrel's size (5.5 × 2.1
+    and 5.5 × 2.5 look the same). The cloud takes it only while the person
+    who linked this edge is an admin of the organisation."""
+    names = ", ".join(f"{c.get('count', 1)}× {c.get('code')}" + (f" {c['side']}" if c.get("side") else "") for c in connectors or [])
+    return act(f"Connectors of {article}: {names or 'none'}" + (" (replacing the list)" if mode == "replace" else ""),
+               "POST", f"/api/stock/{_q(article)}/connectors", {"connectors": connectors or [], "mode": mode})
 
 
 @server.tool()

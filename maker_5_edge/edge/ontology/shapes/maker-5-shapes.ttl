@@ -168,3 +168,32 @@ m5sh:UnitPlaceShape a sh:NodeShape ;
                   sh:message "A unit is installed in one unit at most." ] ;
     sh:not [ sh:and ( [ sh:path m5:storedIn ; sh:minCount 1 ] [ sh:path m5:installedIn ; sh:minCount 1 ] ) ] ;
     sh:message "A unit has one place: stored in a box, or installed in a unit, not both." .
+
+# ---- An article's datasheet (ADR-0026) ----------------------------------
+m5sh:DatasheetShape a sh:NodeShape ;
+    sh:targetClass m5:Datasheet ;
+    sh:property [ sh:path m5:datasheetOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:message "A datasheet belongs to exactly one article."@en ] ;
+    sh:property [ sh:path schema:url ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:message "A datasheet links one maker's document at most."@en ] ;
+    sh:property [ sh:path schema:description ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 2000 ] ;
+    sh:property [ sh:path schema:additionalProperty ; sh:maxCount 80 ; sh:node m5sh:SpecValueShape ;
+                  sh:message "At most 80 values, each a schema:PropertyValue with a name."@en ] ;
+    sh:property [ sh:path m5:interface ; sh:maxCount 20 ; sh:datatype xsd:string ; sh:maxLength 120 ] ;
+    sh:property [ sh:path m5:hasPin ; sh:maxCount 200 ; sh:node m5sh:PinSpecShape ] .
+
+m5sh:SpecValueShape a sh:NodeShape ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 120 ;
+                  sh:message "A value needs one name, such as Output voltage."@en ] ;
+    sh:property [ sh:path schema:value ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:minValue ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:maxValue ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:unitCode ; sh:maxCount 1 ; sh:in ( "VLT" "2Z" "AMP" "4K" "WTT" "KWT" "MMT" "CMT" "MTR" "GRM" "KGM" "HTZ" "KHZ" "MHZ" "A86" "OHM" "CEL" "E09" "AMH" "4L" "E34" "C62" ) ;
+                  sh:message "A unit is a UN/CEFACT code the site knows: VLT, AMP, WTT, MMT, GRM, HTZ, OHM, CEL …"@en ] .
+
+m5sh:PinSpecShape a sh:NodeShape ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 60 ;
+                  sh:message "A pin needs a name."@en ] ;
+    sh:property [ sh:path m5:pinNumber ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path m5:pinRole ; sh:maxCount 1 ; sh:node m5sh:InPinRoles ] .
+

@@ -268,3 +268,35 @@ m5:deployedAt a owl:DatatypeProperty ;
     rdfs:domain m5:Block ;
     rdfs:label "deployed at"@en , "installiert am"@de , "déployé le"@fr ;
     rdfs:comment "When an edge last deployed software to this board."@en .
+
+# ---- An article's datasheet (ADR-0026) ----------------------------------
+# What a part IS, kept with the article, for people (a table on the site)
+# and for agents (this Turtle): its ratings as schema.org PropertyValues with
+# UN/CEFACT unit codes, its interfaces, its pins, the maker's PDF. Written by
+# an admin, or proposed (by claude.ai) and accepted by one.
+
+m5:Datasheet a owl:Class ;
+    rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Datasheet"@en , "Datenblatt"@de , "Fiche technique"@fr ;
+    rdfs:comment "The technical data of an article, in the organisation's own words and numbers. Values are schema:additionalProperty → schema:PropertyValue (schema:name, schema:value or schema:minValue/maxValue, schema:unitCode in UN/CEFACT); schema:url is the maker's datasheet."@en .
+
+m5:datasheetOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain m5:Datasheet ;
+    rdfs:range m5:Article ;
+    rdfs:label "datasheet of"@en , "Datenblatt von"@de , "fiche technique de"@fr .
+
+m5:interface a owl:DatatypeProperty ;
+    rdfs:domain m5:Datasheet ;
+    rdfs:range xsd:string ;
+    rdfs:label "interface"@en , "Schnittstelle"@de , "interface"@fr ;
+    rdfs:comment "A connector or bus the part offers, as written: USB-C, I²C, DC barrel 5.5 × 2.5 mm."@en .
+
+m5:PinSpec a owl:Class ;
+    rdfs:label "Pin of a part"@en , "Pin eines Teils"@de , "Broche d'une pièce"@fr ;
+    rdfs:comment "A pin as the datasheet gives it: its number, name and role. Not an m5:Pin, which belongs to a block of a design."@en .
+
+m5:hasPin a owl:ObjectProperty ;
+    rdfs:domain m5:Datasheet ;
+    rdfs:range m5:PinSpec ;
+    rdfs:label "has pin"@en , "hat Pin"@de , "a la broche"@fr .
+

@@ -64,3 +64,13 @@ def test_nothing_unknown_reaches_the_cloud(cloud, given):
 def test_an_article_is_named_by_its_id(cloud):
     with pytest.raises(ValueError):
         mt.set_connectors("../x", [{"code": "usb-c"}])
+
+
+def test_mains_plugs_that_fit_both_german_and_french_sockets():
+    from maker_5_edge import materials
+    by = {c["code"]: c for c in materials.connectors(group="ac")}
+    for code in ("cee-7-7", "cee-7-17", "euro"):
+        assert by[code]["fits"] == ["french-e", "schuko"], code
+    assert "fits" not in by["schuko"], "an old Schuko-only plug fits only its own"
+    cards = {c["code"] for c in materials.connectors(group="card")}
+    assert {"sd", "microsd", "memory-stick", "xd", "cf", "smart-card", "sim"} <= cards

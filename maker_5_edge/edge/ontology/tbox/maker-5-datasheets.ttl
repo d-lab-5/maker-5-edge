@@ -309,7 +309,8 @@ m5:Char-colour-temperature a m5:Characteristic ; skos:inScheme m5:Characteristic
 m5:Char-lamp-base a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:notation "lamp-base" ;
     skos:prefLabel "Base"@en , "Sockel"@de , "Culot"@fr ;
-    m5:valueKind "text" .
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:Connector-lamp .
 
 m5:Char-diagonal a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:notation "diagonal" ;

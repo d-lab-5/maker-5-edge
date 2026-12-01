@@ -100,7 +100,7 @@ def _connector_list() -> List[Dict[str, Any]]:
 
 
 def connectors(q: str = "", group: str = "") -> List[Dict[str, Any]]:
-    """The connectors, by group (usb, video, audio, ac, dc, pc, net, board, card, ikea, battery) and words in any language."""
+    """The connectors, by group (usb, video, audio, ac, dc, pc, net, board, card, ikea, battery, lamp) and words in any language."""
     words = q.lower().split()
     found = []
     for c in _connector_list():

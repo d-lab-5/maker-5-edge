@@ -1381,3 +1381,93 @@ m5:Connector-tamiya a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:prefLabel "Tamiya"@en , "Tamiya"@de , "Tamiya"@fr ;
     skos:altLabel "rc nimh tamiya large" ;
     skos:definition "The white two-pin plug of older RC NiMH packs."@en , "Der weiße Zweipoler älterer RC-NiMH-Akkus."@de , "La fiche blanche à deux broches des anciennes batteries NiMH de modélisme."@fr .
+
+m5:Connector-lamp a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "lamp" ;
+    skos:prefLabel "Lamp bases"@en , "Lampensockel"@de , "Culots de lampe"@fr ;
+    skos:definition "The bases of bulbs and tubes in Germany, France and Belgium (IEC 60061). A lamp holder has the base as its socket, the bulb as its plug. No base stands in for another."@en , "Die Sockel von Lampen und Röhren in Deutschland, Frankreich und Belgien (IEC 60061). Eine Fassung hat den Sockel als Buchse, die Lampe als Stecker. Kein Sockel vertritt einen anderen."@de , "Les culots des ampoules et tubes en Allemagne, en France et en Belgique (CEI 60061). Une douille a le culot comme prise, l’ampoule comme fiche. Aucun culot n’en remplace un autre."@fr .
+
+m5:Connector-e27 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "e27" ;
+    skos:prefLabel "E27 (Edison screw)"@en , "E27 (Edisongewinde)"@de , "E27 (culot à vis)"@fr ;
+    skos:altLabel "edison schraub gewinde standard bulb glühbirne ampoule" ;
+    skos:definition "The common screw base, 27 mm; ceiling and table lamps."@en , "Der übliche Schraubsockel, 27 mm; Decken- und Tischleuchten."@de , "Le culot à vis courant, 27 mm ; plafonniers et lampes de table."@fr .
+
+m5:Connector-e14 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "e14" ;
+    skos:prefLabel "E14 (small Edison screw)"@en , "E14 (kleines Edisongewinde)"@de , "E14 (petit culot à vis)"@fr ;
+    skos:altLabel "edison kerze candle bougie mignon" ;
+    skos:definition "Small screw base, 14 mm; candle bulbs, fridges, chandeliers."@en , "Kleiner Schraubsockel, 14 mm; Kerzenlampen, Kühlschränke, Kronleuchter."@de , "Petit culot à vis, 14 mm ; flammes, réfrigérateurs, lustres."@fr .
+
+m5:Connector-e40 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "e40" ;
+    skos:prefLabel "E40 (Goliath screw)"@en , "E40 (Goliath)"@de , "E40 (culot Goliath)"@fr ;
+    skos:altLabel "goliath street halle" ;
+    skos:definition "Large screw base, 40 mm; halls, street and workshop lights."@en , "Großer Schraubsockel, 40 mm; Hallen-, Straßen- und Werkstattleuchten."@de , "Gros culot à vis, 40 mm ; halls, éclairage public et ateliers."@fr .
+
+m5:Connector-b22d a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "b22d" ;
+    skos:prefLabel "B22d (bayonet)"@en , "B22d (Bajonett)"@de , "B22d (baïonnette)"@fr ;
+    skos:altLabel "bajonett bayonet baionnette ba22d" ;
+    skos:definition "Push and turn, two side pins, 22 mm; common in France, Belgium and the UK."@en , "Drücken und drehen, zwei seitliche Stifte, 22 mm; üblich in Frankreich, Belgien und Großbritannien."@de , "Pousser et tourner, deux ergots, 22 mm ; courant en France, en Belgique et au Royaume-Uni."@fr .
+
+m5:Connector-b15d a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "b15d" ;
+    skos:prefLabel "B15d (small bayonet)"@en , "B15d (kleines Bajonett)"@de , "B15d (petite baïonnette)"@fr ;
+    skos:altLabel "bajonett bayonet baionnette ba15d" ;
+    skos:definition "Small bayonet, 15 mm; French and Belgian small lamps, cookers, cars."@en , "Kleines Bajonett, 15 mm; kleine Leuchten in Frankreich und Belgien, Herde, Autos."@de , "Petite baïonnette, 15 mm ; petites lampes en France et en Belgique, fours, autos."@fr .
+
+m5:Connector-gu10 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "gu10" ;
+    skos:prefLabel "GU10"@en , "GU10"@de , "GU10"@fr ;
+    skos:altLabel "spot strahler twist lock 230v" ;
+    skos:definition "Two thick pins with heads, 10 mm apart, twist to lock; 230 V spots."@en , "Zwei dicke Stifte mit Köpfen, 10 mm Abstand, eindrehen; 230-V-Strahler."@de , "Deux broches épaisses à tête, 10 mm d’écart, à tourner ; spots 230 V."@fr .
+
+m5:Connector-gu5-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "gu5-3" ;
+    skos:prefLabel "GU5.3 (MR16)"@en , "GU5.3 (MR16)"@de , "GU5.3 (MR16)"@fr ;
+    skos:altLabel "mr16 spot 12v niedervolt" ;
+    skos:definition "Two thin pins 5.33 mm apart; 12 V spots on a transformer."@en , "Zwei dünne Stifte, 5,33 mm Abstand; 12-V-Strahler am Trafo."@de , "Deux broches fines à 5,33 mm ; spots 12 V sur transformateur."@fr .
+
+m5:Connector-g9 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "g9" ;
+    skos:prefLabel "G9"@en , "G9"@de , "G9"@fr ;
+    skos:altLabel "stiftsockel capsule 230v" ;
+    skos:definition "Two wire loops 9 mm apart; 230 V capsules."@en , "Zwei Drahtschlaufen, 9 mm Abstand; 230-V-Stiftsockellampen."@de , "Deux boucles à 9 mm ; capsules 230 V."@fr .
+
+m5:Connector-g4 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "g4" ;
+    skos:prefLabel "G4"@en , "G4"@de , "G4"@fr ;
+    skos:altLabel "stiftsockel capsule 12v" ;
+    skos:definition "Two thin pins 4 mm apart; 12 V capsules."@en , "Zwei dünne Stifte, 4 mm Abstand; 12-V-Stiftsockellampen."@de , "Deux broches fines à 4 mm ; capsules 12 V."@fr .
+
+m5:Connector-gy6-35 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "gy6-35" ;
+    skos:prefLabel "GY6.35"@en , "GY6.35"@de , "GY6.35"@fr ;
+    skos:altLabel "stiftsockel capsule 12v" ;
+    skos:definition "Two pins 6.35 mm apart; 12 V capsules, desk lamps."@en , "Zwei Stifte, 6,35 mm Abstand; 12-V-Stiftsockellampen, Schreibtischleuchten."@de , "Deux broches à 6,35 mm ; capsules 12 V, lampes de bureau."@fr .
+
+m5:Connector-r7s a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "r7s" ;
+    skos:prefLabel "R7s (linear halogen)"@en , "R7s (Halogenstab)"@de , "R7s (crayon halogène)"@fr ;
+    skos:altLabel "stab linear halogen floodlight 78mm 118mm" ;
+    skos:definition "A rod with a contact at each end, 78 or 118 mm; floodlights, uplighters."@en , "Ein Stab mit einem Kontakt an jedem Ende, 78 oder 118 mm; Fluter, Deckenfluter."@de , "Un tube avec un contact à chaque bout, 78 ou 118 mm ; projecteurs, lampadaires."@fr .
+
+m5:Connector-g13 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-lamp ;
+    skos:notation "g13" ;
+    skos:prefLabel "G13 (T8 tube)"@en , "G13 (T8-Röhre)"@de , "G13 (tube T8)"@fr ;
+    skos:altLabel "t8 leuchtstoffröhre fluorescent néon tube led" ;
+    skos:definition "Two pins 12.7 mm apart at each end of a 26 mm tube; fluorescent and LED tubes."@en , "Zwei Stifte, 12,7 mm Abstand, an jedem Ende einer 26-mm-Röhre; Leuchtstoff- und LED-Röhren."@de , "Deux broches à 12,7 mm à chaque bout d’un tube de 26 mm ; tubes fluorescents et LED."@fr .

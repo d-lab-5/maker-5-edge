@@ -813,28 +813,28 @@ m5:Connector-car-socket a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:definition "The cigarette-lighter socket and its plug."@en , "Zigarettenanzünder-Buchse und ihr Stecker."@de .
 
 m5:Connector-xt30 a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "xt30" ;
     skos:prefLabel "XT30"@en , "XT30"@de , "XT30"@fr ;
     skos:altLabel "amass rc lipo" ;
     skos:definition "Small yellow two-pin, up to 30 A; RC models, small batteries."@en , "Kleiner gelber Zweipoler, bis 30 A; RC-Modelle, kleine Akkus."@de .
 
 m5:Connector-xt60 a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "xt60" ;
     skos:prefLabel "XT60"@en , "XT60"@de , "XT60"@fr ;
     skos:altLabel "amass rc lipo" ;
     skos:definition "Yellow two-pin, up to 60 A; LiPo batteries, e-bikes."@en , "Gelber Zweipoler, bis 60 A; LiPo-Akkus, E-Bikes."@de .
 
 m5:Connector-xt90 a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "xt90" ;
     skos:prefLabel "XT90"@en , "XT90"@de , "XT90"@fr ;
     skos:altLabel "amass rc lipo" ;
     skos:definition "Large yellow two-pin, up to 90 A."@en , "Großer gelber Zweipoler, bis 90 A."@de .
 
 m5:Connector-deans-t a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "deans-t" ;
     skos:prefLabel "Deans (T-plug)"@en , "Deans (T-Stecker)"@de , "Deans (prise T)"@fr ;
     skos:altLabel "t-plug rc" ;
@@ -848,7 +848,7 @@ m5:Connector-anderson a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:definition "Stackable sexless housings; 12 V, solar, ham radio."@en , "Stapelbare zwittrige Gehäuse; 12 V, Solar, Amateurfunk."@de .
 
 m5:Connector-jst-rcy a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "jst-rcy" ;
     skos:prefLabel "JST RCY (BEC)"@en , "JST RCY (BEC)"@de , "JST RCY (BEC)"@fr ;
     skos:altLabel "bec red" ;
@@ -1193,3 +1193,135 @@ m5:Connector-ikea-driver-cord a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:prefLabel "IKEA driver power cord (ANSLUTA)"@en , "IKEA-Treiber-Netzkabel (ANSLUTA)"@de , "Cordon secteur de driver IKEA (ANSLUTA)"@fr ;
     skos:altLabel "ikea ansluta power supply cord netzkabel tradfri trådfri förnimma driver mains" ;
     skos:definition "The mains cord that plugs into an ANSLUTA or TRÅDFRI LED driver: a wall plug at one end, IKEA's driver plug at the other. Mains voltage; often sold separately from the driver."@en , "Das Netzkabel, das in einen ANSLUTA- oder TRÅDFRI-LED-Treiber gesteckt wird: ein Netzstecker am einen Ende, IKEAs Treiberstecker am anderen. Netzspannung; oft getrennt vom Treiber verkauft."@de , "Le cordon secteur qui se branche dans un driver LED ANSLUTA ou TRÅDFRI : une fiche murale d’un côté, la fiche du driver IKEA de l’autre. Tension secteur ; souvent vendu à part."@fr .
+
+m5:Connector-battery a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "battery" ;
+    skos:prefLabel "Batteries"@en , "Batterien"@de , "Piles et batteries"@fr ;
+    skos:definition "Cell sizes and battery leads. A holder or a battery compartment has the size as its socket, the cell or pack as its plug. Sizes do not stand in for each other: a cell that fits may give another voltage."@en , "Zellgrößen und Akkustecker. Eine Halterung oder ein Batteriefach hat die Größe als Buchse, die Zelle oder der Akku als Stecker. Größen vertreten einander nicht: Eine Zelle, die passt, kann eine andere Spannung haben."@de , "Formats de piles et prises de batteries. Un support ou un compartiment a le format comme prise, la pile ou la batterie comme fiche. Les formats ne se remplacent pas : une pile qui entre peut avoir une autre tension."@fr .
+
+m5:Connector-aa a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "aa" ;
+    skos:prefLabel "AA (LR6, HR6)"@en , "AA (Mignon, LR6, HR6)"@de , "AA (LR6, HR6)"@fr ;
+    skos:altLabel "mignon lr6 hr6 r6 penlight" ;
+    skos:definition "Round cell 14.5 × 50.5 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 14,5 × 50,5 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 14,5 × 50,5 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-aaa a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "aaa" ;
+    skos:prefLabel "AAA (LR03, HR03)"@en , "AAA (Micro, LR03, HR03)"@de , "AAA (LR03, HR03)"@fr ;
+    skos:altLabel "micro lr03 hr03 r03" ;
+    skos:definition "Round cell 10.5 × 44.5 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 10,5 × 44,5 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 10,5 × 44,5 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-c a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "c" ;
+    skos:prefLabel "C (LR14)"@en , "C (Baby, LR14)"@de , "C (LR14)"@fr ;
+    skos:altLabel "baby lr14 r14" ;
+    skos:definition "Round cell 26.2 × 50 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 26,2 × 50 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 26,2 × 50 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-d a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "d" ;
+    skos:prefLabel "D (LR20)"@en , "D (Mono, LR20)"@de , "D (LR20)"@fr ;
+    skos:altLabel "mono lr20 r20" ;
+    skos:definition "Round cell 34.2 × 61.5 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 34,2 × 61,5 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 34,2 × 61,5 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-9v a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "9v" ;
+    skos:prefLabel "9 V block (6LR61, PP3)"@en , "9-V-Block (6LR61, PP3)"@de , "Pile 9 V (6LR61, PP3)"@fr ;
+    skos:altLabel "e-block 6lr61 pp3 snap clip batterieclip" ;
+    skos:definition "26.5 × 17.5 × 48.5 mm with a snap: a round and a hexagonal stud on top. A snap clip is its socket."@en , "26,5 × 17,5 × 48,5 mm mit Druckknopf: ein runder und ein sechseckiger Kontakt oben. Ein Batterieclip ist seine Buchse."@de , "26,5 × 17,5 × 48,5 mm avec un bouton-pression : un plot rond et un hexagonal. Un clip est sa prise."@fr .
+
+m5:Connector-4-5v a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "4-5v" ;
+    skos:prefLabel "Flat 4.5 V (3LR12)"@en , "Flachbatterie 4,5 V (3LR12)"@de , "Pile plate 4,5 V (3LR12)"@fr ;
+    skos:altLabel "3lr12 flachbatterie" ;
+    skos:definition "A flat pack with two brass tabs on top, the short one +."@en , "Flacher Block mit zwei Messingfahnen oben, die kurze ist +."@de , "Un bloc plat avec deux lamelles en laiton, la courte est le +."@fr .
+
+m5:Connector-18650 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "18650" ;
+    skos:prefLabel "18650"@en , "18650"@de , "18650"@fr ;
+    skos:altLabel "li-ion akku lithium" ;
+    skos:definition "Li-ion cell 18 × 65 mm, 3.6–3.7 V. Protected cells are a few mm longer: check the holder."@en , "Li-Ion-Zelle 18 × 65 mm, 3,6–3,7 V. Geschützte Zellen sind einige mm länger: Halterung prüfen."@de , "Cellule Li-ion 18 × 65 mm, 3,6–3,7 V. Les cellules protégées sont plus longues de quelques mm : vérifier le support."@fr .
+
+m5:Connector-21700 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "21700" ;
+    skos:prefLabel "21700"@en , "21700"@de , "21700"@fr ;
+    skos:altLabel "li-ion akku lithium" ;
+    skos:definition "Li-ion cell 21 × 70 mm, 3.6–3.7 V."@en , "Li-Ion-Zelle 21 × 70 mm, 3,6–3,7 V."@de , "Cellule Li-ion 21 × 70 mm, 3,6–3,7 V."@fr .
+
+m5:Connector-26650 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "26650" ;
+    skos:prefLabel "26650"@en , "26650"@de , "26650"@fr ;
+    skos:altLabel "li-ion lifepo4 akku" ;
+    skos:definition "Li-ion or LiFePO4 cell 26 × 65 mm."@en , "Li-Ion- oder LiFePO4-Zelle 26 × 65 mm."@de , "Cellule Li-ion ou LiFePO4 26 × 65 mm."@fr .
+
+m5:Connector-14500 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "14500" ;
+    skos:prefLabel "14500"@en , "14500"@de , "14500"@fr ;
+    skos:altLabel "li-ion akku aa size" ;
+    skos:definition "Li-ion cell the size of an AA, 3.6–3.7 V. It fits an AA holder but gives more than twice the voltage."@en , "Li-Ion-Zelle in AA-Größe, 3,6–3,7 V. Sie passt in eine AA-Halterung, liefert aber mehr als die doppelte Spannung."@de , "Cellule Li-ion au format AA, 3,6–3,7 V. Elle entre dans un support AA mais donne plus du double de la tension."@fr .
+
+m5:Connector-16340 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "16340" ;
+    skos:prefLabel "16340 (CR123A size)"@en , "16340 (CR123A-Größe)"@de , "16340 (format CR123A)"@fr ;
+    skos:altLabel "cr123a cr123 rcr123" ;
+    skos:definition "Cell 16 × 34 mm: CR123A, 3 V lithium, or 16340 Li-ion, 3.7 V."@en , "Zelle 16 × 34 mm: CR123A, 3 V Lithium, oder 16340 Li-Ion, 3,7 V."@de , "Cellule 16 × 34 mm : CR123A, lithium 3 V, ou 16340 Li-ion, 3,7 V."@fr .
+
+m5:Connector-cr2032 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2032" ;
+    skos:prefLabel "CR2032"@en , "CR2032"@de , "CR2032"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 20 mm across, 3.2 mm thick, 3 V."@en , "Lithium-Knopfzelle, 20 mm Durchmesser, 3,2 mm dick, 3 V."@de , "Pile bouton lithium, 20 mm de diamètre, 3,2 mm d’épaisseur, 3 V."@fr .
+
+m5:Connector-cr2025 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2025" ;
+    skos:prefLabel "CR2025"@en , "CR2025"@de , "CR2025"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 20 × 2.5 mm, 3 V. It sits loose in a CR2032 holder."@en , "Lithium-Knopfzelle, 20 × 2,5 mm, 3 V. In einer CR2032-Halterung sitzt sie lose."@de , "Pile bouton lithium, 20 × 2,5 mm, 3 V. Elle a du jeu dans un support CR2032."@fr .
+
+m5:Connector-cr2016 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2016" ;
+    skos:prefLabel "CR2016"@en , "CR2016"@de , "CR2016"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 20 × 1.6 mm, 3 V."@en , "Lithium-Knopfzelle, 20 × 1,6 mm, 3 V."@de , "Pile bouton lithium, 20 × 1,6 mm, 3 V."@fr .
+
+m5:Connector-cr2450 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2450" ;
+    skos:prefLabel "CR2450"@en , "CR2450"@de , "CR2450"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 24.5 × 5 mm, 3 V."@en , "Lithium-Knopfzelle, 24,5 × 5 mm, 3 V."@de , "Pile bouton lithium, 24,5 × 5 mm, 3 V."@fr .
+
+m5:Connector-cr1220 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr1220" ;
+    skos:prefLabel "CR1220"@en , "CR1220"@de , "CR1220"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 12.5 × 2 mm, 3 V."@en , "Lithium-Knopfzelle, 12,5 × 2 mm, 3 V."@de , "Pile bouton lithium, 12,5 × 2 mm, 3 V."@fr .
+
+m5:Connector-lr44 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "lr44" ;
+    skos:prefLabel "LR44 (AG13, SR44)"@en , "LR44 (AG13, SR44)"@de , "LR44 (AG13, SR44)"@fr ;
+    skos:altLabel "ag13 sr44 a76 357 knopfzelle button" ;
+    skos:definition "Button cell 11.6 × 5.4 mm, 1.5 V (alkaline LR44, silver oxide SR44)."@en , "Knopfzelle 11,6 × 5,4 mm, 1,5 V (Alkali LR44, Silberoxid SR44)."@de , "Pile bouton 11,6 × 5,4 mm, 1,5 V (alcaline LR44, oxyde d’argent SR44)."@fr .
+
+m5:Connector-tamiya a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "tamiya" ;
+    skos:prefLabel "Tamiya"@en , "Tamiya"@de , "Tamiya"@fr ;
+    skos:altLabel "rc nimh tamiya large" ;
+    skos:definition "The white two-pin plug of older RC NiMH packs."@en , "Der weiße Zweipoler älterer RC-NiMH-Akkus."@de , "La fiche blanche à deux broches des anciennes batteries NiMH de modélisme."@fr .

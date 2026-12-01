@@ -1174,3 +1174,22 @@ m5:Connector-nano-sim a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:prefLabel "SIM card, nano (4FF)"@en , "SIM-Karte, Nano (4FF)"@de , "Carte SIM, nano (4FF)"@fr ;
     skos:altLabel "nano-sim nanosim 4ff modem lte" ;
     skos:definition "12.3 × 8.8 mm, hardly more than the contacts; phones, LTE modems."@en , "12,3 × 8,8 mm, kaum mehr als die Kontakte; Telefone, LTE-Modems."@de , "12,3 × 8,8 mm, à peine plus que les contacts ; téléphones, modems LTE."@fr .
+
+m5:Connector-ikea a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "ikea" ;
+    skos:prefLabel "IKEA lighting"@en , "IKEA-Beleuchtung"@de , "Éclairage IKEA"@fr .
+
+m5:Connector-ikea-led-24v a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ikea ;
+    skos:notation "ikea-led-24v" ;
+    skos:prefLabel "IKEA LED plug, 24 V"@en , "IKEA-LED-Stecker, 24 V"@de , "Fiche LED IKEA, 24 V"@fr ;
+    skos:altLabel "ikea ansluta tradfri trådfri driver omlopp mittled cabinet light schrankleuchte" ;
+    skos:definition "The small white two-pole plug of IKEA's cabinet and furniture lights (OMLOPP, MITTLED and others), 24 V DC. It goes into an ANSLUTA or TRÅDFRI LED driver, or an ANSLUTA extension cord. A driver feeds several lights up to its wattage."@en , "Der kleine weiße zweipolige Stecker von IKEAs Schrank- und Möbelleuchten (OMLOPP, MITTLED und andere), 24 V DC. Er steckt in einen ANSLUTA- oder TRÅDFRI-LED-Treiber oder ein ANSLUTA-Verlängerungskabel. Ein Treiber versorgt mehrere Leuchten bis zu seiner Leistung."@de , "La petite fiche blanche à deux pôles des luminaires de meubles IKEA (OMLOPP, MITTLED et autres), 24 V CC. Elle va dans un driver LED ANSLUTA ou TRÅDFRI, ou une rallonge ANSLUTA. Un driver alimente plusieurs luminaires jusqu’à sa puissance."@fr .
+
+m5:Connector-ikea-driver-cord a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ikea ;
+    skos:notation "ikea-driver-cord" ;
+    skos:prefLabel "IKEA driver power cord (ANSLUTA)"@en , "IKEA-Treiber-Netzkabel (ANSLUTA)"@de , "Cordon secteur de driver IKEA (ANSLUTA)"@fr ;
+    skos:altLabel "ikea ansluta power supply cord netzkabel tradfri trådfri förnimma driver mains" ;
+    skos:definition "The mains cord that plugs into an ANSLUTA or TRÅDFRI LED driver: a wall plug at one end, IKEA's driver plug at the other. Mains voltage; often sold separately from the driver."@en , "Das Netzkabel, das in einen ANSLUTA- oder TRÅDFRI-LED-Treiber gesteckt wird: ein Netzstecker am einen Ende, IKEAs Treiberstecker am anderen. Netzspannung; oft getrennt vom Treiber verkauft."@de , "Le cordon secteur qui se branche dans un driver LED ANSLUTA ou TRÅDFRI : une fiche murale d’un côté, la fiche du driver IKEA de l’autre. Tension secteur ; souvent vendu à part."@fr .

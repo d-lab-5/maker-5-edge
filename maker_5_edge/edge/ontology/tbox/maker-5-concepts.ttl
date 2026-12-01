@@ -535,6 +535,21 @@ m5:Connector-scart a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:altLabel "euro av peritel" ;
     skos:definition "Wide, 21 pins, one bevelled corner; older European TVs."@en , "Breit, 21 Pins, eine abgeschrägte Ecke; ältere europäische Fernseher."@de .
 
+m5:Connector-rca-video a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "rca-video" ;
+    skos:prefLabel "RCA video (yellow)"@en , "Cinch Video (gelb)"@de , "RCA vidéo (jaune)"@fr ;
+    skos:altLabel "cinch composite cvbs gelb jaune yellow fbas" ;
+    skos:definition "A yellow RCA (cinch) jack: composite video, picture only."@en , "Gelbe Cinch-Buchse: Composite-Video, nur Bild."@de ;
+    m5:fitsInto m5:Connector-rca .
+
+m5:Connector-av-cvbs a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-video ;
+    skos:notation "av-cvbs" ;
+    skos:prefLabel "Composite AV (yellow, white, red)"@en , "Composite AV (gelb, weiß, rot)"@de , "Entrée CVBS (jaune, blanc, rouge)"@fr ;
+    skos:altLabel "cinch rca cvbs av composite fbas gelb weiss rot jaune blanc rouge" ;
+    skos:definition "Three RCA (cinch) jacks: yellow composite video, white left and red right audio; TVs, camcorders, game consoles."@en , "Drei Cinch-Buchsen: gelb Composite-Video, weiß linkes und rot rechtes Audio; Fernseher, Camcorder, Spielkonsolen."@de .
+
 m5:Connector-bnc a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:broader m5:Connector-video ;
     skos:notation "bnc" ;
@@ -580,7 +595,8 @@ m5:Connector-rca a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:notation "rca" ;
     skos:prefLabel "RCA (cinch)"@en , "Cinch (RCA)"@de , "RCA (cinch)"@fr ;
     skos:altLabel "cinch phono composite" ;
-    skos:definition "Round pin in a ring; audio red/white, composite video yellow."@en , "Runder Stift im Ring; Audio rot/weiß, Composite-Video gelb."@de .
+    skos:definition "Round pin in a ring; audio red/white, composite video yellow."@en , "Runder Stift im Ring; Audio rot/weiß, Composite-Video gelb."@de ;
+    m5:fitsInto m5:Connector-rca-video .
 
 m5:Connector-xlr-3 a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:broader m5:Connector-audio ;

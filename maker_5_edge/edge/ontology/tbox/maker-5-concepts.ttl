@@ -639,16 +639,40 @@ m5:Connector-ac a skos:Concept ; skos:inScheme m5:Connectors ;
 m5:Connector-schuko a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:broader m5:Connector-ac ;
     skos:notation "schuko" ;
-    skos:prefLabel "Schuko (CEE 7/7)"@en , "Schuko (CEE 7/7)"@de , "Schuko (CEE 7/7)"@fr ;
-    skos:altLabel "type f e/f stecker" ;
-    skos:definition "Round, two pins and earth clips on the side; German mains."@en , "Rund, zwei Stifte und Schutzkontakt seitlich; deutscher Netzstecker."@de .
+    skos:prefLabel "Schuko, German (type F, CEE 7/3 and 7/4)"@en , "Schuko, deutsch (Typ F, CEE 7/3 und 7/4)"@de , "Schuko, allemande (type F, CEE 7/3 et 7/4)"@fr ;
+    skos:altLabel "type f schutzkontakt german stecker steckdose" ;
+    skos:definition "Round, two 4.8 mm pins 19 mm apart, earth clips at top and bottom, no earth pin. An old Schuko-only plug does not go into a French socket."@en , "Rund, zwei 4,8-mm-Stifte im Abstand von 19 mm, Schutzkontakt-Bügel oben und unten, kein Erdstift. Ein alter reiner Schuko-Stecker passt nicht in eine französische Steckdose."@de , "Rond, deux broches de 4,8 mm à 19 mm, contacts de terre en haut et en bas, sans broche de terre. Une ancienne fiche Schuko seule n’entre pas dans une prise française."@fr .
+
+m5:Connector-french-e a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "french-e" ;
+    skos:prefLabel "French (type E, CEE 7/5 and 7/6)"@en , "Französisch (Typ E, CEE 7/5 und 7/6)"@de , "Française (type E, CEE 7/5 et 7/6)"@fr ;
+    skos:altLabel "type e france belgium belgien prise terre pin stift" ;
+    skos:definition "The socket has an earth pin sticking out; the plug a hole for it, and no side clips. An old French-only plug does not go into a German socket."@en , "Die Steckdose hat einen herausstehenden Erdstift, der Stecker ein Loch dafür und keine seitlichen Bügel. Ein alter rein französischer Stecker passt nicht in eine deutsche Steckdose."@de , "La prise a une broche de terre saillante, la fiche un trou pour elle et pas de contacts latéraux. Une ancienne fiche française seule n’entre pas dans une prise allemande."@fr .
+
+m5:Connector-cee-7-7 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "cee-7-7" ;
+    skos:prefLabel "Hybrid E/F plug (CEE 7/7)"@en , "Hybrid-Stecker E/F (CEE 7/7)"@de , "Fiche hybride E/F (CEE 7/7)"@fr ;
+    skos:altLabel "schuko french combined kombi hybrid type e f" ;
+    skos:definition "Earth clips on the sides and a hole for the French earth pin: goes into German and French sockets. Today's usual European plug."@en , "Seitliche Schutzkontakt-Bügel und ein Loch für den französischen Erdstift: passt in deutsche und französische Steckdosen. Der heute übliche europäische Stecker."@de , "Contacts de terre latéraux et un trou pour la broche de terre française : entre dans les prises allemandes et françaises. La fiche européenne courante aujourd’hui."@fr ;
+    m5:fitsInto m5:Connector-schuko , m5:Connector-french-e .
+
+m5:Connector-cee-7-17 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "cee-7-17" ;
+    skos:prefLabel "Contour plug, unearthed (CEE 7/17)"@en , "Konturenstecker ohne Erde (CEE 7/17)"@de , "Fiche ronde sans terre (CEE 7/17)"@fr ;
+    skos:altLabel "konturenstecker class ii 16 a round rund" ;
+    skos:definition "Round, two 4.8 mm pins, no earth, with a hole for the French earth pin; up to 16 A. Goes into German and French sockets."@en , "Rund, zwei 4,8-mm-Stifte, ohne Erde, mit Loch für den französischen Erdstift; bis 16 A. Passt in deutsche und französische Steckdosen."@de , "Ronde, deux broches de 4,8 mm, sans terre, avec un trou pour la broche de terre française ; jusqu’à 16 A. Entre dans les prises allemandes et françaises."@fr ;
+    m5:fitsInto m5:Connector-schuko , m5:Connector-french-e .
 
 m5:Connector-euro a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:broader m5:Connector-ac ;
     skos:notation "euro" ;
     skos:prefLabel "Euro plug (CEE 7/16)"@en , "Eurostecker (CEE 7/16)"@de , "Fiche Europe (CEE 7/16)"@fr ;
     skos:altLabel "type c flach" ;
-    skos:definition "Flat, two thin pins, no earth; up to 2.5 A."@en , "Flach, zwei dünne Stifte, ohne Schutzleiter; bis 2,5 A."@de .
+    skos:definition "Flat, two thin pins, no earth; up to 2.5 A. Goes into German and French sockets."@en , "Flach, zwei dünne Stifte, ohne Schutzleiter; bis 2,5 A. Passt in deutsche und französische Steckdosen."@de , "Plate, deux broches fines, sans terre ; jusqu’à 2,5 A. Entre dans les prises allemandes et françaises."@fr ;
+    m5:fitsInto m5:Connector-schuko , m5:Connector-french-e .
 
 m5:Connector-uk-bs1363 a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:broader m5:Connector-ac ;
@@ -789,28 +813,28 @@ m5:Connector-car-socket a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:definition "The cigarette-lighter socket and its plug."@en , "Zigarettenanzünder-Buchse und ihr Stecker."@de .
 
 m5:Connector-xt30 a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "xt30" ;
     skos:prefLabel "XT30"@en , "XT30"@de , "XT30"@fr ;
     skos:altLabel "amass rc lipo" ;
     skos:definition "Small yellow two-pin, up to 30 A; RC models, small batteries."@en , "Kleiner gelber Zweipoler, bis 30 A; RC-Modelle, kleine Akkus."@de .
 
 m5:Connector-xt60 a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "xt60" ;
     skos:prefLabel "XT60"@en , "XT60"@de , "XT60"@fr ;
     skos:altLabel "amass rc lipo" ;
     skos:definition "Yellow two-pin, up to 60 A; LiPo batteries, e-bikes."@en , "Gelber Zweipoler, bis 60 A; LiPo-Akkus, E-Bikes."@de .
 
 m5:Connector-xt90 a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "xt90" ;
     skos:prefLabel "XT90"@en , "XT90"@de , "XT90"@fr ;
     skos:altLabel "amass rc lipo" ;
     skos:definition "Large yellow two-pin, up to 90 A."@en , "Großer gelber Zweipoler, bis 90 A."@de .
 
 m5:Connector-deans-t a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "deans-t" ;
     skos:prefLabel "Deans (T-plug)"@en , "Deans (T-Stecker)"@de , "Deans (prise T)"@fr ;
     skos:altLabel "t-plug rc" ;
@@ -824,7 +848,7 @@ m5:Connector-anderson a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:definition "Stackable sexless housings; 12 V, solar, ham radio."@en , "Stapelbare zwittrige Gehäuse; 12 V, Solar, Amateurfunk."@de .
 
 m5:Connector-jst-rcy a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-dc ;
+    skos:broader m5:Connector-battery ;
     skos:notation "jst-rcy" ;
     skos:prefLabel "JST RCY (BEC)"@en , "JST RCY (BEC)"@de , "JST RCY (BEC)"@fr ;
     skos:altLabel "bec red" ;
@@ -1076,16 +1100,228 @@ m5:Connector-ffc a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:altLabel "ribbon camera display" ;
     skos:definition "Thin flat flexible cable; cameras, displays."@en , "Dünnes flaches flexibles Kabel; Kameras, Displays."@de .
 
+m5:Connector-card a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "card" ;
+    skos:prefLabel "Cards"@en , "Karten"@de , "Cartes"@fr .
+
 m5:Connector-sd a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-board ;
+    skos:broader m5:Connector-card ;
     skos:notation "sd" ;
-    skos:prefLabel "SD card"@en , "SD-Karte"@de , "Carte SD"@fr ;
-    skos:altLabel "sdhc sdxc" ;
-    skos:definition "Card slot, 32 × 24 mm."@en , "Kartenschacht, 32 × 24 mm."@de .
+    skos:prefLabel "SD / MMC card"@en , "SD- / MMC-Karte"@de , "Carte SD / MMC"@fr ;
+    skos:altLabel "sdhc sdxc mmc multimediacard card reader kartenleser" ;
+    skos:definition "32 × 24 mm, 9 contacts, a bevelled corner and a write-protect slider. The SD/MMC slot of a card reader; an MMC (7 contacts) fits it too."@en , "32 × 24 mm, 9 Kontakte, eine abgeschrägte Ecke und ein Schreibschutzschieber. Der SD/MMC-Schacht eines Kartenlesers; eine MMC (7 Kontakte) passt auch."@de , "32 × 24 mm, 9 contacts, un coin biseauté et un curseur de protection. La fente SD/MMC d’un lecteur ; une MMC (7 contacts) y entre aussi."@fr .
 
 m5:Connector-microsd a skos:Concept ; skos:inScheme m5:Connectors ;
-    skos:broader m5:Connector-board ;
+    skos:broader m5:Connector-card ;
     skos:notation "microsd" ;
-    skos:prefLabel "microSD card"@en , "microSD-Karte"@de , "Carte microSD"@fr ;
-    skos:altLabel "tf" ;
-    skos:definition "Card slot, 15 × 11 mm."@en , "Kartenschacht, 15 × 11 mm."@de .
+    skos:prefLabel "microSD card (T-Flash)"@en , "microSD-Karte (T-Flash)"@de , "Carte microSD (T-Flash)"@fr ;
+    skos:altLabel "tf t-flash transflash micro sd card reader" ;
+    skos:definition "15 × 11 mm, 8 contacts, a step on one side. T-Flash (TransFlash) is its first name."@en , "15 × 11 mm, 8 Kontakte, eine Stufe an einer Seite. T-Flash (TransFlash) ist ihr erster Name."@de , "15 × 11 mm, 8 contacts, un cran sur un côté. T-Flash (TransFlash) est son premier nom."@fr .
+
+m5:Connector-memory-stick a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "memory-stick" ;
+    skos:prefLabel "Memory Stick (MS, MS PRO)"@en , "Memory Stick (MS, MS PRO)"@de , "Memory Stick (MS, MS PRO)"@fr ;
+    skos:altLabel "ms sony pro magicgate card reader" ;
+    skos:definition "Sony's long card, 50 × 21.5 mm, 10 contacts at one end. The MS slot of a card reader usually takes the Duo too."@en , "Sonys lange Karte, 50 × 21,5 mm, 10 Kontakte an einem Ende. Der MS-Schacht eines Kartenlesers nimmt meist auch die Duo."@de , "La longue carte de Sony, 50 × 21,5 mm, 10 contacts à une extrémité. La fente MS d’un lecteur prend souvent aussi la Duo."@fr .
+
+m5:Connector-ms-duo a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "ms-duo" ;
+    skos:prefLabel "Memory Stick Duo (PRO Duo)"@en , "Memory Stick Duo (PRO Duo)"@de , "Memory Stick Duo (PRO Duo)"@fr ;
+    skos:altLabel "ms duo pro duo sony psp" ;
+    skos:definition "31 × 20 mm, the same 10 contacts as the Memory Stick; cameras, PSP."@en , "31 × 20 mm, dieselben 10 Kontakte wie der Memory Stick; Kameras, PSP."@de , "31 × 20 mm, les mêmes 10 contacts que le Memory Stick ; appareils photo, PSP."@fr .
+
+m5:Connector-xd a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "xd" ;
+    skos:prefLabel "xD-Picture Card"@en , "xD-Picture Card"@de , "Carte xD-Picture"@fr ;
+    skos:altLabel "xd x-memory olympus fujifilm card reader" ;
+    skos:definition "20 × 25 mm, 18 contacts on the edge; Olympus and Fujifilm cameras. Card readers mark the slot xD."@en , "20 × 25 mm, 18 Kontakte an der Kante; Olympus- und Fujifilm-Kameras. Kartenleser beschriften den Schacht mit xD."@de , "20 × 25 mm, 18 contacts sur la tranche ; appareils Olympus et Fujifilm. Les lecteurs marquent la fente xD."@fr .
+
+m5:Connector-cf a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "cf" ;
+    skos:prefLabel "CompactFlash (CF)"@en , "CompactFlash (CF)"@de , "CompactFlash (CF)"@fr ;
+    skos:altLabel "cf compact flash type i ii microdrive card reader" ;
+    skos:definition "43 × 36 mm, 50 holes in two rows on the short edge; 3.3 mm (type I) or 5 mm (type II) thick. Speaks IDE."@en , "43 × 36 mm, 50 Löcher in zwei Reihen an der kurzen Kante; 3,3 mm (Typ I) oder 5 mm (Typ II) dick. Spricht IDE."@de , "43 × 36 mm, 50 trous en deux rangées sur le petit côté ; 3,3 mm (type I) ou 5 mm (type II) d’épaisseur. Parle IDE."@fr .
+
+m5:Connector-smart-card a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "smart-card" ;
+    skos:prefLabel "Smart card (ISO 7816)"@en , "Chipkarte (ISO 7816)"@de , "Carte à puce (ISO 7816)"@fr ;
+    skos:altLabel "smartcard chipkarte eid ausweis bank card reader id-1" ;
+    skos:definition "A bank-card size card (85.6 × 54 mm) with a gold contact pad of 6 or 8 contacts; ID cards, bank cards, health cards."@en , "Karte im Scheckkartenformat (85,6 × 54 mm) mit goldenem Kontaktfeld aus 6 oder 8 Kontakten; Ausweise, Bankkarten, Gesundheitskarten."@de , "Carte au format bancaire (85,6 × 54 mm) avec une plage de 6 ou 8 contacts dorés ; cartes d’identité, bancaires, Vitale."@fr .
+
+m5:Connector-sim a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "sim" ;
+    skos:prefLabel "SIM card, mini (2FF)"@en , "SIM-Karte, Mini (2FF)"@de , "Carte SIM, mini (2FF)"@fr ;
+    skos:altLabel "sim mini-sim 2ff standard card reader" ;
+    skos:definition "25 × 15 mm with a cut corner, the smart card's contacts; the standard SIM of older phones and readers."@en , "25 × 15 mm mit einer abgeschnittenen Ecke, die Kontakte der Chipkarte; die Standard-SIM älterer Telefone und Leser."@de , "25 × 15 mm avec un coin coupé, les contacts de la carte à puce ; la SIM standard des anciens téléphones et lecteurs."@fr .
+
+m5:Connector-micro-sim a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "micro-sim" ;
+    skos:prefLabel "SIM card, micro (3FF)"@en , "SIM-Karte, Micro (3FF)"@de , "Carte SIM, micro (3FF)"@fr ;
+    skos:altLabel "micro-sim microsim 3ff" ;
+    skos:definition "15 × 12 mm with a cut corner, the same contacts."@en , "15 × 12 mm mit einer abgeschnittenen Ecke, dieselben Kontakte."@de , "15 × 12 mm avec un coin coupé, les mêmes contacts."@fr .
+
+m5:Connector-nano-sim a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-card ;
+    skos:notation "nano-sim" ;
+    skos:prefLabel "SIM card, nano (4FF)"@en , "SIM-Karte, Nano (4FF)"@de , "Carte SIM, nano (4FF)"@fr ;
+    skos:altLabel "nano-sim nanosim 4ff modem lte" ;
+    skos:definition "12.3 × 8.8 mm, hardly more than the contacts; phones, LTE modems."@en , "12,3 × 8,8 mm, kaum mehr als die Kontakte; Telefone, LTE-Modems."@de , "12,3 × 8,8 mm, à peine plus que les contacts ; téléphones, modems LTE."@fr .
+
+m5:Connector-ikea a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "ikea" ;
+    skos:prefLabel "IKEA lighting"@en , "IKEA-Beleuchtung"@de , "Éclairage IKEA"@fr .
+
+m5:Connector-ikea-led-24v a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ikea ;
+    skos:notation "ikea-led-24v" ;
+    skos:prefLabel "IKEA LED plug, 24 V"@en , "IKEA-LED-Stecker, 24 V"@de , "Fiche LED IKEA, 24 V"@fr ;
+    skos:altLabel "ikea ansluta tradfri trådfri driver omlopp mittled cabinet light schrankleuchte" ;
+    skos:definition "The small white two-pole plug of IKEA's cabinet and furniture lights (OMLOPP, MITTLED and others), 24 V DC. It goes into an ANSLUTA or TRÅDFRI LED driver, or an ANSLUTA extension cord. A driver feeds several lights up to its wattage."@en , "Der kleine weiße zweipolige Stecker von IKEAs Schrank- und Möbelleuchten (OMLOPP, MITTLED und andere), 24 V DC. Er steckt in einen ANSLUTA- oder TRÅDFRI-LED-Treiber oder ein ANSLUTA-Verlängerungskabel. Ein Treiber versorgt mehrere Leuchten bis zu seiner Leistung."@de , "La petite fiche blanche à deux pôles des luminaires de meubles IKEA (OMLOPP, MITTLED et autres), 24 V CC. Elle va dans un driver LED ANSLUTA ou TRÅDFRI, ou une rallonge ANSLUTA. Un driver alimente plusieurs luminaires jusqu’à sa puissance."@fr .
+
+m5:Connector-ikea-driver-cord a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ikea ;
+    skos:notation "ikea-driver-cord" ;
+    skos:prefLabel "IKEA driver power cord (ANSLUTA)"@en , "IKEA-Treiber-Netzkabel (ANSLUTA)"@de , "Cordon secteur de driver IKEA (ANSLUTA)"@fr ;
+    skos:altLabel "ikea ansluta power supply cord netzkabel tradfri trådfri förnimma driver mains" ;
+    skos:definition "The mains cord that plugs into an ANSLUTA or TRÅDFRI LED driver: a wall plug at one end, IKEA's driver plug at the other. Mains voltage; often sold separately from the driver."@en , "Das Netzkabel, das in einen ANSLUTA- oder TRÅDFRI-LED-Treiber gesteckt wird: ein Netzstecker am einen Ende, IKEAs Treiberstecker am anderen. Netzspannung; oft getrennt vom Treiber verkauft."@de , "Le cordon secteur qui se branche dans un driver LED ANSLUTA ou TRÅDFRI : une fiche murale d’un côté, la fiche du driver IKEA de l’autre. Tension secteur ; souvent vendu à part."@fr .
+
+m5:Connector-battery a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:topConceptOf m5:Connectors ;
+    skos:notation "battery" ;
+    skos:prefLabel "Batteries"@en , "Batterien"@de , "Piles et batteries"@fr ;
+    skos:definition "Cell sizes and battery leads. A holder or a battery compartment has the size as its socket, the cell or pack as its plug. Sizes do not stand in for each other: a cell that fits may give another voltage."@en , "Zellgrößen und Akkustecker. Eine Halterung oder ein Batteriefach hat die Größe als Buchse, die Zelle oder der Akku als Stecker. Größen vertreten einander nicht: Eine Zelle, die passt, kann eine andere Spannung haben."@de , "Formats de piles et prises de batteries. Un support ou un compartiment a le format comme prise, la pile ou la batterie comme fiche. Les formats ne se remplacent pas : une pile qui entre peut avoir une autre tension."@fr .
+
+m5:Connector-aa a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "aa" ;
+    skos:prefLabel "AA (LR6, HR6)"@en , "AA (Mignon, LR6, HR6)"@de , "AA (LR6, HR6)"@fr ;
+    skos:altLabel "mignon lr6 hr6 r6 penlight" ;
+    skos:definition "Round cell 14.5 × 50.5 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 14,5 × 50,5 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 14,5 × 50,5 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-aaa a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "aaa" ;
+    skos:prefLabel "AAA (LR03, HR03)"@en , "AAA (Micro, LR03, HR03)"@de , "AAA (LR03, HR03)"@fr ;
+    skos:altLabel "micro lr03 hr03 r03" ;
+    skos:definition "Round cell 10.5 × 44.5 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 10,5 × 44,5 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 10,5 × 44,5 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-c a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "c" ;
+    skos:prefLabel "C (LR14)"@en , "C (Baby, LR14)"@de , "C (LR14)"@fr ;
+    skos:altLabel "baby lr14 r14" ;
+    skos:definition "Round cell 26.2 × 50 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 26,2 × 50 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 26,2 × 50 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-d a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "d" ;
+    skos:prefLabel "D (LR20)"@en , "D (Mono, LR20)"@de , "D (LR20)"@fr ;
+    skos:altLabel "mono lr20 r20" ;
+    skos:definition "Round cell 34.2 × 61.5 mm; 1.5 V alkaline, 1.2 V NiMH."@en , "Rundzelle 34,2 × 61,5 mm; 1,5 V Alkali, 1,2 V NiMH."@de , "Pile ronde 34,2 × 61,5 mm ; 1,5 V alcaline, 1,2 V NiMH."@fr .
+
+m5:Connector-9v a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "9v" ;
+    skos:prefLabel "9 V block (6LR61, PP3)"@en , "9-V-Block (6LR61, PP3)"@de , "Pile 9 V (6LR61, PP3)"@fr ;
+    skos:altLabel "e-block 6lr61 pp3 snap clip batterieclip" ;
+    skos:definition "26.5 × 17.5 × 48.5 mm with a snap: a round and a hexagonal stud on top. A snap clip is its socket."@en , "26,5 × 17,5 × 48,5 mm mit Druckknopf: ein runder und ein sechseckiger Kontakt oben. Ein Batterieclip ist seine Buchse."@de , "26,5 × 17,5 × 48,5 mm avec un bouton-pression : un plot rond et un hexagonal. Un clip est sa prise."@fr .
+
+m5:Connector-4-5v a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "4-5v" ;
+    skos:prefLabel "Flat 4.5 V (3LR12)"@en , "Flachbatterie 4,5 V (3LR12)"@de , "Pile plate 4,5 V (3LR12)"@fr ;
+    skos:altLabel "3lr12 flachbatterie" ;
+    skos:definition "A flat pack with two brass tabs on top, the short one +."@en , "Flacher Block mit zwei Messingfahnen oben, die kurze ist +."@de , "Un bloc plat avec deux lamelles en laiton, la courte est le +."@fr .
+
+m5:Connector-18650 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "18650" ;
+    skos:prefLabel "18650"@en , "18650"@de , "18650"@fr ;
+    skos:altLabel "li-ion akku lithium" ;
+    skos:definition "Li-ion cell 18 × 65 mm, 3.6–3.7 V. Protected cells are a few mm longer: check the holder."@en , "Li-Ion-Zelle 18 × 65 mm, 3,6–3,7 V. Geschützte Zellen sind einige mm länger: Halterung prüfen."@de , "Cellule Li-ion 18 × 65 mm, 3,6–3,7 V. Les cellules protégées sont plus longues de quelques mm : vérifier le support."@fr .
+
+m5:Connector-21700 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "21700" ;
+    skos:prefLabel "21700"@en , "21700"@de , "21700"@fr ;
+    skos:altLabel "li-ion akku lithium" ;
+    skos:definition "Li-ion cell 21 × 70 mm, 3.6–3.7 V."@en , "Li-Ion-Zelle 21 × 70 mm, 3,6–3,7 V."@de , "Cellule Li-ion 21 × 70 mm, 3,6–3,7 V."@fr .
+
+m5:Connector-26650 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "26650" ;
+    skos:prefLabel "26650"@en , "26650"@de , "26650"@fr ;
+    skos:altLabel "li-ion lifepo4 akku" ;
+    skos:definition "Li-ion or LiFePO4 cell 26 × 65 mm."@en , "Li-Ion- oder LiFePO4-Zelle 26 × 65 mm."@de , "Cellule Li-ion ou LiFePO4 26 × 65 mm."@fr .
+
+m5:Connector-14500 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "14500" ;
+    skos:prefLabel "14500"@en , "14500"@de , "14500"@fr ;
+    skos:altLabel "li-ion akku aa size" ;
+    skos:definition "Li-ion cell the size of an AA, 3.6–3.7 V. It fits an AA holder but gives more than twice the voltage."@en , "Li-Ion-Zelle in AA-Größe, 3,6–3,7 V. Sie passt in eine AA-Halterung, liefert aber mehr als die doppelte Spannung."@de , "Cellule Li-ion au format AA, 3,6–3,7 V. Elle entre dans un support AA mais donne plus du double de la tension."@fr .
+
+m5:Connector-16340 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "16340" ;
+    skos:prefLabel "16340 (CR123A size)"@en , "16340 (CR123A-Größe)"@de , "16340 (format CR123A)"@fr ;
+    skos:altLabel "cr123a cr123 rcr123" ;
+    skos:definition "Cell 16 × 34 mm: CR123A, 3 V lithium, or 16340 Li-ion, 3.7 V."@en , "Zelle 16 × 34 mm: CR123A, 3 V Lithium, oder 16340 Li-Ion, 3,7 V."@de , "Cellule 16 × 34 mm : CR123A, lithium 3 V, ou 16340 Li-ion, 3,7 V."@fr .
+
+m5:Connector-cr2032 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2032" ;
+    skos:prefLabel "CR2032"@en , "CR2032"@de , "CR2032"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 20 mm across, 3.2 mm thick, 3 V."@en , "Lithium-Knopfzelle, 20 mm Durchmesser, 3,2 mm dick, 3 V."@de , "Pile bouton lithium, 20 mm de diamètre, 3,2 mm d’épaisseur, 3 V."@fr .
+
+m5:Connector-cr2025 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2025" ;
+    skos:prefLabel "CR2025"@en , "CR2025"@de , "CR2025"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 20 × 2.5 mm, 3 V. It sits loose in a CR2032 holder."@en , "Lithium-Knopfzelle, 20 × 2,5 mm, 3 V. In einer CR2032-Halterung sitzt sie lose."@de , "Pile bouton lithium, 20 × 2,5 mm, 3 V. Elle a du jeu dans un support CR2032."@fr .
+
+m5:Connector-cr2016 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2016" ;
+    skos:prefLabel "CR2016"@en , "CR2016"@de , "CR2016"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 20 × 1.6 mm, 3 V."@en , "Lithium-Knopfzelle, 20 × 1,6 mm, 3 V."@de , "Pile bouton lithium, 20 × 1,6 mm, 3 V."@fr .
+
+m5:Connector-cr2450 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr2450" ;
+    skos:prefLabel "CR2450"@en , "CR2450"@de , "CR2450"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 24.5 × 5 mm, 3 V."@en , "Lithium-Knopfzelle, 24,5 × 5 mm, 3 V."@de , "Pile bouton lithium, 24,5 × 5 mm, 3 V."@fr .
+
+m5:Connector-cr1220 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "cr1220" ;
+    skos:prefLabel "CR1220"@en , "CR1220"@de , "CR1220"@fr ;
+    skos:altLabel "knopfzelle coin cell" ;
+    skos:definition "Lithium coin cell, 12.5 × 2 mm, 3 V."@en , "Lithium-Knopfzelle, 12,5 × 2 mm, 3 V."@de , "Pile bouton lithium, 12,5 × 2 mm, 3 V."@fr .
+
+m5:Connector-lr44 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "lr44" ;
+    skos:prefLabel "LR44 (AG13, SR44)"@en , "LR44 (AG13, SR44)"@de , "LR44 (AG13, SR44)"@fr ;
+    skos:altLabel "ag13 sr44 a76 357 knopfzelle button" ;
+    skos:definition "Button cell 11.6 × 5.4 mm, 1.5 V (alkaline LR44, silver oxide SR44)."@en , "Knopfzelle 11,6 × 5,4 mm, 1,5 V (Alkali LR44, Silberoxid SR44)."@de , "Pile bouton 11,6 × 5,4 mm, 1,5 V (alcaline LR44, oxyde d’argent SR44)."@fr .
+
+m5:Connector-tamiya a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-battery ;
+    skos:notation "tamiya" ;
+    skos:prefLabel "Tamiya"@en , "Tamiya"@de , "Tamiya"@fr ;
+    skos:altLabel "rc nimh tamiya large" ;
+    skos:definition "The white two-pin plug of older RC NiMH packs."@en , "Der weiße Zweipoler älterer RC-NiMH-Akkus."@de , "La fiche blanche à deux broches des anciennes batteries NiMH de modélisme."@fr .

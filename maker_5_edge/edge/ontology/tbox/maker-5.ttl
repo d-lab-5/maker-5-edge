@@ -314,3 +314,8 @@ m5:hasSocket a owl:ObjectProperty ;
     rdfs:subPropertyOf m5:hasConnector ;
     rdfs:label "has socket"@en , "hat Buchse"@de , "a la prise"@fr ;
     rdfs:comment "The female side: what takes a plug."@en .
+m5:fitsInto a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    rdfs:label "fits into"@en , "passt in"@de , "entre dans"@fr ;
+    rdfs:comment "A plug of this connector also goes into a socket of that one: the hybrid CEE 7/7 plug into a German (F) and a French (E) socket. The same connector always fits itself."@en .

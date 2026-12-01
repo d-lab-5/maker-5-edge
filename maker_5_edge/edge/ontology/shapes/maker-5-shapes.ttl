@@ -188,7 +188,9 @@ m5sh:SpecValueShape a sh:NodeShape ;
     sh:property [ sh:path schema:value ; sh:maxCount 1 ] ;
     sh:property [ sh:path schema:minValue ; sh:maxCount 1 ] ;
     sh:property [ sh:path schema:maxValue ; sh:maxCount 1 ] ;
-    sh:property [ sh:path schema:unitCode ; sh:maxCount 1 ; sh:in ( "VLT" "2Z" "AMP" "4K" "WTT" "KWT" "MMT" "CMT" "MTR" "GRM" "KGM" "HTZ" "KHZ" "MHZ" "A86" "OHM" "CEL" "E09" "AMH" "4L" "E34" "C62" ) ;
+    sh:property [ sh:path schema:propertyID ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:message "A value's propertyID is its characteristic's IRI (m5:Char-…), at most one."@en ] ;
+    sh:property [ sh:path schema:unitCode ; sh:maxCount 1 ; sh:in ( "VLT" "2Z" "AMP" "4K" "WTT" "KWT" "MMT" "CMT" "MTR" "GRM" "KGM" "HTZ" "KHZ" "MHZ" "A86" "OHM" "CEL" "E09" "AMH" "4L" "E34" "C62" "LUM" "KEL" "M46" "NU" "P1" "MMK" "INH" "DD" "SEC" ) ;
                   sh:message "A unit is a UN/CEFACT code the site knows: VLT, AMP, WTT, MMT, GRM, HTZ, OHM, CEL …"@en ] .
 
 m5sh:PinSpecShape a sh:NodeShape ;

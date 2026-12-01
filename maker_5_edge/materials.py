@@ -92,13 +92,15 @@ def _connector_list() -> List[Dict[str, Any]]:
             out.append({"code": str(g.value(c, SKOS.notation)), "group": str(g.value(top, SKOS.notation)),
                         "name": text(SKOS.prefLabel, "en"), "de": text(SKOS.prefLabel, "de"), "fr": text(SKOS.prefLabel, "fr"),
                         "words": " ".join(str(o) for o in g.objects(c, SKOS.altLabel)),
-                        "tell": text(SKOS.definition, "en")})
+                        "tell": text(SKOS.definition, "en"),
+                        # m5:fitsInto: the other sockets its plug goes into (a hybrid E/F mains plug)
+                        "fits": sorted(str(g.value(o, SKOS.notation)) for o in g.objects(c, m5.fitsInto))})
         _CONNECTORS = sorted(out, key=lambda x: (x["group"], x["code"]))
     return _CONNECTORS
 
 
 def connectors(q: str = "", group: str = "") -> List[Dict[str, Any]]:
-    """The connectors, by group (usb, video, audio, ac, dc, pc, net, board) and words in any language."""
+    """The connectors, by group (usb, video, audio, ac, dc, pc, net, board, card, ikea, battery) and words in any language."""
     words = q.lower().split()
     found = []
     for c in _connector_list():

@@ -1,0 +1,576 @@
+# The datasheet templates of Maker-5 (ADR-0031 in maker-5-shared).
+#
+# A characteristic is what a datasheet value means: its name in three
+# languages, its UN/CEFACT unit, the kind of value, and where Brick says the
+# same thing, skos:exactMatch (or closeMatch) the Brick EntityProperty. A
+# template names the characteristics a category asks for, in order; an
+# article's form is the general template, then its top category's, then its
+# subcategory's. A datasheet value carries its characteristic as
+# schema:propertyID. Values with no characteristic stay as they are.
+
+@prefix m5: <https://maker-5.cloud/ontology#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+m5:Characteristic a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Characteristic"@en , "Merkmal"@de , "Caractéristique"@fr ;
+    rdfs:comment "What a datasheet value means, the same for every article that has it."@en .
+
+m5:Characteristics a skos:ConceptScheme ;
+    skos:prefLabel "Datasheet characteristics"@en , "Datenblattmerkmale"@de , "Caractéristiques de fiche technique"@fr .
+
+m5:unitCode a owl:DatatypeProperty ; rdfs:domain m5:Characteristic ; rdfs:range xsd:string ;
+    rdfs:label "unit code"@en , "Einheitencode"@de , "code d'unité"@fr ;
+    rdfs:comment "The UN/CEFACT Recommendation 20 code of its unit, as a value's schema:unitCode carries it."@en .
+m5:unitText a owl:DatatypeProperty ; rdfs:domain m5:Characteristic ; rdfs:range xsd:string ;
+    rdfs:label "unit text"@en , "Einheitentext"@de , "texte d'unité"@fr ;
+    rdfs:comment "A unit as written, where UN/CEFACT has no code for it (MB/s)."@en .
+m5:valueKind a owl:DatatypeProperty ; rdfs:domain m5:Characteristic ; rdfs:range xsd:string ;
+    rdfs:label "kind of value"@en , "Art des Werts"@de , "type de valeur"@fr ;
+    rdfs:comment "number, range (a min–max or one value), text, choice or yesno."@en .
+m5:choicesFrom a owl:ObjectProperty ; rdfs:domain m5:Characteristic ;
+    rdfs:label "choices from"@en , "Auswahl aus"@de , "choix parmi"@fr ;
+    rdfs:comment "A concept scheme whose concepts are the choices, or a concept whose narrower concepts are."@en .
+
+m5:SheetTemplate a owl:Class ;
+    rdfs:label "Datasheet template"@en , "Datenblattvorlage"@de , "Modèle de fiche technique"@fr ;
+    rdfs:comment "The characteristics a category's datasheet asks for. One with no m5:forCategory is every article's."@en .
+m5:forCategory a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain m5:SheetTemplate ; rdfs:range skos:Concept ;
+    rdfs:label "for category"@en , "für Kategorie"@de , "pour la catégorie"@fr .
+m5:asks a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain m5:SheetTemplate ; rdfs:range <http://www.w3.org/1999/02/22-rdf-syntax-ns#List> ;
+    rdfs:label "asks"@en , "fragt"@de , "demande"@fr ;
+    rdfs:comment "Its characteristics, in the order the form shows them."@en .
+
+# ---- Characteristics -----------------------------------------------------
+
+m5:Char-length a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "length" ;
+    skos:prefLabel "Length"@en , "Länge"@de , "Longueur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-width a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "width" ;
+    skos:prefLabel "Width"@en , "Breite"@de , "Largeur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-height a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "height" ;
+    skos:prefLabel "Height"@en , "Höhe"@de , "Hauteur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-weight a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "weight" ;
+    skos:prefLabel "Weight"@en , "Gewicht"@de , "Poids"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "GRM" .
+
+m5:Char-operating-temperature a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "operating-temperature" ;
+    skos:prefLabel "Operating temperature"@en , "Betriebstemperatur"@de , "Température de fonctionnement"@fr ;
+    m5:valueKind "range" ;
+    m5:unitCode "CEL" .
+
+m5:Char-input-voltage a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "input-voltage" ;
+    skos:prefLabel "Input voltage"@en , "Eingangsspannung"@de , "Tension d’entrée"@fr ;
+    m5:valueKind "range" ;
+    m5:unitCode "VLT" ;
+    skos:exactMatch brick:ratedVoltageInput .
+
+m5:Char-input-current a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "input-current" ;
+    skos:prefLabel "Input current"@en , "Eingangsstrom"@de , "Courant d’entrée"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "AMP" ;
+    skos:exactMatch brick:ratedMaximumCurrentInput .
+
+m5:Char-input-power a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "input-power" ;
+    skos:prefLabel "Power"@en , "Leistung"@de , "Puissance"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "WTT" ;
+    skos:exactMatch brick:ratedPowerInput .
+
+m5:Char-output-voltage a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "output-voltage" ;
+    skos:prefLabel "Output voltage"@en , "Ausgangsspannung"@de , "Tension de sortie"@fr ;
+    m5:valueKind "range" ;
+    m5:unitCode "VLT" ;
+    skos:exactMatch brick:ratedVoltageOutput .
+
+m5:Char-output-current a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "output-current" ;
+    skos:prefLabel "Output current (max)"@en , "Ausgangsstrom (max.)"@de , "Courant de sortie (max.)"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "AMP" ;
+    skos:exactMatch brick:ratedMaximumCurrentOutput .
+
+m5:Char-output-power a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "output-power" ;
+    skos:prefLabel "Output power"@en , "Ausgangsleistung"@de , "Puissance de sortie"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "WTT" ;
+    skos:exactMatch brick:ratedPowerOutput .
+
+m5:Char-current-type a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "current-type" ;
+    skos:prefLabel "Current"@en , "Stromart"@de , "Type de courant"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:CurrentTypes ;
+    skos:exactMatch brick:currentFlowType .
+
+m5:Char-efficiency a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "efficiency" ;
+    skos:prefLabel "Efficiency"@en , "Wirkungsgrad"@de , "Rendement"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "P1" .
+
+m5:Char-chemistry a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "chemistry" ;
+    skos:prefLabel "Chemistry"@en , "Chemie"@de , "Chimie"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:BatteryChemistries .
+
+m5:Char-nominal-voltage a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "nominal-voltage" ;
+    skos:prefLabel "Nominal voltage"@en , "Nennspannung"@de , "Tension nominale"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "VLT" ;
+    skos:closeMatch brick:ratedVoltageOutput .
+
+m5:Char-capacity a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "capacity" ;
+    skos:prefLabel "Capacity"@en , "Kapazität"@de , "Capacité"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "E09" .
+
+m5:Char-discharge-current a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "discharge-current" ;
+    skos:prefLabel "Discharge current (max)"@en , "Entladestrom (max.)"@de , "Courant de décharge (max.)"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "AMP" ;
+    skos:closeMatch brick:ratedMaximumCurrentOutput .
+
+m5:Char-rechargeable a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "rechargeable" ;
+    skos:prefLabel "Rechargeable"@en , "Wiederaufladbar"@de , "Rechargeable"@fr ;
+    m5:valueKind "yesno" .
+
+m5:Char-cell-size a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "cell-size" ;
+    skos:prefLabel "Size"@en , "Baugröße"@de , "Format"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:BatterySizes .
+
+m5:Char-storage-capacity a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "storage-capacity" ;
+    skos:prefLabel "Capacity"@en , "Kapazität"@de , "Capacité"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "E34" .
+
+m5:Char-interface a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "interface" ;
+    skos:prefLabel "Interface"@en , "Schnittstelle"@de , "Interface"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-read-speed a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "read-speed" ;
+    skos:prefLabel "Read speed"@en , "Lesegeschwindigkeit"@de , "Vitesse de lecture"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "MB/s" .
+
+m5:Char-write-speed a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "write-speed" ;
+    skos:prefLabel "Write speed"@en , "Schreibgeschwindigkeit"@de , "Vitesse d’écriture"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "MB/s" .
+
+m5:Char-speed-class a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "speed-class" ;
+    skos:prefLabel "Speed class"@en , "Geschwindigkeitsklasse"@de , "Classe de vitesse"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:SpeedClasses .
+
+m5:Char-core a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "core" ;
+    skos:prefLabel "Processor"@en , "Prozessor"@de , "Processeur"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-clock a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "clock" ;
+    skos:prefLabel "Clock"@en , "Takt"@de , "Fréquence"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MHZ" .
+
+m5:Char-ram a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "ram" ;
+    skos:prefLabel "RAM"@en , "Arbeitsspeicher"@de , "Mémoire vive"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-flash a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "flash" ;
+    skos:prefLabel "Flash"@en , "Flash-Speicher"@de , "Mémoire flash"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-logic-level a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "logic-level" ;
+    skos:prefLabel "Logic level"@en , "Logikpegel"@de , "Niveau logique"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "VLT" .
+
+m5:Char-gpio-count a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "gpio-count" ;
+    skos:prefLabel "GPIO pins"@en , "GPIO-Pins"@de , "Broches GPIO"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-radio a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "radio" ;
+    skos:prefLabel "Radio"@en , "Funk"@de , "Radio"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-measured-quantity a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "measured-quantity" ;
+    skos:prefLabel "Measures"@en , "Misst"@de , "Mesure"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-measuring-range a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "measuring-range" ;
+    skos:prefLabel "Measuring range"@en , "Messbereich"@de , "Plage de mesure"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-accuracy a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "accuracy" ;
+    skos:prefLabel "Accuracy"@en , "Genauigkeit"@de , "Précision"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-speed a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "speed" ;
+    skos:prefLabel "Speed"@en , "Drehzahl"@de , "Vitesse de rotation"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "M46" .
+
+m5:Char-torque a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "torque" ;
+    skos:prefLabel "Torque"@en , "Drehmoment"@de , "Couple"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "NU" .
+
+m5:Char-servo-speed a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "servo-speed" ;
+    skos:prefLabel "Time per 60°"@en , "Zeit pro 60°"@de , "Temps pour 60°"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "SEC" .
+
+m5:Char-rotation-angle a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "rotation-angle" ;
+    skos:prefLabel "Rotation angle"@en , "Drehwinkel"@de , "Angle de rotation"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "DD" .
+
+m5:Char-coil-voltage a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "coil-voltage" ;
+    skos:prefLabel "Coil voltage"@en , "Spulenspannung"@de , "Tension de bobine"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "VLT" .
+
+m5:Char-contact-rating a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "contact-rating" ;
+    skos:prefLabel "Contact rating"@en , "Kontaktbelastbarkeit"@de , "Pouvoir de coupure"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-contact-form a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "contact-form" ;
+    skos:prefLabel "Contacts"@en , "Kontakte"@de , "Contacts"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:ContactForms .
+
+m5:Char-luminous-flux a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "luminous-flux" ;
+    skos:prefLabel "Luminous flux"@en , "Lichtstrom"@de , "Flux lumineux"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "LUM" ;
+    skos:exactMatch brick:ratedLuminousFlux .
+
+m5:Char-colour-temperature a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "colour-temperature" ;
+    skos:prefLabel "Colour temperature"@en , "Farbtemperatur"@de , "Température de couleur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "KEL" ;
+    skos:exactMatch brick:ratedCorrelatedColorTemperature .
+
+m5:Char-lamp-base a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "lamp-base" ;
+    skos:prefLabel "Base"@en , "Sockel"@de , "Culot"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-diagonal a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "diagonal" ;
+    skos:prefLabel "Diagonal"@en , "Diagonale"@de , "Diagonale"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "INH" .
+
+m5:Char-resolution a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "resolution" ;
+    skos:prefLabel "Resolution"@en , "Auflösung"@de , "Résolution"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-driver a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "driver" ;
+    skos:prefLabel "Driver"@en , "Treiber"@de , "Pilote"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-value a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "value" ;
+    skos:prefLabel "Value"@en , "Wert"@de , "Valeur"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-tolerance a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "tolerance" ;
+    skos:prefLabel "Tolerance"@en , "Toleranz"@de , "Tolérance"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "P1" .
+
+m5:Char-rating a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "rating" ;
+    skos:prefLabel "Rating"@en , "Belastbarkeit"@de , "Valeur nominale"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-package a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "package" ;
+    skos:prefLabel "Package"@en , "Bauform"@de , "Boîtier"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-cable-length a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "cable-length" ;
+    skos:prefLabel "Cable length"@en , "Kabellänge"@de , "Longueur de câble"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MTR" .
+
+m5:Char-cross-section a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "cross-section" ;
+    skos:prefLabel "Conductor cross-section"@en , "Leiterquerschnitt"@de , "Section du conducteur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMK" .
+
+m5:Char-material a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "material" ;
+    skos:prefLabel "Material"@en , "Material"@de , "Matériau"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:FilamentMaterials .
+
+m5:Char-filament-diameter a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "filament-diameter" ;
+    skos:prefLabel "Diameter"@en , "Durchmesser"@de , "Diamètre"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+# ---- Choices -------------------------------------------------------------
+
+m5:CurrentTypes a skos:ConceptScheme ;
+    skos:prefLabel "Current types"@en , "Stromarten"@de , "Types de courant"@fr .
+
+m5:CurrentTypes-ac a skos:Concept ; skos:inScheme m5:CurrentTypes ; skos:topConceptOf m5:CurrentTypes ;
+    skos:notation "ac" ;
+    skos:prefLabel "AC"@en , "Wechselstrom"@de , "Alternatif"@fr .
+
+m5:CurrentTypes-dc a skos:Concept ; skos:inScheme m5:CurrentTypes ; skos:topConceptOf m5:CurrentTypes ;
+    skos:notation "dc" ;
+    skos:prefLabel "DC"@en , "Gleichstrom"@de , "Continu"@fr .
+
+m5:BatteryChemistries a skos:ConceptScheme ;
+    skos:prefLabel "Battery chemistries"@en , "Batteriechemien"@de , "Chimies de batterie"@fr .
+
+m5:BatteryChemistries-alkaline a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "alkaline" ;
+    skos:prefLabel "Alkaline"@en , "Alkali-Mangan"@de , "Alcaline"@fr .
+
+m5:BatteryChemistries-zinc-carbon a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "zinc-carbon" ;
+    skos:prefLabel "Zinc-carbon"@en , "Zink-Kohle"@de , "Saline"@fr .
+
+m5:BatteryChemistries-nimh a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "nimh" ;
+    skos:prefLabel "NiMH"@en , "NiMH"@de , "NiMH"@fr .
+
+m5:BatteryChemistries-nicd a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "nicd" ;
+    skos:prefLabel "NiCd"@en , "NiCd"@de , "NiCd"@fr .
+
+m5:BatteryChemistries-li-ion a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "li-ion" ;
+    skos:prefLabel "Li-ion"@en , "Li-Ion"@de , "Li-ion"@fr .
+
+m5:BatteryChemistries-lipo a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "lipo" ;
+    skos:prefLabel "LiPo"@en , "LiPo"@de , "LiPo"@fr .
+
+m5:BatteryChemistries-lifepo4 a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "lifepo4" ;
+    skos:prefLabel "LiFePO4"@en , "LiFePO4"@de , "LiFePO4"@fr .
+
+m5:BatteryChemistries-lithium a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "lithium" ;
+    skos:prefLabel "Lithium (primary)"@en , "Lithium (nicht aufladbar)"@de , "Lithium (non rechargeable)"@fr .
+
+m5:BatteryChemistries-silver-oxide a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "silver-oxide" ;
+    skos:prefLabel "Silver oxide"@en , "Silberoxid"@de , "Oxyde d’argent"@fr .
+
+m5:BatteryChemistries-lead-acid a skos:Concept ; skos:inScheme m5:BatteryChemistries ; skos:topConceptOf m5:BatteryChemistries ;
+    skos:notation "lead-acid" ;
+    skos:prefLabel "Lead-acid"@en , "Blei-Säure"@de , "Plomb-acide"@fr .
+
+m5:SpeedClasses a skos:ConceptScheme ;
+    skos:prefLabel "Memory card speed classes"@en , "Geschwindigkeitsklassen von Speicherkarten"@de , "Classes de vitesse des cartes mémoire"@fr .
+
+m5:SpeedClasses-class-4 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "class-4" ;
+    skos:prefLabel "Class 4"@en , "Class 4"@de , "Classe 4"@fr .
+
+m5:SpeedClasses-class-10 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "class-10" ;
+    skos:prefLabel "Class 10"@en , "Class 10"@de , "Classe 10"@fr .
+
+m5:SpeedClasses-u1 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "u1" ;
+    skos:prefLabel "UHS U1"@en , "UHS U1"@de , "UHS U1"@fr .
+
+m5:SpeedClasses-u3 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "u3" ;
+    skos:prefLabel "UHS U3"@en , "UHS U3"@de , "UHS U3"@fr .
+
+m5:SpeedClasses-v30 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "v30" ;
+    skos:prefLabel "V30"@en , "V30"@de , "V30"@fr .
+
+m5:SpeedClasses-v60 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "v60" ;
+    skos:prefLabel "V60"@en , "V60"@de , "V60"@fr .
+
+m5:SpeedClasses-a1 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "a1" ;
+    skos:prefLabel "A1"@en , "A1"@de , "A1"@fr .
+
+m5:SpeedClasses-a2 a skos:Concept ; skos:inScheme m5:SpeedClasses ; skos:topConceptOf m5:SpeedClasses ;
+    skos:notation "a2" ;
+    skos:prefLabel "A2"@en , "A2"@de , "A2"@fr .
+
+m5:ContactForms a skos:ConceptScheme ;
+    skos:prefLabel "Relay contact forms"@en , "Relais-Kontaktformen"@de , "Formes de contact de relais"@fr .
+
+m5:ContactForms-spst-no a skos:Concept ; skos:inScheme m5:ContactForms ; skos:topConceptOf m5:ContactForms ;
+    skos:notation "spst-no" ;
+    skos:prefLabel "1 normally open (SPST-NO)"@en , "1 Schließer (SPST-NO)"@de , "1 contact NO (SPST-NO)"@fr .
+
+m5:ContactForms-spdt a skos:Concept ; skos:inScheme m5:ContactForms ; skos:topConceptOf m5:ContactForms ;
+    skos:notation "spdt" ;
+    skos:prefLabel "1 changeover (SPDT)"@en , "1 Wechsler (SPDT)"@de , "1 inverseur (SPDT)"@fr .
+
+m5:ContactForms-dpdt a skos:Concept ; skos:inScheme m5:ContactForms ; skos:topConceptOf m5:ContactForms ;
+    skos:notation "dpdt" ;
+    skos:prefLabel "2 changeover (DPDT)"@en , "2 Wechsler (DPDT)"@de , "2 inverseurs (DPDT)"@fr .
+
+m5:FilamentMaterials a skos:ConceptScheme ;
+    skos:prefLabel "Filament materials"@en , "Filamentmaterialien"@de , "Matériaux de filament"@fr .
+
+m5:FilamentMaterials-pla a skos:Concept ; skos:inScheme m5:FilamentMaterials ; skos:topConceptOf m5:FilamentMaterials ;
+    skos:notation "pla" ;
+    skos:prefLabel "PLA"@en , "PLA"@de , "PLA"@fr .
+
+m5:FilamentMaterials-petg a skos:Concept ; skos:inScheme m5:FilamentMaterials ; skos:topConceptOf m5:FilamentMaterials ;
+    skos:notation "petg" ;
+    skos:prefLabel "PETG"@en , "PETG"@de , "PETG"@fr .
+
+m5:FilamentMaterials-abs a skos:Concept ; skos:inScheme m5:FilamentMaterials ; skos:topConceptOf m5:FilamentMaterials ;
+    skos:notation "abs" ;
+    skos:prefLabel "ABS"@en , "ABS"@de , "ABS"@fr .
+
+m5:FilamentMaterials-asa a skos:Concept ; skos:inScheme m5:FilamentMaterials ; skos:topConceptOf m5:FilamentMaterials ;
+    skos:notation "asa" ;
+    skos:prefLabel "ASA"@en , "ASA"@de , "ASA"@fr .
+
+m5:FilamentMaterials-tpu a skos:Concept ; skos:inScheme m5:FilamentMaterials ; skos:topConceptOf m5:FilamentMaterials ;
+    skos:notation "tpu" ;
+    skos:prefLabel "TPU"@en , "TPU"@de , "TPU"@fr .
+
+m5:FilamentMaterials-nylon a skos:Concept ; skos:inScheme m5:FilamentMaterials ; skos:topConceptOf m5:FilamentMaterials ;
+    skos:notation "nylon" ;
+    skos:prefLabel "Nylon (PA)"@en , "Nylon (PA)"@de , "Nylon (PA)"@fr .
+
+m5:BatterySizes a skos:Collection ;
+    skos:prefLabel "Battery sizes"@en , "Batteriegrößen"@de , "Formats de piles"@fr ;
+    rdfs:comment "The cell sizes of the battery connectors (m5:Connector-battery), without the leads of packs."@en ;
+    skos:member m5:Connector-aa , m5:Connector-aaa , m5:Connector-c , m5:Connector-d , m5:Connector-9v , m5:Connector-4-5v , m5:Connector-18650 , m5:Connector-21700 , m5:Connector-26650 , m5:Connector-14500 , m5:Connector-16340 , m5:Connector-cr2032 , m5:Connector-cr2025 , m5:Connector-cr2016 , m5:Connector-cr2450 , m5:Connector-cr1220 , m5:Connector-lr44 .
+
+# ---- Templates -----------------------------------------------------------
+
+m5:SheetGeneral a m5:SheetTemplate ;
+    m5:asks ( m5:Char-length m5:Char-width m5:Char-height m5:Char-weight m5:Char-operating-temperature ) .
+
+m5:SheetPowerSupplies a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPowerSupplies ;
+    m5:asks ( m5:Char-input-voltage m5:Char-output-voltage m5:Char-output-current m5:Char-output-power m5:Char-current-type m5:Char-efficiency ) .
+
+m5:SheetPowerConverters a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPowerConverters ;
+    m5:asks ( m5:Char-input-voltage m5:Char-output-voltage m5:Char-output-current m5:Char-efficiency ) .
+
+m5:SheetPowerBatteries a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPowerBatteries ;
+    m5:asks ( m5:Char-cell-size m5:Char-chemistry m5:Char-nominal-voltage m5:Char-capacity m5:Char-discharge-current m5:Char-rechargeable ) .
+
+m5:SheetControllersStorage a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryControllersStorage ;
+    m5:asks ( m5:Char-storage-capacity m5:Char-interface m5:Char-read-speed m5:Char-write-speed m5:Char-speed-class ) .
+
+m5:SheetControllersMcu a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryControllersMcu ;
+    m5:asks ( m5:Char-core m5:Char-clock m5:Char-ram m5:Char-flash m5:Char-input-voltage m5:Char-logic-level m5:Char-gpio-count m5:Char-radio ) .
+
+m5:SheetControllersSbc a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryControllersSbc ;
+    m5:asks ( m5:Char-core m5:Char-clock m5:Char-ram m5:Char-flash m5:Char-input-voltage m5:Char-logic-level m5:Char-gpio-count m5:Char-radio ) .
+
+m5:SheetSensors a m5:SheetTemplate ;
+    m5:forCategory m5:CategorySensors ;
+    m5:asks ( m5:Char-measured-quantity m5:Char-measuring-range m5:Char-accuracy m5:Char-input-voltage m5:Char-interface ) .
+
+m5:SheetActuatorsMotors a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryActuatorsMotors ;
+    m5:asks ( m5:Char-input-voltage m5:Char-input-current m5:Char-speed m5:Char-torque ) .
+
+m5:SheetActuatorsServos a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryActuatorsServos ;
+    m5:asks ( m5:Char-input-voltage m5:Char-torque m5:Char-servo-speed m5:Char-rotation-angle ) .
+
+m5:SheetActuatorsRelays a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryActuatorsRelays ;
+    m5:asks ( m5:Char-coil-voltage m5:Char-contact-rating m5:Char-contact-form ) .
+
+m5:SheetMediaLights a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryMediaLights ;
+    m5:asks ( m5:Char-luminous-flux m5:Char-colour-temperature m5:Char-input-power m5:Char-input-voltage m5:Char-lamp-base ) .
+
+m5:SheetMediaDisplays a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryMediaDisplays ;
+    m5:asks ( m5:Char-diagonal m5:Char-resolution m5:Char-driver m5:Char-interface m5:Char-input-voltage ) .
+
+m5:SheetComponentsPassives a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryComponentsPassives ;
+    m5:asks ( m5:Char-value m5:Char-tolerance m5:Char-rating m5:Char-package ) .
+
+m5:SheetCablesCables a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryCablesCables ;
+    m5:asks ( m5:Char-cable-length m5:Char-cross-section ) .
+
+m5:SheetConsumablesFilament a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryConsumablesFilament ;
+    m5:asks ( m5:Char-material m5:Char-filament-diameter ) .

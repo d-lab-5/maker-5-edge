@@ -372,6 +372,40 @@ m5:Char-filament-diameter a m5:Characteristic ; skos:inScheme m5:Characteristics
     m5:valueKind "number" ;
     m5:unitCode "MMT" .
 
+m5:Char-wifi-standard a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "wifi-standard" ;
+    skos:prefLabel "Wi-Fi standard"@en , "WLAN-Standard"@de , "Norme Wi-Fi"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:WifiStandards .
+
+m5:Char-wifi-bands a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "wifi-bands" ;
+    skos:prefLabel "Wi-Fi bands"@en , "WLAN-Frequenzbänder"@de , "Bandes Wi-Fi"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:WifiBands .
+
+m5:Char-link-speed a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "link-speed" ;
+    skos:prefLabel "Maximum speed"@en , "Maximale Datenrate"@de , "Débit maximal"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "Mbit/s" .
+
+m5:Char-ethernet-ports a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "ethernet-ports" ;
+    skos:prefLabel "Ethernet ports"@en , "Ethernet-Anschlüsse"@de , "Ports Ethernet"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-chipset a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "chipset" ;
+    skos:prefLabel "Chipset"@en , "Chipsatz"@de , "Chipset"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-linux-driver a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "linux-driver" ;
+    skos:prefLabel "Works on Linux without an extra driver"@en , "Läuft unter Linux ohne zusätzlichen Treiber"@de , "Fonctionne sous Linux sans pilote supplémentaire"@fr ;
+    m5:valueKind "yesno" .
+
 # ---- Choices -------------------------------------------------------------
 
 m5:CurrentTypes a skos:ConceptScheme ;
@@ -478,6 +512,48 @@ m5:ContactForms-dpdt a skos:Concept ; skos:inScheme m5:ContactForms ; skos:topCo
     skos:notation "dpdt" ;
     skos:prefLabel "2 changeover (DPDT)"@en , "2 Wechsler (DPDT)"@de , "2 inverseurs (DPDT)"@fr .
 
+m5:WifiStandards a skos:ConceptScheme ;
+    skos:prefLabel "Wi-Fi standards"@en , "WLAN-Standards"@de , "Normes Wi-Fi"@fr .
+
+m5:WifiStandards-802-11g a skos:Concept ; skos:inScheme m5:WifiStandards ; skos:topConceptOf m5:WifiStandards ;
+    skos:notation "802-11g" ;
+    skos:prefLabel "802.11b/g (Wi-Fi 3)"@en , "802.11b/g (Wi-Fi 3)"@de , "802.11b/g (Wi-Fi 3)"@fr .
+
+m5:WifiStandards-802-11n a skos:Concept ; skos:inScheme m5:WifiStandards ; skos:topConceptOf m5:WifiStandards ;
+    skos:notation "802-11n" ;
+    skos:prefLabel "802.11n (Wi-Fi 4)"@en , "802.11n (Wi-Fi 4)"@de , "802.11n (Wi-Fi 4)"@fr .
+
+m5:WifiStandards-802-11ac a skos:Concept ; skos:inScheme m5:WifiStandards ; skos:topConceptOf m5:WifiStandards ;
+    skos:notation "802-11ac" ;
+    skos:prefLabel "802.11ac (Wi-Fi 5)"@en , "802.11ac (Wi-Fi 5)"@de , "802.11ac (Wi-Fi 5)"@fr .
+
+m5:WifiStandards-802-11ax a skos:Concept ; skos:inScheme m5:WifiStandards ; skos:topConceptOf m5:WifiStandards ;
+    skos:notation "802-11ax" ;
+    skos:prefLabel "802.11ax (Wi-Fi 6)"@en , "802.11ax (Wi-Fi 6)"@de , "802.11ax (Wi-Fi 6)"@fr .
+
+m5:WifiStandards-802-11ax-6e a skos:Concept ; skos:inScheme m5:WifiStandards ; skos:topConceptOf m5:WifiStandards ;
+    skos:notation "802-11ax-6e" ;
+    skos:prefLabel "802.11ax (Wi-Fi 6E)"@en , "802.11ax (Wi-Fi 6E)"@de , "802.11ax (Wi-Fi 6E)"@fr .
+
+m5:WifiStandards-802-11be a skos:Concept ; skos:inScheme m5:WifiStandards ; skos:topConceptOf m5:WifiStandards ;
+    skos:notation "802-11be" ;
+    skos:prefLabel "802.11be (Wi-Fi 7)"@en , "802.11be (Wi-Fi 7)"@de , "802.11be (Wi-Fi 7)"@fr .
+
+m5:WifiBands a skos:ConceptScheme ;
+    skos:prefLabel "Wi-Fi bands"@en , "WLAN-Frequenzbänder"@de , "Bandes Wi-Fi"@fr .
+
+m5:WifiBands-2-4ghz a skos:Concept ; skos:inScheme m5:WifiBands ; skos:topConceptOf m5:WifiBands ;
+    skos:notation "2-4ghz" ;
+    skos:prefLabel "2.4 GHz"@en , "2,4 GHz"@de , "2,4 GHz"@fr .
+
+m5:WifiBands-dual a skos:Concept ; skos:inScheme m5:WifiBands ; skos:topConceptOf m5:WifiBands ;
+    skos:notation "dual" ;
+    skos:prefLabel "2.4 and 5 GHz"@en , "2,4 und 5 GHz"@de , "2,4 et 5 GHz"@fr .
+
+m5:WifiBands-tri a skos:Concept ; skos:inScheme m5:WifiBands ; skos:topConceptOf m5:WifiBands ;
+    skos:notation "tri" ;
+    skos:prefLabel "2.4, 5 and 6 GHz"@en , "2,4, 5 und 6 GHz"@de , "2,4, 5 et 6 GHz"@fr .
+
 m5:FilamentMaterials a skos:ConceptScheme ;
     skos:prefLabel "Filament materials"@en , "Filamentmaterialien"@de , "Matériaux de filament"@fr .
 
@@ -574,3 +650,7 @@ m5:SheetCablesCables a m5:SheetTemplate ;
 m5:SheetConsumablesFilament a m5:SheetTemplate ;
     m5:forCategory m5:CategoryConsumablesFilament ;
     m5:asks ( m5:Char-material m5:Char-filament-diameter ) .
+
+m5:SheetCommunicationNetworking a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryCommunicationNetworking ;
+    m5:asks ( m5:Char-interface m5:Char-wifi-standard m5:Char-wifi-bands m5:Char-link-speed m5:Char-ethernet-ports m5:Char-chipset m5:Char-linux-driver ) .

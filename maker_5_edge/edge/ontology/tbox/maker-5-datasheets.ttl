@@ -401,6 +401,24 @@ m5:Char-chipset a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:prefLabel "Chipset"@en , "Chipsatz"@de , "Chipset"@fr ;
     m5:valueKind "text" .
 
+m5:Char-switch-channels a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "switch-channels" ;
+    skos:prefLabel "Channels"@en , "Kanäle"@de , "Canaux"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-max-load a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "max-load" ;
+    skos:prefLabel "Maximum load"@en , "Maximale Last"@de , "Charge maximale"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "WTT" ;
+    skos:closeMatch brick:ratedPowerOutput .
+
+m5:Char-power-metering a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "power-metering" ;
+    skos:prefLabel "Measures power"@en , "Misst Leistung"@de , "Mesure la puissance"@fr ;
+    m5:valueKind "yesno" .
+
 m5:Char-linux-driver a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:notation "linux-driver" ;
     skos:prefLabel "Works on Linux without an extra driver"@en , "Läuft unter Linux ohne zusätzlichen Treiber"@de , "Fonctionne sous Linux sans pilote supplémentaire"@fr ;
@@ -650,6 +668,10 @@ m5:SheetCablesCables a m5:SheetTemplate ;
 m5:SheetConsumablesFilament a m5:SheetTemplate ;
     m5:forCategory m5:CategoryConsumablesFilament ;
     m5:asks ( m5:Char-material m5:Char-filament-diameter ) .
+
+m5:SheetActuatorsSwitches a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryActuatorsSwitches ;
+    m5:asks ( m5:Char-switch-channels m5:Char-input-voltage m5:Char-contact-rating m5:Char-max-load m5:Char-radio m5:Char-power-metering ) .
 
 m5:SheetCommunicationNetworking a m5:SheetTemplate ;
     m5:forCategory m5:CategoryCommunicationNetworking ;

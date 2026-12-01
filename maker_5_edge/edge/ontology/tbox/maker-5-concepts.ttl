@@ -121,7 +121,7 @@ m5:CategorySensorsElectrical a skos:Concept ; skos:inScheme m5:ArticleCategories
 m5:CategoryActuators a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
     skos:notation "actuators" ;
     skos:prefLabel "Actuators"@en , "Aktoren"@de , "Actionneurs"@fr ;
-    skos:narrower m5:CategoryActuatorsMotors , m5:CategoryActuatorsServos , m5:CategoryActuatorsRelays , m5:CategoryActuatorsLocks , m5:CategoryActuatorsPumps .
+    skos:narrower m5:CategoryActuatorsMotors , m5:CategoryActuatorsServos , m5:CategoryActuatorsRelays , m5:CategoryActuatorsLocks , m5:CategoryActuatorsPumps , m5:CategoryActuatorsSwitches .
 
 m5:CategoryActuatorsMotors a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
     skos:notation "actuators/motors" ;
@@ -142,6 +142,11 @@ m5:CategoryActuatorsLocks a skos:Concept ; skos:inScheme m5:ArticleCategories ; 
 m5:CategoryActuatorsPumps a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
     skos:notation "actuators/pumps" ;
     skos:prefLabel "Pumps & valves"@en , "Pumpen & Ventile"@de , "Pompes & vannes"@fr .
+
+m5:CategoryActuatorsSwitches a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
+    skos:notation "actuators/switches" ;
+    skos:prefLabel "Switch actuators & smart plugs"@en , "Schaltaktoren & Zwischenstecker"@de , "Actionneurs de commutation & prises connectées"@fr ;
+    skos:definition "What switches a load on and off: switch actuators, smart plugs, relay modules for the wall or DIN rail. A button a person presses is in Sensors › Buttons & switches."@en , "Was eine Last ein- und ausschaltet: Schaltaktoren, Zwischenstecker, Relaismodule für Unterputz oder Hutschiene. Ein Taster, den ein Mensch drückt, steht unter Sensoren › Taster & Schalter."@de .
 
 m5:CategoryPower a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
     skos:notation "power" ;

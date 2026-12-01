@@ -419,6 +419,41 @@ m5:Char-power-metering a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:prefLabel "Measures power"@en , "Misst Leistung"@de , "Mesure la puissance"@fr ;
     m5:valueKind "yesno" .
 
+m5:Char-fan-size a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "fan-size" ;
+    skos:prefLabel "Frame size"@en , "Baugröße"@de , "Taille du cadre"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-airflow a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "airflow" ;
+    skos:prefLabel "Airflow"@en , "Luftstrom"@de , "Débit d’air"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "m³/h" .
+
+m5:Char-noise a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "noise" ;
+    skos:prefLabel "Noise"@en , "Geräusch"@de , "Bruit"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "dB(A)" .
+
+m5:Char-ip-rating a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "ip-rating" ;
+    skos:prefLabel "Protection (IP)"@en , "Schutzart (IP)"@de , "Indice de protection (IP)"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:IpRatings .
+
+m5:Char-bearing a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "bearing" ;
+    skos:prefLabel "Bearing"@en , "Lager"@de , "Roulement"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:FanBearings .
+
+m5:Char-pwm a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "pwm" ;
+    skos:prefLabel "Speed control (PWM)"@en , "Drehzahlregelung (PWM)"@de , "Régulation de vitesse (PWM)"@fr ;
+    m5:valueKind "yesno" .
+
 m5:Char-linux-driver a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:notation "linux-driver" ;
     skos:prefLabel "Works on Linux without an extra driver"@en , "Läuft unter Linux ohne zusätzlichen Treiber"@de , "Fonctionne sous Linux sans pilote supplémentaire"@fr ;
@@ -572,6 +607,64 @@ m5:WifiBands-tri a skos:Concept ; skos:inScheme m5:WifiBands ; skos:topConceptOf
     skos:notation "tri" ;
     skos:prefLabel "2.4, 5 and 6 GHz"@en , "2,4, 5 und 6 GHz"@de , "2,4, 5 et 6 GHz"@fr .
 
+m5:IpRatings a skos:ConceptScheme ;
+    skos:prefLabel "IP protection classes (IEC 60529)"@en , "IP-Schutzarten (IEC 60529)"@de , "Indices de protection IP (CEI 60529)"@fr .
+
+m5:IpRatings-ip20 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip20" ;
+    skos:prefLabel "IP20"@en , "IP20"@de , "IP20"@fr .
+
+m5:IpRatings-ipx4 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ipx4" ;
+    skos:prefLabel "IPX4"@en , "IPX4"@de , "IPX4"@fr .
+
+m5:IpRatings-ip44 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip44" ;
+    skos:prefLabel "IP44"@en , "IP44"@de , "IP44"@fr .
+
+m5:IpRatings-ip54 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip54" ;
+    skos:prefLabel "IP54"@en , "IP54"@de , "IP54"@fr .
+
+m5:IpRatings-ip55 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip55" ;
+    skos:prefLabel "IP55"@en , "IP55"@de , "IP55"@fr .
+
+m5:IpRatings-ip65 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip65" ;
+    skos:prefLabel "IP65"@en , "IP65"@de , "IP65"@fr .
+
+m5:IpRatings-ip66 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip66" ;
+    skos:prefLabel "IP66"@en , "IP66"@de , "IP66"@fr .
+
+m5:IpRatings-ip67 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip67" ;
+    skos:prefLabel "IP67"@en , "IP67"@de , "IP67"@fr .
+
+m5:IpRatings-ip68 a skos:Concept ; skos:inScheme m5:IpRatings ; skos:topConceptOf m5:IpRatings ;
+    skos:notation "ip68" ;
+    skos:prefLabel "IP68"@en , "IP68"@de , "IP68"@fr .
+
+m5:FanBearings a skos:ConceptScheme ;
+    skos:prefLabel "Fan bearings"@en , "Lüfterlager"@de , "Roulements de ventilateur"@fr .
+
+m5:FanBearings-sleeve a skos:Concept ; skos:inScheme m5:FanBearings ; skos:topConceptOf m5:FanBearings ;
+    skos:notation "sleeve" ;
+    skos:prefLabel "Sleeve"@en , "Gleitlager"@de , "Palier lisse"@fr .
+
+m5:FanBearings-ball a skos:Concept ; skos:inScheme m5:FanBearings ; skos:topConceptOf m5:FanBearings ;
+    skos:notation "ball" ;
+    skos:prefLabel "Ball"@en , "Kugellager"@de , "Roulement à billes"@fr .
+
+m5:FanBearings-fluid a skos:Concept ; skos:inScheme m5:FanBearings ; skos:topConceptOf m5:FanBearings ;
+    skos:notation "fluid" ;
+    skos:prefLabel "Fluid dynamic / hydraulic"@en , "Fluid-dynamisch / hydraulisch"@de , "Fluide dynamique / hydraulique"@fr .
+
+m5:FanBearings-magnetic a skos:Concept ; skos:inScheme m5:FanBearings ; skos:topConceptOf m5:FanBearings ;
+    skos:notation "magnetic" ;
+    skos:prefLabel "Magnetic"@en , "Magnetlager"@de , "Magnétique"@fr .
+
 m5:FilamentMaterials a skos:ConceptScheme ;
     skos:prefLabel "Filament materials"@en , "Filamentmaterialien"@de , "Matériaux de filament"@fr .
 
@@ -672,6 +765,10 @@ m5:SheetConsumablesFilament a m5:SheetTemplate ;
 m5:SheetActuatorsSwitches a m5:SheetTemplate ;
     m5:forCategory m5:CategoryActuatorsSwitches ;
     m5:asks ( m5:Char-switch-channels m5:Char-input-voltage m5:Char-contact-rating m5:Char-max-load m5:Char-radio m5:Char-power-metering ) .
+
+m5:SheetActuatorsFans a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryActuatorsFans ;
+    m5:asks ( m5:Char-current-type m5:Char-input-voltage m5:Char-input-current m5:Char-input-power m5:Char-fan-size m5:Char-airflow m5:Char-speed m5:Char-noise m5:Char-ip-rating m5:Char-bearing m5:Char-pwm ) .
 
 m5:SheetCommunicationNetworking a m5:SheetTemplate ;
     m5:forCategory m5:CategoryCommunicationNetworking ;

@@ -121,7 +121,7 @@ m5:CategorySensorsElectrical a skos:Concept ; skos:inScheme m5:ArticleCategories
 m5:CategoryActuators a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
     skos:notation "actuators" ;
     skos:prefLabel "Actuators"@en , "Aktoren"@de , "Actionneurs"@fr ;
-    skos:narrower m5:CategoryActuatorsMotors , m5:CategoryActuatorsServos , m5:CategoryActuatorsRelays , m5:CategoryActuatorsLocks , m5:CategoryActuatorsPumps , m5:CategoryActuatorsSwitches .
+    skos:narrower m5:CategoryActuatorsMotors , m5:CategoryActuatorsServos , m5:CategoryActuatorsRelays , m5:CategoryActuatorsLocks , m5:CategoryActuatorsPumps , m5:CategoryActuatorsSwitches , m5:CategoryActuatorsFans .
 
 m5:CategoryActuatorsMotors a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
     skos:notation "actuators/motors" ;
@@ -142,6 +142,11 @@ m5:CategoryActuatorsLocks a skos:Concept ; skos:inScheme m5:ArticleCategories ; 
 m5:CategoryActuatorsPumps a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
     skos:notation "actuators/pumps" ;
     skos:prefLabel "Pumps & valves"@en , "Pumpen & Ventile"@de , "Pompes & vannes"@fr .
+
+m5:CategoryActuatorsFans a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
+    skos:notation "actuators/fans" ;
+    skos:prefLabel "Fans & ventilators"@en , "Lüfter & Ventilatoren"@de , "Ventilateurs"@fr ;
+    skos:definition "What moves air: PC and case fans, blowers, duct and wall fans, ventilators."@en , "Was Luft bewegt: PC- und Gehäuselüfter, Radiallüfter, Rohr- und Wandlüfter, Ventilatoren."@de .
 
 m5:CategoryActuatorsSwitches a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryActuators ;
     skos:notation "actuators/switches" ;
@@ -750,6 +755,36 @@ m5:Connector-iec-c19 a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:prefLabel "IEC C19/C20"@en , "IEC C19/C20"@de , "IEC C19/C20"@fr ;
     skos:altLabel "server 16a" ;
     skos:definition "Larger, pins side by side; servers, UPS, 16 A."@en , "Größer, Kontakte nebeneinander; Server, USV, 16 A."@de .
+
+m5:Connector-ac-bare-2 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "ac-bare-2" ;
+    skos:prefLabel "Mains cable, 2 bare wires (L, N)"@en , "Netzkabel, 2 offene Adern (L, N)"@de , "Câble secteur, 2 fils nus (L, N)"@fr ;
+    skos:altLabel "raw cable offene enden litze anschlusskabel fils nus 2-adrig" ;
+    skos:definition "Cable ending in two stripped wires, brown and blue; double-insulated devices, lamps, fans."@en , "Kabel mit zwei abisolierten Adern, braun und blau; schutzisolierte Geräte, Leuchten, Lüfter."@de ;
+    m5:fitsInto m5:Connector-ac-screw-2 , m5:Connector-ac-screw-3 , m5:Connector-lever-terminal .
+
+m5:Connector-ac-bare-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "ac-bare-3" ;
+    skos:prefLabel "Mains cable, 3 bare wires (L, N, PE)"@en , "Netzkabel, 3 offene Adern (L, N, PE)"@de , "Câble secteur, 3 fils nus (L, N, PE)"@fr ;
+    skos:altLabel "raw cable offene enden litze anschlusskabel fils nus 3-adrig schutzleiter" ;
+    skos:definition "Cable ending in three stripped wires: brown, blue, green-yellow; earthed devices."@en , "Kabel mit drei abisolierten Adern: braun, blau, grün-gelb; geerdete Geräte."@de ;
+    m5:fitsInto m5:Connector-ac-screw-3 , m5:Connector-lever-terminal .
+
+m5:Connector-ac-screw-2 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "ac-screw-2" ;
+    skos:prefLabel "Mains screw terminal, 2 poles (L, N)"@en , "Netz-Schraubklemme, 2-polig (L, N)"@de , "Bornier secteur à vis, 2 pôles (L, N)"@fr ;
+    skos:altLabel "schraubklemme klemmleiste lüsterklemme terminal bornier 2-polig" ;
+    skos:definition "Two screws for L and N; lamps, fans, switch actuators wired in."@en , "Zwei Schrauben für L und N; fest angeschlossene Leuchten, Lüfter, Schaltaktoren."@de .
+
+m5:Connector-ac-screw-3 a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-ac ;
+    skos:notation "ac-screw-3" ;
+    skos:prefLabel "Mains screw terminal, 3 poles (L, N, PE)"@en , "Netz-Schraubklemme, 3-polig (L, N, PE)"@de , "Bornier secteur à vis, 3 pôles (L, N, PE)"@fr ;
+    skos:altLabel "schraubklemme klemmleiste lüsterklemme terminal bornier 3-polig schutzleiter" ;
+    skos:definition "Three screws for L, N and earth; earthed devices wired in."@en , "Drei Schrauben für L, N und Schutzleiter; fest angeschlossene geerdete Geräte."@de .
 
 m5:Connector-dc a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:topConceptOf m5:Connectors ;

@@ -105,6 +105,9 @@
     // a "What is this?" item (ADR-0028) has no place yet: the person picks one at check-in
     let boxes = [];
     if (!x.placeId && !known) { try { boxes = await core.api("GET", "/api/boxes"); } catch { boxes = []; } }
+    // what is plugged into this computer now: picking one fills maker, name, serial and a category guess
+    let usb = [];
+    if (!known) { try { usb = await core.api("GET", "/api/usb"); } catch { usb = []; } }
     const sure = (k) => (s.sure && s.sure[k] ? ` <small class="sure-${esc(s.sure[k])}">${esc(t(`in.sure.${s.sure[k]}`))}</small>` : "");
     const field = (name, label, value, attrs = "") => `<label>${esc(label)}${sure(name)}
       <input name="${name}" value="${esc(value ?? "")}" ${attrs}></label>`;
@@ -121,6 +124,10 @@
       ${V.lines.length ? `<label>${esc(t("or.from"))}<select name="orderLineId">
         <option value="">${esc(t("or.none"))}</option>
         ${V.lines.map((l) => `<option value="${esc(l.id)}" ${s.orderLineId === l.id ? "selected" : ""}>${esc(l.title.slice(0, 60))} × ${l.qty - l.arrived}</option>`).join("")}
+      </select></label>` : ""}
+      ${usb.length ? `<label>${esc(t("in.usb"))}<select name="usb">
+        <option value="">${esc(t("in.usbPick"))}</option>
+        ${usb.map((d, i) => `<option value="${i}">${esc([d.manufacturer, d.product].filter(Boolean).join(" ") || d.usb_id)} · ${esc(d.usb_id)}</option>`).join("")}
       </select></label>` : ""}
       <fieldset class="intake-what">${WHAT.map((w) => `<label><input type="radio" name="what" value="${w}" ${(s.what || (x.family === "dhc" ? "device" : "")) === w ? "checked" : ""}>
         ${esc(t(`in.what.${w}`))}</label>`).join("")}</fieldset>
@@ -169,6 +176,24 @@
             if (a.manufacturer) q("manufacturer").value = a.manufacturer; if (a.mpn) q("mpn").value = a.mpn;
           }
           q("qty").value = Math.max(1, l.qty - l.arrived);
+          shown();
+        };
+      }
+      if (!known && q("usb")) {
+        q("usb").onchange = () => {
+          const d = usb[Number(q("usb").value)];
+          if (!d || q("usb").value === "") return;
+          const r = form.querySelector('[name="what"][value="device"]');
+          if (r) r.checked = true;
+          q("articleId").value = ""; q("find").value = "";
+          form.querySelector(".intake-new").hidden = false;
+          const maker = (d.manufacturer || "").replace(/\s*(Co\.,?\s*Ltd\.?|Inc\.?|Corp\.?|GmbH)\s*$/i, "").trim();
+          q("name").value = [maker, d.product].filter(Boolean).join(" ");
+          if (maker) q("manufacturer").value = maker;
+          if (d.category) q("category").value = d.category;
+          if (d.serial) q("serial").value = d.serial;
+          const id = `${t("in.usbNote")} ${d.usb_id}`;
+          if (!q("note").value.includes(d.usb_id)) q("note").value = [q("note").value.trim(), id].filter(Boolean).join(" · ");
           shown();
         };
       }

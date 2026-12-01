@@ -44,6 +44,17 @@ The label's **family** says which inventory it belongs to: `m5` for maker
 parts, `dhc` for devices a smart home can use (PCs, power supplies, routers,
 hubs). Keep it; a `dhc` item is almost always a device.
 
+## 2a. Is it plugged in
+
+For a thing with a USB plug (a mouse, a keyboard, a pen tablet, a Wi-Fi
+adapter, a stick), ask the person to plug it into this computer, then call
+`usb_devices()`. It gives what the device says about itself: its maker and
+name, its `usb_id` (vendor:product), and its serial, or a network adapter's
+MAC address when it has none (`serial_from: mac`). Use them, say where they
+came from, and put the usb_id in the note. The category is a guess from the
+device's classes; check it against the photos. A stick gives its size and
+model only: never ask for or describe its files.
+
 ## 2b. Was it ordered
 
 `orders_open()` lists what was ordered and is expected (ADR-0023): lines

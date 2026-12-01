@@ -47,6 +47,14 @@ CATEGORY_WORDS = (("robots/arms", ("robot arm", "robotic arm")),
                   ("tools/measuring", ("multimeter", "oscilloscope", "logic analyser", "logic analyzer")),
                   ("tools/soldering", ("soldering iron", "soldering station", "hot air")),
                   ("tools/hand", ("tools", "screwdriver", "pliers", "crimp")),
+                  ("peripherals/pen-tablets", ("wacom", "intuos", "pen tablet", "graphics tablet", "drawing tablet", "grafiktablett")),
+                  ("peripherals/webcams", ("webcam",)),
+                  ("peripherals/headsets", ("headset",)),
+                  ("peripherals/hubs-docks", ("usb hub", "usb-hub", "usb-c hub", "docking station", "usb dock", " hub ")),
+                  ("peripherals/keyboards", ("keyboard", "tastatur", "clavier")),
+                  ("peripherals/mice", ("mouse", "mice", "trackball", "maus ", "souris")),
+                  ("peripherals/printers", ("printer", "drucker", "scanner", "imprimante")),
+                  ("peripherals/game-controllers", ("gamepad", "game controller", "joystick")),
                   ("media/displays", (" tv ", "old tv", "monitor", "display", "lcd", "oled", "e-paper")),
                   ("media/audio", ("sound card", "audio", "speaker", "amplifier", "lm386", "microphone", " mic ", "buzzer")),
                   ("media/video", ("video", "hdmi", "composite")),
@@ -81,7 +89,8 @@ CATEGORY_WORDS = (("robots/arms", ("robot arm", "robotic arm")),
                   ("consumables/heat-shrink", ("heat shrink",)),
                   ("components/ics", (" ic ", "chip")))
 MECHANICAL = ("chassis", "mechanical")
-SERIAL = ("controllers/sbc", "controllers/mcu", "controllers/phones", "tools/measuring",
+SERIAL = ("controllers/sbc", "controllers/mcu", "controllers/phones", "tools/measuring", "peripherals/pen-tablets",
+          "peripherals/printers", "peripherals/hubs-docks",
           "robots", "robots/educational", "robots/mobile", "robots/arms")
 
 

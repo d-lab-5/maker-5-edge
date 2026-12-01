@@ -46,6 +46,7 @@ from . import products as pr
 from . import wokwi
 from . import revisions as rv
 from . import selection as sel
+from . import sketches as sk
 from .core import server
 from .core import workspace as ws
 from .edge import cloud
@@ -652,6 +653,50 @@ def intake_drop(item: str):
     if _by_agent():
         return jsonify({"errors": ["an item is dropped by a person, on the page"]}), 403
     return run(mt.drop, item)
+
+
+# ---- sketches: a product drawn by hand with a pen (sketches.py; ADR-0032)
+
+@app.get("/api/products/<p>/sketches")
+def sketch_list(p: str):
+    return run(sk.listing, p)
+
+
+@app.get("/api/products/<p>/sketches/<sid>")
+def sketch_get(p: str, sid: str):
+    return run(sk.get, p, sid)
+
+
+@app.get("/api/products/<p>/sketches/<sid>/sketch.<ext>")
+def sketch_file(p: str, sid: str, ext: str):
+    if ext not in ("svg", "png"):
+        abort(404)
+    try:
+        path = sk.svg_path(p, sid) if ext == "svg" else sk.png_path(p, sid)
+        data = path.read_bytes()
+    except (sk.NotFound, ValueError, OSError):
+        abort(404)
+    return app.response_class(data, mimetype="image/svg+xml" if ext == "svg" else "image/png",
+                              headers={"Cache-Control": "private, no-cache", "X-Content-Type-Options": "nosniff",
+                                       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"})
+
+
+@app.post("/api/products/<p>/sketches")
+def sketch_save(p: str):
+    b = body()
+    return run(sk.save, p, str(b.get("id") or ""), str(b.get("name") or ""), b.get("strokes"), b.get("png"))
+
+
+@app.delete("/api/products/<p>/sketches/<sid>")
+def sketch_remove(p: str, sid: str):
+    return run(sk.remove, p, sid)
+
+
+@app.get("/api/usb")
+def usb_devices():
+    """What is plugged in here over USB (usb.py): ids, names, serial, a category guess; never a stick's files."""
+    from . import usb
+    return jsonify(usb.devices())
 
 
 # ---- orders: an order e-mail into expected parts (ADR-0023)

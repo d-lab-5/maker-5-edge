@@ -55,12 +55,23 @@ evidence: the rules are in [part-image.md](part-image.md), which the
 `image_skill()` tool returns. A drawing marks each of the block's pins once
 with `data-pin`, and `image_draw` refuses one that does not.
 
+## Sketches
+
+The person draws a product by hand on the Sketch tab, with a pen tablet, a
+touch screen or the mouse (ADR-0032). `sketches(product)` lists them;
+`sketch(product, id)` shows you one. Say what you see, ask about what you
+can't read, then add the blocks, modules and interfaces it shows with the
+usual tools, one by one, each confirmed. A sketch changes nothing by itself.
+
 ## The intake
 
 What was scanned at the shelf on the phone (ADR-0022): `intake_list()`,
 `intake_item(id)` with its photos, and `intake_describe(id, suggestion)`.
 How to describe an item is in [intake.md](intake.md), which `intake_skill()`
 returns. A person checks items in on the Intake tab; there is no tool for it.
+For a thing with a USB plug, `usb_devices()` says what is plugged into this
+computer: its maker and name as it gives them, its USB id, and its serial (a
+network adapter's MAC when it has none). Never a stick's files.
 
 ## Connectors
 

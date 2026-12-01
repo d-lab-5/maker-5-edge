@@ -460,6 +460,102 @@ m5:Char-linux-driver a m5:Characteristic ; skos:inScheme m5:Characteristics ;
     skos:prefLabel "Works on Linux without an extra driver"@en , "Läuft unter Linux ohne zusätzlichen Treiber"@de , "Fonctionne sous Linux sans pilote supplémentaire"@fr ;
     m5:valueKind "yesno" .
 
+m5:Char-connection a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "connection" ;
+    skos:prefLabel "Connection"@en , "Verbindung"@de , "Connexion"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:PeripheralConnections .
+
+m5:Char-usb-id a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "usb-id" ;
+    skos:prefLabel "USB ID (vendor:product)"@en , "USB-ID (Hersteller:Produkt)"@de , "ID USB (fabricant:produit)"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-battery-holder a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "battery-holder" ;
+    skos:prefLabel "Takes batteries"@en , "Nimmt Batterien"@de , "Piles utilisées"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:BatterySizes .
+
+m5:Char-dpi a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "dpi" ;
+    skos:prefLabel "Sensor resolution"@en , "Sensorauflösung"@de , "Résolution du capteur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "dpi" .
+
+m5:Char-button-count a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "button-count" ;
+    skos:prefLabel "Buttons"@en , "Tasten"@de , "Boutons"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-layout a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "layout" ;
+    skos:prefLabel "Layout"@en , "Tastenbelegung"@de , "Disposition"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:KeyboardLayouts .
+
+m5:Char-numeric-keypad a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "numeric-keypad" ;
+    skos:prefLabel "Numeric keypad"@en , "Ziffernblock"@de , "Pavé numérique"@fr ;
+    m5:valueKind "yesno" .
+
+m5:Char-active-area a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "active-area" ;
+    skos:prefLabel "Active area"@en , "Aktive Fläche"@de , "Surface active"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-pressure-levels a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "pressure-levels" ;
+    skos:prefLabel "Pressure levels"@en , "Druckstufen"@de , "Niveaux de pression"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-express-keys a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "express-keys" ;
+    skos:prefLabel "Express keys"@en , "Express-Tasten"@de , "Touches express"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-touch a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "touch" ;
+    skos:prefLabel "Touch input"@en , "Touch-Eingabe"@de , "Saisie tactile"@fr ;
+    m5:valueKind "yesno" .
+
+m5:Char-frame-rate a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "frame-rate" ;
+    skos:prefLabel "Frame rate"@en , "Bildrate"@de , "Fréquence d’images"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "fps" .
+
+m5:Char-microphone a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "microphone" ;
+    skos:prefLabel "Microphone"@en , "Mikrofon"@de , "Microphone"@fr ;
+    m5:valueKind "yesno" .
+
+m5:Char-noise-cancelling a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "noise-cancelling" ;
+    skos:prefLabel "Noise cancelling"@en , "Geräuschunterdrückung"@de , "Réduction de bruit"@fr ;
+    m5:valueKind "yesno" .
+
+m5:Char-port-count a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "port-count" ;
+    skos:prefLabel "Ports"@en , "Anschlüsse"@de , "Ports"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-pd-power a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "pd-power" ;
+    skos:prefLabel "Power Delivery"@en , "Power Delivery"@de , "Power Delivery"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "WTT" .
+
+m5:Char-print-technology a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "print-technology" ;
+    skos:prefLabel "Print technology"@en , "Drucktechnik"@de , "Technologie d’impression"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:PrintTechnologies .
+
 # ---- Choices -------------------------------------------------------------
 
 m5:CurrentTypes a skos:ConceptScheme ;
@@ -693,6 +789,67 @@ m5:FilamentMaterials-nylon a skos:Concept ; skos:inScheme m5:FilamentMaterials ;
     skos:notation "nylon" ;
     skos:prefLabel "Nylon (PA)"@en , "Nylon (PA)"@de , "Nylon (PA)"@fr .
 
+m5:PeripheralConnections a skos:ConceptScheme ;
+    skos:prefLabel "Peripheral connections"@en , "Verbindungen von Peripheriegeräten"@de , "Connexions des périphériques"@fr .
+
+m5:PeripheralConnections-usb a skos:Concept ; skos:inScheme m5:PeripheralConnections ; skos:topConceptOf m5:PeripheralConnections ;
+    skos:notation "usb" ;
+    skos:prefLabel "Wired (USB)"@en , "Kabel (USB)"@de , "Filaire (USB)"@fr .
+
+m5:PeripheralConnections-receiver a skos:Concept ; skos:inScheme m5:PeripheralConnections ; skos:topConceptOf m5:PeripheralConnections ;
+    skos:notation "receiver" ;
+    skos:prefLabel "2.4 GHz receiver"@en , "2,4-GHz-Empfänger"@de , "Récepteur 2,4 GHz"@fr .
+
+m5:PeripheralConnections-bluetooth a skos:Concept ; skos:inScheme m5:PeripheralConnections ; skos:topConceptOf m5:PeripheralConnections ;
+    skos:notation "bluetooth" ;
+    skos:prefLabel "Bluetooth"@en , "Bluetooth"@de , "Bluetooth"@fr .
+
+m5:PeripheralConnections-wired-wireless a skos:Concept ; skos:inScheme m5:PeripheralConnections ; skos:topConceptOf m5:PeripheralConnections ;
+    skos:notation "wired-wireless" ;
+    skos:prefLabel "Wired and wireless"@en , "Kabel und kabellos"@de , "Filaire et sans fil"@fr .
+
+m5:KeyboardLayouts a skos:ConceptScheme ;
+    skos:prefLabel "Keyboard layouts"@en , "Tastaturbelegungen"@de , "Dispositions de clavier"@fr .
+
+m5:KeyboardLayouts-de-qwertz a skos:Concept ; skos:inScheme m5:KeyboardLayouts ; skos:topConceptOf m5:KeyboardLayouts ;
+    skos:notation "de-qwertz" ;
+    skos:prefLabel "German (QWERTZ)"@en , "Deutsch (QWERTZ)"@de , "Allemand (QWERTZ)"@fr .
+
+m5:KeyboardLayouts-ch-qwertz a skos:Concept ; skos:inScheme m5:KeyboardLayouts ; skos:topConceptOf m5:KeyboardLayouts ;
+    skos:notation "ch-qwertz" ;
+    skos:prefLabel "Swiss (QWERTZ)"@en , "Schweiz (QWERTZ)"@de , "Suisse (QWERTZ)"@fr .
+
+m5:KeyboardLayouts-fr-azerty a skos:Concept ; skos:inScheme m5:KeyboardLayouts ; skos:topConceptOf m5:KeyboardLayouts ;
+    skos:notation "fr-azerty" ;
+    skos:prefLabel "French (AZERTY)"@en , "Französisch (AZERTY)"@de , "Français (AZERTY)"@fr .
+
+m5:KeyboardLayouts-be-azerty a skos:Concept ; skos:inScheme m5:KeyboardLayouts ; skos:topConceptOf m5:KeyboardLayouts ;
+    skos:notation "be-azerty" ;
+    skos:prefLabel "Belgian (AZERTY)"@en , "Belgisch (AZERTY)"@de , "Belge (AZERTY)"@fr .
+
+m5:KeyboardLayouts-us-qwerty a skos:Concept ; skos:inScheme m5:KeyboardLayouts ; skos:topConceptOf m5:KeyboardLayouts ;
+    skos:notation "us-qwerty" ;
+    skos:prefLabel "US (QWERTY)"@en , "US (QWERTY)"@de , "États-Unis (QWERTY)"@fr .
+
+m5:KeyboardLayouts-uk-qwerty a skos:Concept ; skos:inScheme m5:KeyboardLayouts ; skos:topConceptOf m5:KeyboardLayouts ;
+    skos:notation "uk-qwerty" ;
+    skos:prefLabel "UK (QWERTY)"@en , "UK (QWERTY)"@de , "Royaume-Uni (QWERTY)"@fr .
+
+m5:PrintTechnologies a skos:ConceptScheme ;
+    skos:prefLabel "Print technologies"@en , "Drucktechniken"@de , "Technologies d’impression"@fr .
+
+m5:PrintTechnologies-inkjet a skos:Concept ; skos:inScheme m5:PrintTechnologies ; skos:topConceptOf m5:PrintTechnologies ;
+    skos:notation "inkjet" ;
+    skos:prefLabel "Inkjet"@en , "Tintenstrahl"@de , "Jet d’encre"@fr .
+
+m5:PrintTechnologies-laser a skos:Concept ; skos:inScheme m5:PrintTechnologies ; skos:topConceptOf m5:PrintTechnologies ;
+    skos:notation "laser" ;
+    skos:prefLabel "Laser"@en , "Laser"@de , "Laser"@fr .
+
+m5:PrintTechnologies-thermal a skos:Concept ; skos:inScheme m5:PrintTechnologies ; skos:topConceptOf m5:PrintTechnologies ;
+    skos:notation "thermal" ;
+    skos:prefLabel "Thermal"@en , "Thermo"@de , "Thermique"@fr .
+
 m5:BatterySizes a skos:Collection ;
     skos:prefLabel "Battery sizes"@en , "Batteriegrößen"@de , "Formats de piles"@fr ;
     rdfs:comment "The cell sizes of the battery connectors (m5:Connector-battery), without the leads of packs."@en ;
@@ -774,3 +931,35 @@ m5:SheetActuatorsFans a m5:SheetTemplate ;
 m5:SheetCommunicationNetworking a m5:SheetTemplate ;
     m5:forCategory m5:CategoryCommunicationNetworking ;
     m5:asks ( m5:Char-interface m5:Char-wifi-standard m5:Char-wifi-bands m5:Char-link-speed m5:Char-ethernet-ports m5:Char-chipset m5:Char-linux-driver ) .
+
+m5:SheetPeripherals a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripherals ;
+    m5:asks ( m5:Char-connection m5:Char-interface m5:Char-usb-id m5:Char-battery-holder m5:Char-linux-driver ) .
+
+m5:SheetPeripheralsMice a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsMice ;
+    m5:asks ( m5:Char-dpi m5:Char-button-count ) .
+
+m5:SheetPeripheralsKeyboards a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsKeyboards ;
+    m5:asks ( m5:Char-layout m5:Char-numeric-keypad ) .
+
+m5:SheetPeripheralsPenTablets a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsPenTablets ;
+    m5:asks ( m5:Char-active-area m5:Char-pressure-levels m5:Char-express-keys m5:Char-touch ) .
+
+m5:SheetPeripheralsWebcams a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsWebcams ;
+    m5:asks ( m5:Char-resolution m5:Char-frame-rate m5:Char-microphone ) .
+
+m5:SheetPeripheralsHeadsets a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsHeadsets ;
+    m5:asks ( m5:Char-microphone m5:Char-noise-cancelling ) .
+
+m5:SheetPeripheralsHubsDocks a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsHubsDocks ;
+    m5:asks ( m5:Char-port-count m5:Char-pd-power m5:Char-ethernet-ports ) .
+
+m5:SheetPeripheralsPrinters a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPeripheralsPrinters ;
+    m5:asks ( m5:Char-print-technology m5:Char-resolution ) .

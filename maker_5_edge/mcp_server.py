@@ -50,7 +50,9 @@ server = MCPServer(
         "Fritzing parts: fritzing_search(), fritzing_part(), fritzing_use(). "
         "A block's picture: image_skill() first, then wokwi_search(), image_use(), image_draw(). "
         "Code on GitHub: repo_status(), repo_files(), repo_read(), repo_write(), repo_push(), "
-        "repo_incoming(), repo_take_incoming(). On boards: deploy_targets(), deploy()."
+        "repo_incoming(), repo_take_incoming(). On boards: deploy_targets(), deploy(). "
+        "Sketches the person drew with a pen: sketches(), sketch() (you see it). "
+        "What is plugged in over USB, to describe a part: usb_devices()."
     ),)
 
 web.add_core_tools(server)
@@ -415,6 +417,39 @@ def intake_describe(item: str, suggestion: Dict[str, Any]) -> dict:
     for, from orders_open(): its article and quantity fill in what you
     leave out)}. Read intake_skill() first."""
     return web.call("POST", f"/api/intake/{_q(item)}/describe", {"suggestion": suggestion})
+
+
+@server.tool()
+def sketches(product: str) -> list:
+    """The product's sketches, newest first: id, name, when made and
+    changed, how many strokes. The person draws them on the Sketch tab with
+    a pen; look at one with sketch()."""
+    return _get(f"{_p(product)}/sketches")
+
+
+@server.tool()
+def sketch(product: str, sketch: str) -> list:
+    """One sketch, which you see: its name and stroke count, then the
+    drawing. Say what you see (blocks, wires, labels, arrows) and ask what
+    you can't read. A sketch changes nothing by itself: add what it shows
+    with add_block(), add_module() and add_interface(), one by one, each
+    waiting for the person's Confirm, or record a larger idea with propose()."""
+    from mcp.server.mcpserver.utilities.types import Image
+    from . import sketches as sk
+    meta = _get(f"{_p(product)}/sketches/{_q(sketch)}")
+    meta.pop("strokes", None)
+    return [meta, Image(path=str(sk.png_path(product, sketch)))]
+
+
+@server.tool()
+def usb_devices() -> list:
+    """What is plugged into this computer over USB now, to describe a thing
+    the person holds: each device's usb_id (vendor:product), manufacturer
+    and product as the device names itself, serial (its own, or a network
+    adapter's MAC: serial_from says which), USB version, power drawn, and a
+    category guess from its classes. A stick gives its size and model only,
+    never its files. Hubs and the computer's own devices are left out."""
+    return _get("/api/usb")
 
 
 @server.tool()

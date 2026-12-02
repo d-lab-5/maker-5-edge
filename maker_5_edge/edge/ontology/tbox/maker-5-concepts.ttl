@@ -1203,6 +1203,27 @@ m5:Connector-ufl a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:altLabel "ipex mhf antenna pigtail" ;
     skos:definition "Tiny snap-on RF plug on boards."@en , "Winziger aufsteckbarer HF-Stecker auf Platinen."@de .
 
+m5:Connector-wifi a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "wifi" ;
+    skos:prefLabel "Wi-Fi"@en , "WLAN"@de , "Wi-Fi"@fr ;
+    skos:altLabel "wlan wireless 802.11 funk" ;
+    skos:definition "Wireless network; no plug or socket, leave the side out."@en , "Funknetz; ohne Stecker oder Buchse, die Seite bleibt leer."@de .
+
+m5:Connector-bluetooth a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "bluetooth" ;
+    skos:prefLabel "Bluetooth"@en , "Bluetooth"@de , "Bluetooth"@fr ;
+    skos:altLabel "ble bt funk" ;
+    skos:definition "Short-range radio; no plug or socket, leave the side out."@en , "Nahfunk; ohne Stecker oder Buchse, die Seite bleibt leer."@de .
+
+m5:Connector-zigbee a skos:Concept ; skos:inScheme m5:Connectors ;
+    skos:broader m5:Connector-net ;
+    skos:notation "zigbee" ;
+    skos:prefLabel "Zigbee"@en , "Zigbee"@de , "Zigbee"@fr ;
+    skos:altLabel "802.15.4 funk smart home" ;
+    skos:definition "Smart-home radio mesh; no plug or socket, leave the side out."@en , "Smart-Home-Funknetz; ohne Stecker oder Buchse, die Seite bleibt leer."@de .
+
 m5:Connector-db9 a skos:Concept ; skos:inScheme m5:Connectors ;
     skos:broader m5:Connector-net ;
     skos:notation "db9" ;

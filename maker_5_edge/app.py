@@ -47,6 +47,7 @@ from . import wokwi
 from . import revisions as rv
 from . import selection as sel
 from . import sketches as sk
+from . import stock_writes as sw
 from .core import server
 from .core import workspace as ws
 from .edge import cloud
@@ -697,6 +698,32 @@ def usb_devices():
     """What is plugged in here over USB (usb.py): ids, names, serial, a category guess; never a stick's files."""
     from . import usb
     return jsonify(usb.devices())
+
+
+# ---- the stock written from the chat, each after the person's Confirm (stock_writes.py; ADR-0033)
+
+@app.post("/api/stock/articles")
+def stock_save_article():
+    return run(sw.save_article, body().get("article") or {})
+
+
+@app.post("/api/stock/<article_id>/sheet")
+def stock_sheet(article_id: str):
+    return run(sw.set_datasheet, article_id, str(body().get("turtle") or ""))
+
+
+@app.post("/api/stock/<article_id>/sheet-text")
+def stock_sheet_text(article_id: str):
+    return run(sw.set_datasheet_text, article_id, str(body().get("markdown") or ""))
+
+
+@app.post("/api/usb/intake")
+def usb_intake():
+    """What is plugged in, into the stock: confirmed by the person in the chat, checked in by the cloud
+    only while this edge was linked by an admin."""
+    b = body()
+    return run(sw.usb_intake, str(b.get("port") or ""), str(b.get("place") or ""), str(b.get("article_id") or ""),
+               b.get("article") or None, str(b.get("serial") or ""), str(b.get("note") or ""))
 
 
 # ---- orders: an order e-mail into expected parts (ADR-0023)

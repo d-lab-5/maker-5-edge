@@ -19,7 +19,7 @@
   const esc = (s) => core.esc(String(s ?? ""));
   const t = (k, v) => window.i18n.t(k, v);
   const failed = (err) => (err && err.errors) ? err.errors.join("; ") : t("failed");
-  const V = { key: "", cats: null, site: null, lines: [] };
+  const V = { key: "", cats: null, site: null, lines: [], usb: [] };
   /** The cloud's site, where Scan shows a QR for the phone. Only https. */
   async function site() {
     if (V.site === null) {
@@ -41,7 +41,9 @@
       box.innerHTML = `<p class="note">${esc(failed(err))}</p>`; V.key = ""; return;
     }
     try { V.lines = await core.api("GET", "/api/orders"); } catch { V.lines = []; }
-    const key = JSON.stringify([items, V.lines]);
+    // what is plugged into this computer now (usb.py): the chat takes it into the stock (ADR-0033)
+    try { V.usb = await core.api("GET", "/api/usb"); } catch { V.usb = []; }
+    const key = JSON.stringify([items, V.lines, V.usb]);
     if (!force && key === V.key && box.querySelector(".intake")) return;
     V.key = key;
     const described = items.filter((x) => x.status === "described").length;
@@ -56,6 +58,12 @@
         ${scan ? `<a class="button" href="${esc(scan)}/scan/?mode=intake" target="_blank" rel="noopener"
           data-help="help.in.phone">${esc(t("in.phone"))}</a>` : ""}
       </div>
+      ${V.usb.length ? `<h3 class="intake__h">${esc(t("in.usb"))}</h3>
+      <ul class="intake__list intake__usb">${V.usb.map((d) => `<li data-port="${esc(d.port)}">
+        <span class="intake__thumb intake__thumb--none" aria-hidden="true">⌁</span>
+        <span class="intake__text"><b>${esc([d.manufacturer, d.product].filter(Boolean).join(" ") || d.usb_id)}</b>
+          <small>${esc(d.usb_id)}${d.serial ? ` · ${esc(t("in.serial"))} ${esc(d.serial)}` : ""}${d.category ? ` · ${esc(d.category)}` : ""}</small></span>
+        <button type="button" class="intake-usb">${esc(t("in.usbTake"))}</button></li>`).join("")}</ul>` : ""}
       ${items.length ? `<ul class="intake__list">${items.map((x) => {
         const s = x.suggestion;
         const what = x.known ? t("in.known", { name: x.known.name || x.known.id })
@@ -76,6 +84,10 @@
     box.querySelector(".intake-reload").onclick = () => draw(true);
     box.querySelector(".intake-ask").onclick = () => ask(t("in.request"));
     box.querySelector(".intake-order").onclick = orderDialog;
+    box.querySelectorAll(".intake-usb").forEach((b) => b.onclick = () => {
+      const d = V.usb.find((x) => x.port === b.closest("[data-port]").dataset.port);
+      if (d) ask(t("in.usbAsk", { name: [d.manufacturer, d.product].filter(Boolean).join(" ") || d.usb_id, port: d.port, id: d.usb_id }));
+    });
     box.querySelectorAll(".intake-open").forEach((b) => b.onclick = () => open(b.closest("[data-id]").dataset.id));
   }
 

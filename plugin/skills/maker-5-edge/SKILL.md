@@ -72,6 +72,10 @@ returns. A person checks items in on the Intake tab; there is no tool for it.
 For a thing with a USB plug, `usb_devices()` says what is plugged into this
 computer: its maker and name as it gives them, its USB id, and its serial (a
 network adapter's MAC when it has none). Never a stick's files.
+`usb_intake()` takes it into the stock, after `stock()` finds its article
+(or `save_article()` makes one) and the person says where it goes; then
+`set_datasheet_text()` and `set_datasheet()` with `datasheet_template()`.
+Each waits for Confirm; intake.md has the steps.
 
 ## Connectors
 

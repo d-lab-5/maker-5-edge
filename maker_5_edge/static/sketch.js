@@ -160,10 +160,10 @@
   }
 
   function askChat() {
-    const box = document.getElementById("edge-chat");
-    const input = box && box.querySelector("textarea");
+    const input = document.querySelector("#edge-chat .edge-chat__ask textarea");
     if (!input) { core.toast(t("sk.noChat"), true); return; }
     input.value = t("sk.ask", { name: K.name, id: K.id });
+    input.dispatchEvent(new Event("input", { bubbles: true }));
     input.focus();
   }
 

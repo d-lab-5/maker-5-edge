@@ -52,7 +52,9 @@ server = MCPServer(
         "Code on GitHub: repo_status(), repo_files(), repo_read(), repo_write(), repo_push(), "
         "repo_incoming(), repo_take_incoming(). On boards: deploy_targets(), deploy(). "
         "Sketches the person drew with a pen: sketches(), sketch() (you see it). "
-        "What is plugged in over USB, to describe a part: usb_devices()."
+        "What is plugged in over USB, to describe a part: usb_devices(); into the stock: usb_intake(). "
+        "Articles and datasheets (each confirmed): save_article(), datasheet_template(), set_datasheet(), "
+        "set_datasheet_text()."
     ),)
 
 web.add_core_tools(server)
@@ -450,6 +452,64 @@ def usb_devices() -> list:
     category guess from its classes. A stick gives its size and model only,
     never its files. Hubs and the computer's own devices are left out."""
     return _get("/api/usb")
+
+
+@server.tool()
+def save_article(article: Dict[str, Any]) -> dict:
+    """Make an article, or correct one: {id (a-…, to correct; leave out to
+    make one), name, category ("top/sub" from catalogue()), manufacturer,
+    mpn, tracking (serial or bulk), unit, note}. Only the fields given
+    change. Look in stock() first: never make a second article for a thing
+    the stock has. Waits for Confirm; the cloud takes it only from an edge
+    an admin linked."""
+    a = dict(article or {})
+    what = f"Correct article {a['id']}" if a.get("id") else f"New article “{a.get('name', '')}”"
+    return act(what, "POST", "/api/stock/articles", {"article": a})
+
+
+@server.tool()
+def set_datasheet(article: str, turtle: str) -> dict:
+    """An article's datasheet values as Turtle (ADR-0026): the fields of
+    datasheet_template(its category), each value a schema:PropertyValue
+    with schema:propertyID (the field's iri) and its unit. Only what the device, its
+    label, its box or the maker's page says; never a guess. Waits for Confirm."""
+    return act(f"Datasheet of {article}", "POST", f"/api/stock/{_q(article)}/sheet", {"turtle": turtle})
+
+
+@server.tool()
+def set_datasheet_text(article: str, markdown: str) -> dict:
+    """An article's datasheet as text for people, in Markdown: what was read
+    from the device first, then the maker's published figures, saying which
+    is which. Empty removes it. Waits for Confirm."""
+    return act(f"Datasheet text of {article} ({len(markdown)} characters)", "POST",
+               f"/api/stock/{_q(article)}/sheet-text", {"markdown": markdown})
+
+
+@server.tool()
+def usb_intake(port: str, place: str, article_id: str = "", article: Optional[Dict[str, Any]] = None,
+               serial: str = "", note: str = "") -> dict:
+    """Take the device plugged in at that USB port (from usb_devices()) into
+    the stock, as one unit in place (a box or shelf, x-…, from boxes(); ask
+    the person where it goes). article_id: the article it is, found with
+    stock() (its maker and model, or its USB id in the note) or the number
+    the person gave; with article as well, that article is corrected first.
+    No article_id: article {name, category, manufacturer, mpn} makes a new
+    one. serial: the device's own unless the person gives another. Show the
+    person a table of what will happen first. Waits for Confirm; then
+    set_datasheet_text() and set_datasheet() for a new article."""
+    payload = {"port": port, "place": place, "article_id": article_id, "article": article or {}, "serial": serial, "note": note}
+    what = f"existing {article_id}" if article_id else f"new “{(article or {}).get('name', '')}”"
+    return act(f"Into the stock from USB {port}: {what}, in {place}", "POST", "/api/usb/intake", payload)
+
+
+@server.tool()
+def datasheet_template(category: str) -> list:
+    """The datasheet fields an article of that category ("top/sub") is asked
+    for, in the site form's order: code, iri (the value's schema:propertyID),
+    labels, kind (number, range, text, choice, yesno), its unit (unitCode, or
+    unitText where UN/CEFACT has none) and, for a choice, the choice codes."""
+    from . import stock_writes as sw
+    return sw.template(category)
 
 
 @server.tool()

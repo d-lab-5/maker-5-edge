@@ -55,6 +55,26 @@ came from, and put the usb_id in the note. The category is a guess from the
 device's classes; check it against the photos. A stick gives its size and
 model only: never ask for or describe its files.
 
+**Taking it in straight from USB** (ADR-0033), when the person asks you to
+("take it in", or the Intake tab's **Take it in with the chat**):
+
+1. `usb_devices()`: the device, by its port.
+2. Find its article: the number the person gave (a-…), else `stock()` with
+   its maker and model, then its part number, then its USB id. One that
+   fits is **updated**, never made twice; none is **made**.
+3. `boxes()`, and ask the person where it goes.
+4. Show a table: the article (found, corrected or new, with its fields),
+   the serial, the place. Then `usb_intake(port, place, article_id |
+   article, serial)`. It waits for the person's Confirm.
+5. For a new article, or one without a datasheet: `set_datasheet_text()`
+   with what the device said first, then the maker's published figures,
+   saying which is which; and `set_datasheet()` with the fields of
+   `datasheet_template(category)` you are sure of. Each waits for Confirm.
+6. Say the article number and the unit, and offer its label on the site.
+
+The cloud takes these only while the person who linked this edge is an
+admin; say so if it refuses.
+
 ## 2b. Was it ordered
 
 `orders_open()` lists what was ordered and is expected (ADR-0023): lines

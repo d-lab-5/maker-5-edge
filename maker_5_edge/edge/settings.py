@@ -99,6 +99,11 @@ CHAT_ALLOWED: List[Tuple[str, str]] = [
     # a supplier's document into the stock (ADR-0024): expected lines, links, documents on the parts
     ("POST", r"/api/suppliers/apply"),
     ("POST", r"/api/pictures/add"),
+    # the stock from the chat (ADR-0033): an article made or corrected, its datasheet, and what
+    # is plugged in over USB checked in; the cloud takes them only from an edge an admin linked
+    ("POST", r"/api/stock/articles"),
+    ("POST", r"/api/stock/a-[a-z0-9]{10}/(sheet|sheet-text)"),
+    ("POST", r"/api/usb/intake"),
     # never here: /proposals/<id>/decide, which a person does on the page (ADR-0006 in maker-5-shared)
 ]
 

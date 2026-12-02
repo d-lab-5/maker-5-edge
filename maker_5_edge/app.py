@@ -46,6 +46,8 @@ from . import products as pr
 from . import wokwi
 from . import revisions as rv
 from . import selection as sel
+from . import sketches as sk
+from . import stock_writes as sw
 from .core import server
 from .core import workspace as ws
 from .edge import cloud
@@ -652,6 +654,76 @@ def intake_drop(item: str):
     if _by_agent():
         return jsonify({"errors": ["an item is dropped by a person, on the page"]}), 403
     return run(mt.drop, item)
+
+
+# ---- sketches: a product drawn by hand with a pen (sketches.py; ADR-0032)
+
+@app.get("/api/products/<p>/sketches")
+def sketch_list(p: str):
+    return run(sk.listing, p)
+
+
+@app.get("/api/products/<p>/sketches/<sid>")
+def sketch_get(p: str, sid: str):
+    return run(sk.get, p, sid)
+
+
+@app.get("/api/products/<p>/sketches/<sid>/sketch.<ext>")
+def sketch_file(p: str, sid: str, ext: str):
+    if ext not in ("svg", "png"):
+        abort(404)
+    try:
+        path = sk.svg_path(p, sid) if ext == "svg" else sk.png_path(p, sid)
+        data = path.read_bytes()
+    except (sk.NotFound, ValueError, OSError):
+        abort(404)
+    return app.response_class(data, mimetype="image/svg+xml" if ext == "svg" else "image/png",
+                              headers={"Cache-Control": "private, no-cache", "X-Content-Type-Options": "nosniff",
+                                       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"})
+
+
+@app.post("/api/products/<p>/sketches")
+def sketch_save(p: str):
+    b = body()
+    return run(sk.save, p, str(b.get("id") or ""), str(b.get("name") or ""), b.get("strokes"), b.get("png"))
+
+
+@app.delete("/api/products/<p>/sketches/<sid>")
+def sketch_remove(p: str, sid: str):
+    return run(sk.remove, p, sid)
+
+
+@app.get("/api/usb")
+def usb_devices():
+    """What is plugged in here over USB (usb.py): ids, names, serial, a category guess; never a stick's files."""
+    from . import usb
+    return jsonify(usb.devices())
+
+
+# ---- the stock written from the chat, each after the person's Confirm (stock_writes.py; ADR-0033)
+
+@app.post("/api/stock/articles")
+def stock_save_article():
+    return run(sw.save_article, body().get("article") or {})
+
+
+@app.post("/api/stock/<article_id>/sheet")
+def stock_sheet(article_id: str):
+    return run(sw.set_datasheet, article_id, str(body().get("turtle") or ""))
+
+
+@app.post("/api/stock/<article_id>/sheet-text")
+def stock_sheet_text(article_id: str):
+    return run(sw.set_datasheet_text, article_id, str(body().get("markdown") or ""))
+
+
+@app.post("/api/usb/intake")
+def usb_intake():
+    """What is plugged in, into the stock: confirmed by the person in the chat, checked in by the cloud
+    only while this edge was linked by an admin."""
+    b = body()
+    return run(sw.usb_intake, str(b.get("port") or ""), str(b.get("place") or ""), str(b.get("article_id") or ""),
+               b.get("article") or None, str(b.get("serial") or ""), str(b.get("note") or ""))
 
 
 # ---- orders: an order e-mail into expected parts (ADR-0023)

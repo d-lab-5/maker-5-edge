@@ -19,7 +19,7 @@
   const esc = (s) => core.esc(String(s ?? ""));
   const t = (k, v) => window.i18n.t(k, v);
   const failed = (err) => (err && err.errors) ? err.errors.join("; ") : t("failed");
-  const V = { key: "", cats: null, site: null, lines: [] };
+  const V = { key: "", cats: null, site: null, lines: [], usb: [] };
   /** The cloud's site, where Scan shows a QR for the phone. Only https. */
   async function site() {
     if (V.site === null) {
@@ -41,7 +41,9 @@
       box.innerHTML = `<p class="note">${esc(failed(err))}</p>`; V.key = ""; return;
     }
     try { V.lines = await core.api("GET", "/api/orders"); } catch { V.lines = []; }
-    const key = JSON.stringify([items, V.lines]);
+    // what is plugged into this computer now (usb.py): the chat takes it into the stock (ADR-0033)
+    try { V.usb = await core.api("GET", "/api/usb"); } catch { V.usb = []; }
+    const key = JSON.stringify([items, V.lines, V.usb]);
     if (!force && key === V.key && box.querySelector(".intake")) return;
     V.key = key;
     const described = items.filter((x) => x.status === "described").length;
@@ -56,6 +58,12 @@
         ${scan ? `<a class="button" href="${esc(scan)}/scan/?mode=intake" target="_blank" rel="noopener"
           data-help="help.in.phone">${esc(t("in.phone"))}</a>` : ""}
       </div>
+      ${V.usb.length ? `<h3 class="intake__h">${esc(t("in.usb"))}</h3>
+      <ul class="intake__list intake__usb">${V.usb.map((d) => `<li data-port="${esc(d.port)}">
+        <span class="intake__thumb intake__thumb--none" aria-hidden="true">⌁</span>
+        <span class="intake__text"><b>${esc([d.manufacturer, d.product].filter(Boolean).join(" ") || d.usb_id)}</b>
+          <small>${esc(d.usb_id)}${d.serial ? ` · ${esc(t("in.serial"))} ${esc(d.serial)}` : ""}${d.category ? ` · ${esc(d.category)}` : ""}</small></span>
+        <button type="button" class="intake-usb">${esc(t("in.usbTake"))}</button></li>`).join("")}</ul>` : ""}
       ${items.length ? `<ul class="intake__list">${items.map((x) => {
         const s = x.suggestion;
         const what = x.known ? t("in.known", { name: x.known.name || x.known.id })
@@ -76,6 +84,10 @@
     box.querySelector(".intake-reload").onclick = () => draw(true);
     box.querySelector(".intake-ask").onclick = () => ask(t("in.request"));
     box.querySelector(".intake-order").onclick = orderDialog;
+    box.querySelectorAll(".intake-usb").forEach((b) => b.onclick = () => {
+      const d = V.usb.find((x) => x.port === b.closest("[data-port]").dataset.port);
+      if (d) ask(t("in.usbAsk", { name: [d.manufacturer, d.product].filter(Boolean).join(" ") || d.usb_id, port: d.port, id: d.usb_id }));
+    });
     box.querySelectorAll(".intake-open").forEach((b) => b.onclick = () => open(b.closest("[data-id]").dataset.id));
   }
 
@@ -105,6 +117,9 @@
     // a "What is this?" item (ADR-0028) has no place yet: the person picks one at check-in
     let boxes = [];
     if (!x.placeId && !known) { try { boxes = await core.api("GET", "/api/boxes"); } catch { boxes = []; } }
+    // what is plugged into this computer now: picking one fills maker, name, serial and a category guess
+    let usb = [];
+    if (!known) { try { usb = await core.api("GET", "/api/usb"); } catch { usb = []; } }
     const sure = (k) => (s.sure && s.sure[k] ? ` <small class="sure-${esc(s.sure[k])}">${esc(t(`in.sure.${s.sure[k]}`))}</small>` : "");
     const field = (name, label, value, attrs = "") => `<label>${esc(label)}${sure(name)}
       <input name="${name}" value="${esc(value ?? "")}" ${attrs}></label>`;
@@ -121,6 +136,10 @@
       ${V.lines.length ? `<label>${esc(t("or.from"))}<select name="orderLineId">
         <option value="">${esc(t("or.none"))}</option>
         ${V.lines.map((l) => `<option value="${esc(l.id)}" ${s.orderLineId === l.id ? "selected" : ""}>${esc(l.title.slice(0, 60))} × ${l.qty - l.arrived}</option>`).join("")}
+      </select></label>` : ""}
+      ${usb.length ? `<label>${esc(t("in.usb"))}<select name="usb">
+        <option value="">${esc(t("in.usbPick"))}</option>
+        ${usb.map((d, i) => `<option value="${i}">${esc([d.manufacturer, d.product].filter(Boolean).join(" ") || d.usb_id)} · ${esc(d.usb_id)}</option>`).join("")}
       </select></label>` : ""}
       <fieldset class="intake-what">${WHAT.map((w) => `<label><input type="radio" name="what" value="${w}" ${(s.what || (x.family === "dhc" ? "device" : "")) === w ? "checked" : ""}>
         ${esc(t(`in.what.${w}`))}</label>`).join("")}</fieldset>
@@ -169,6 +188,24 @@
             if (a.manufacturer) q("manufacturer").value = a.manufacturer; if (a.mpn) q("mpn").value = a.mpn;
           }
           q("qty").value = Math.max(1, l.qty - l.arrived);
+          shown();
+        };
+      }
+      if (!known && q("usb")) {
+        q("usb").onchange = () => {
+          const d = usb[Number(q("usb").value)];
+          if (!d || q("usb").value === "") return;
+          const r = form.querySelector('[name="what"][value="device"]');
+          if (r) r.checked = true;
+          q("articleId").value = ""; q("find").value = "";
+          form.querySelector(".intake-new").hidden = false;
+          const maker = (d.manufacturer || "").replace(/\s*(Co\.,?\s*Ltd\.?|Inc\.?|Corp\.?|GmbH)\s*$/i, "").trim();
+          q("name").value = [maker, d.product].filter(Boolean).join(" ");
+          if (maker) q("manufacturer").value = maker;
+          if (d.category) q("category").value = d.category;
+          if (d.serial) q("serial").value = d.serial;
+          const id = `${t("in.usbNote")} ${d.usb_id}`;
+          if (!q("note").value.includes(d.usb_id)) q("note").value = [q("note").value.trim(), id].filter(Boolean).join(" · ");
           shown();
         };
       }

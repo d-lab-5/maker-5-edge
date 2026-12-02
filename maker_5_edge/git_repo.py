@@ -28,6 +28,7 @@ The repository, in <workspace folder>/repo/:
     hardware/model.ttl     the model without stock links, quantities,
                            proposals or who decided what
     hardware/wiring.svg    the hardware canvas
+    hardware/sketches/     the sketches drawn on the Sketch tab, as SVG (ADR-0032)
     hardware/images/       each block's picture as SVG (Fritzing, Wokwi, drawn)
     hardware/netlist.md    every wire, pin to pin
     hardware/bom.md        the parts by name and count; no stock, no prices
@@ -575,6 +576,20 @@ def _images(products: Any, p: str, canvas: Dict[str, Any], folder: Path) -> None
             (folder / f"{b['id']}.svg").write_bytes(svg)
 
 
+def _sketches(p: str, dest: Path) -> None:
+    """The product's sketches as SVG (ADR-0032), named after them; none, no folder."""
+    from . import sketches as sk
+    if dest.is_dir():
+        shutil.rmtree(dest)
+    got = sk.listing(p)
+    if not got:
+        return
+    dest.mkdir()
+    for m in got:
+        slug = re.sub(r"[^a-z0-9]+", "-", m["name"].lower()).strip("-")[:40] or "sketch"
+        shutil.copyfile(sk.svg_path(p, m["id"]), dest / f"{slug}-{m['id'][3:]}.svg")
+
+
 def prepare(products: Any, p: str) -> Dict[str, Any]:
     """Write hardware/ and NOTICE again from the model (they are the model's, not edited here)."""
     d = _linked(products, p)
@@ -589,6 +604,7 @@ def prepare(products: Any, p: str) -> Dict[str, Any]:
     (hw / "bom.md").write_text(bom_md(products.model(p), title), encoding="utf-8")
     (d / "NOTICE").write_text(notice(canvas), encoding="utf-8")
     _images(products, p, canvas, hw / "images")
+    _sketches(p, hw / "sketches")
     pm = pin_map(products, p)
     gen = d / GENERATED
     gen.mkdir(parents=True, exist_ok=True)

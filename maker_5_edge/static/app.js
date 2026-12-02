@@ -646,6 +646,7 @@ async function refresh() {
     if (S.tab === "intake") return window.intakeView.draw();     // the organisation's, not a workspace's
     if (S.tab === "model") await drawModel();
     if (S.tab === "canvas") await window.canvasView.draw(P(), S.ws);
+    if (S.tab === "sketch") await window.sketchView.draw(P(), S.ws);
     if (S.tab === "code") await window.codeView.draw(P(), S.ws);
     if (S.tab === "proposals") await drawProposals();
     if (S.tab === "history") await drawHistory();

@@ -45,7 +45,7 @@ m5:Serialised a skos:Concept ; skos:inScheme m5:TrackingModes ; skos:topConceptO
 m5:ArticleCategories a skos:ConceptScheme ;
     skos:prefLabel "Categories of articles"@en , "Artikelkategorien"@de , "Catégories d'articles"@fr ;
     rdfs:comment "Two levels (ADR-0019): a top category and its subcategories. skos:notation is the value an article carries, top or top/sub."@en ;
-    skos:hasTopConcept m5:CategoryControllers , m5:CategoryPeripherals , m5:CategoryRobots , m5:CategorySensors , m5:CategoryActuators , m5:CategoryPower , m5:CategoryCommunication , m5:CategoryMedia , m5:CategoryComponents , m5:CategoryCables , m5:CategoryChassis , m5:CategoryMechanical , m5:CategoryTools , m5:CategoryConsumables , m5:CategoryOther .
+    skos:hasTopConcept m5:CategoryControllers , m5:CategoryPeripherals , m5:CategoryRobots , m5:CategorySensors , m5:CategoryActuators , m5:CategoryPower , m5:CategoryCommunication , m5:CategoryMedia , m5:CategoryComponents , m5:CategoryCables , m5:CategoryChassis , m5:CategoryMechanical , m5:CategoryInstallation , m5:CategoryPlumbing , m5:CategoryWoodwork , m5:CategoryTools , m5:CategoryConsumables , m5:CategoryOther .
 
 m5:CategoryControllers a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
     skos:notation "controllers" ;
@@ -323,6 +323,81 @@ m5:CategoryMechanicalBearings a skos:Concept ; skos:inScheme m5:ArticleCategorie
 m5:CategoryMechanicalMounting a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryMechanical ;
     skos:notation "mechanical/mounting" ;
     skos:prefLabel "Mounting"@en , "Montage"@de , "Montage"@fr .
+
+m5:CategoryInstallation a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
+    skos:notation "installation" ;
+    skos:prefLabel "Electrical installation"@en , "Elektroinstallation"@de , "Installation électrique"@fr ;
+    skos:narrower m5:CategoryInstallationProtection , m5:CategoryInstallationSwitchesSockets , m5:CategoryInstallationBoxesConduits , m5:CategoryInstallationBoards , m5:CategoryInstallationWire .
+
+m5:CategoryInstallationProtection a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryInstallation ;
+    skos:notation "installation/protection" ;
+    skos:prefLabel "Breakers & RCDs"@en , "Leitungsschutz & FI"@de , "Disjoncteurs & différentiels"@fr .
+
+m5:CategoryInstallationSwitchesSockets a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryInstallation ;
+    skos:notation "installation/switches-sockets" ;
+    skos:prefLabel "Switches & sockets"@en , "Schalter & Steckdosen"@de , "Interrupteurs & prises"@fr .
+
+m5:CategoryInstallationBoxesConduits a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryInstallation ;
+    skos:notation "installation/boxes-conduits" ;
+    skos:prefLabel "Boxes & conduits"@en , "Dosen & Rohre"@de , "Boîtes & gaines"@fr .
+
+m5:CategoryInstallationBoards a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryInstallation ;
+    skos:notation "installation/boards" ;
+    skos:prefLabel "Distribution boards"@en , "Verteiler"@de , "Tableaux électriques"@fr .
+
+m5:CategoryInstallationWire a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryInstallation ;
+    skos:notation "installation/wire" ;
+    skos:prefLabel "Installation cable"@en , "Installationsleitung"@de , "Câbles d’installation"@fr .
+
+m5:CategoryPlumbing a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
+    skos:notation "plumbing" ;
+    skos:prefLabel "Plumbing & sanitary"@en , "Sanitär"@de , "Plomberie & sanitaire"@fr ;
+    skos:narrower m5:CategoryPlumbingPipes , m5:CategoryPlumbingFittings , m5:CategoryPlumbingValves , m5:CategoryPlumbingSeals , m5:CategoryPlumbingFixtures , m5:CategoryPlumbingDrainage .
+
+m5:CategoryPlumbingPipes a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryPlumbing ;
+    skos:notation "plumbing/pipes" ;
+    skos:prefLabel "Pipes"@en , "Rohre"@de , "Tubes"@fr .
+
+m5:CategoryPlumbingFittings a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryPlumbing ;
+    skos:notation "plumbing/fittings" ;
+    skos:prefLabel "Fittings"@en , "Fittings"@de , "Raccords"@fr .
+
+m5:CategoryPlumbingValves a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryPlumbing ;
+    skos:notation "plumbing/valves" ;
+    skos:prefLabel "Valves & taps"@en , "Ventile & Hähne"@de , "Vannes & robinets"@fr .
+
+m5:CategoryPlumbingSeals a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryPlumbing ;
+    skos:notation "plumbing/seals" ;
+    skos:prefLabel "Seals & gaskets"@en , "Dichtungen"@de , "Joints"@fr .
+
+m5:CategoryPlumbingFixtures a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryPlumbing ;
+    skos:notation "plumbing/fixtures" ;
+    skos:prefLabel "Fixtures & mixers"@en , "Armaturen"@de , "Robinetterie & mitigeurs"@fr .
+
+m5:CategoryPlumbingDrainage a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryPlumbing ;
+    skos:notation "plumbing/drainage" ;
+    skos:prefLabel "Drainage"@en , "Abwasser"@de , "Évacuation"@fr .
+
+m5:CategoryWoodwork a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
+    skos:notation "woodwork" ;
+    skos:prefLabel "Woodwork"@en , "Holzbearbeitung"@de , "Menuiserie"@fr ;
+    skos:narrower m5:CategoryWoodworkPanels , m5:CategoryWoodworkTimber , m5:CategoryWoodworkHardware , m5:CategoryWoodworkFinishes .
+
+m5:CategoryWoodworkPanels a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryWoodwork ;
+    skos:notation "woodwork/panels" ;
+    skos:prefLabel "Boards & panels"@en , "Platten"@de , "Panneaux"@fr .
+
+m5:CategoryWoodworkTimber a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryWoodwork ;
+    skos:notation "woodwork/timber" ;
+    skos:prefLabel "Timber"@en , "Kantholz & Latten"@de , "Bois massif & tasseaux"@fr .
+
+m5:CategoryWoodworkHardware a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryWoodwork ;
+    skos:notation "woodwork/hardware" ;
+    skos:prefLabel "Hinges, runners & fittings"@en , "Beschläge"@de , "Quincaillerie"@fr .
+
+m5:CategoryWoodworkFinishes a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:broader m5:CategoryWoodwork ;
+    skos:notation "woodwork/finishes" ;
+    skos:prefLabel "Glues & finishes"@en , "Leime & Oberflächen"@de , "Colles & finitions"@fr .
 
 m5:CategoryTools a skos:Concept ; skos:inScheme m5:ArticleCategories ; skos:topConceptOf m5:ArticleCategories ;
     skos:notation "tools" ;

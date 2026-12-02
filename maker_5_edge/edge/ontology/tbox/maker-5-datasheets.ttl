@@ -556,6 +556,116 @@ m5:Char-print-technology a m5:Characteristic ; skos:inScheme m5:Characteristics 
     m5:valueKind "choice" ;
     m5:choicesFrom m5:PrintTechnologies .
 
+m5:Char-rated-current a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "rated-current" ;
+    skos:prefLabel "Rated current"@en , "Bemessungsstrom"@de , "Courant assigné"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "AMP" .
+
+m5:Char-poles a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "poles" ;
+    skos:prefLabel "Poles"@en , "Pole"@de , "Pôles"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-trip-curve a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "trip-curve" ;
+    skos:prefLabel "Tripping curve"@en , "Auslösecharakteristik"@de , "Courbe de déclenchement"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:TripCurves .
+
+m5:Char-breaking-capacity a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "breaking-capacity" ;
+    skos:prefLabel "Breaking capacity"@en , "Schaltvermögen"@de , "Pouvoir de coupure"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-rcd-type a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "rcd-type" ;
+    skos:prefLabel "RCD type"@en , "FI-Typ"@de , "Type de différentiel"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:RcdTypes .
+
+m5:Char-sensitivity a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "sensitivity" ;
+    skos:prefLabel "Rated residual current"@en , "Bemessungsfehlerstrom"@de , "Sensibilité"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "4K" .
+
+m5:Char-mounting a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "mounting" ;
+    skos:prefLabel "Mounting"@en , "Montage"@de , "Pose"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:Mountings .
+
+m5:Char-conductor-count a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "conductor-count" ;
+    skos:prefLabel "Conductors"@en , "Adern"@de , "Conducteurs"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "C62" .
+
+m5:Char-wire-type a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "wire-type" ;
+    skos:prefLabel "Cable type"@en , "Leitungstyp"@de , "Type de câble"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-pipe-material a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "pipe-material" ;
+    skos:prefLabel "Material"@en , "Werkstoff"@de , "Matériau"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:PipeMaterials .
+
+m5:Char-pipe-size a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "pipe-size" ;
+    skos:prefLabel "Nominal size"@en , "Nennweite"@de , "Diamètre nominal"@fr ;
+    m5:valueKind "number" ;
+    m5:unitText "DN" .
+
+m5:Char-thread a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "thread" ;
+    skos:prefLabel "Thread"@en , "Gewinde"@de , "Filetage"@fr ;
+    m5:valueKind "text" .
+
+m5:Char-joint a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "joint" ;
+    skos:prefLabel "Joint"@en , "Verbindung"@de , "Raccordement"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:PipeJoints .
+
+m5:Char-outer-diameter a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "outer-diameter" ;
+    skos:prefLabel "Outer diameter"@en , "Außendurchmesser"@de , "Diamètre extérieur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-wall-thickness a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "wall-thickness" ;
+    skos:prefLabel "Wall thickness"@en , "Wandstärke"@de , "Épaisseur de paroi"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-max-pressure a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "max-pressure" ;
+    skos:prefLabel "Maximum pressure"@en , "Maximaler Druck"@de , "Pression maximale"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "BAR" .
+
+m5:Char-wood a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "wood" ;
+    skos:prefLabel "Wood or board"@en , "Holz oder Platte"@de , "Bois ou panneau"@fr ;
+    m5:valueKind "choice" ;
+    m5:choicesFrom m5:WoodMaterials .
+
+m5:Char-thickness a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "thickness" ;
+    skos:prefLabel "Thickness"@en , "Dicke"@de , "Épaisseur"@fr ;
+    m5:valueKind "number" ;
+    m5:unitCode "MMT" .
+
+m5:Char-section a m5:Characteristic ; skos:inScheme m5:Characteristics ;
+    skos:notation "section" ;
+    skos:prefLabel "Cross-section (W × H)"@en , "Querschnitt (B × H)"@de , "Section (l × h)"@fr ;
+    m5:valueKind "text" .
+
 # ---- Choices -------------------------------------------------------------
 
 m5:CurrentTypes a skos:ConceptScheme ;
@@ -835,6 +945,172 @@ m5:KeyboardLayouts-uk-qwerty a skos:Concept ; skos:inScheme m5:KeyboardLayouts ;
     skos:notation "uk-qwerty" ;
     skos:prefLabel "UK (QWERTY)"@en , "UK (QWERTY)"@de , "Royaume-Uni (QWERTY)"@fr .
 
+m5:TripCurves a skos:ConceptScheme ;
+    skos:prefLabel "Tripping curves"@en , "Auslösecharakteristiken"@de , "Courbes de déclenchement"@fr .
+
+m5:TripCurves-b a skos:Concept ; skos:inScheme m5:TripCurves ; skos:topConceptOf m5:TripCurves ;
+    skos:notation "b" ;
+    skos:prefLabel "B"@en , "B"@de , "B"@fr .
+
+m5:TripCurves-c a skos:Concept ; skos:inScheme m5:TripCurves ; skos:topConceptOf m5:TripCurves ;
+    skos:notation "c" ;
+    skos:prefLabel "C"@en , "C"@de , "C"@fr .
+
+m5:TripCurves-d a skos:Concept ; skos:inScheme m5:TripCurves ; skos:topConceptOf m5:TripCurves ;
+    skos:notation "d" ;
+    skos:prefLabel "D"@en , "D"@de , "D"@fr .
+
+m5:RcdTypes a skos:ConceptScheme ;
+    skos:prefLabel "RCD types (IEC 61008)"@en , "FI-Typen (IEC 61008)"@de , "Types de différentiels (CEI 61008)"@fr .
+
+m5:RcdTypes-ac a skos:Concept ; skos:inScheme m5:RcdTypes ; skos:topConceptOf m5:RcdTypes ;
+    skos:notation "ac" ;
+    skos:prefLabel "AC"@en , "AC"@de , "AC"@fr .
+
+m5:RcdTypes-a a skos:Concept ; skos:inScheme m5:RcdTypes ; skos:topConceptOf m5:RcdTypes ;
+    skos:notation "a" ;
+    skos:prefLabel "A"@en , "A"@de , "A"@fr .
+
+m5:RcdTypes-f a skos:Concept ; skos:inScheme m5:RcdTypes ; skos:topConceptOf m5:RcdTypes ;
+    skos:notation "f" ;
+    skos:prefLabel "F"@en , "F"@de , "F"@fr .
+
+m5:RcdTypes-b a skos:Concept ; skos:inScheme m5:RcdTypes ; skos:topConceptOf m5:RcdTypes ;
+    skos:notation "b" ;
+    skos:prefLabel "B"@en , "B"@de , "B"@fr .
+
+m5:Mountings a skos:ConceptScheme ;
+    skos:prefLabel "Mountings"@en , "Montagearten"@de , "Types de pose"@fr .
+
+m5:Mountings-flush a skos:Concept ; skos:inScheme m5:Mountings ; skos:topConceptOf m5:Mountings ;
+    skos:notation "flush" ;
+    skos:prefLabel "Flush"@en , "Unterputz"@de , "Encastré"@fr .
+
+m5:Mountings-surface a skos:Concept ; skos:inScheme m5:Mountings ; skos:topConceptOf m5:Mountings ;
+    skos:notation "surface" ;
+    skos:prefLabel "Surface"@en , "Aufputz"@de , "En saillie"@fr .
+
+m5:Mountings-din-rail a skos:Concept ; skos:inScheme m5:Mountings ; skos:topConceptOf m5:Mountings ;
+    skos:notation "din-rail" ;
+    skos:prefLabel "DIN rail"@en , "Hutschiene"@de , "Rail DIN"@fr .
+
+m5:PipeMaterials a skos:ConceptScheme ;
+    skos:prefLabel "Pipe and fitting materials"@en , "Rohr- und Fittingwerkstoffe"@de , "Matériaux de tubes et raccords"@fr .
+
+m5:PipeMaterials-copper a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "copper" ;
+    skos:prefLabel "Copper"@en , "Kupfer"@de , "Cuivre"@fr .
+
+m5:PipeMaterials-brass a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "brass" ;
+    skos:prefLabel "Brass"@en , "Messing"@de , "Laiton"@fr .
+
+m5:PipeMaterials-stainless a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "stainless" ;
+    skos:prefLabel "Stainless steel"@en , "Edelstahl"@de , "Inox"@fr .
+
+m5:PipeMaterials-galvanised a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "galvanised" ;
+    skos:prefLabel "Galvanised steel"@en , "Verzinkter Stahl"@de , "Acier galvanisé"@fr .
+
+m5:PipeMaterials-pvc a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "pvc" ;
+    skos:prefLabel "PVC"@en , "PVC"@de , "PVC"@fr .
+
+m5:PipeMaterials-pe a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "pe" ;
+    skos:prefLabel "PE"@en , "PE"@de , "PE"@fr .
+
+m5:PipeMaterials-pex a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "pex" ;
+    skos:prefLabel "PEX"@en , "PEX"@de , "PER (PEX)"@fr .
+
+m5:PipeMaterials-multilayer a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "multilayer" ;
+    skos:prefLabel "Multilayer"@en , "Mehrschichtverbund"@de , "Multicouche"@fr .
+
+m5:PipeMaterials-pp a skos:Concept ; skos:inScheme m5:PipeMaterials ; skos:topConceptOf m5:PipeMaterials ;
+    skos:notation "pp" ;
+    skos:prefLabel "PP"@en , "PP"@de , "PP"@fr .
+
+m5:PipeJoints a skos:ConceptScheme ;
+    skos:prefLabel "Pipe joints"@en , "Rohrverbindungen"@de , "Raccordements"@fr .
+
+m5:PipeJoints-thread a skos:Concept ; skos:inScheme m5:PipeJoints ; skos:topConceptOf m5:PipeJoints ;
+    skos:notation "thread" ;
+    skos:prefLabel "Threaded"@en , "Gewinde"@de , "Fileté"@fr .
+
+m5:PipeJoints-press a skos:Concept ; skos:inScheme m5:PipeJoints ; skos:topConceptOf m5:PipeJoints ;
+    skos:notation "press" ;
+    skos:prefLabel "Press"@en , "Press"@de , "À sertir"@fr .
+
+m5:PipeJoints-compression a skos:Concept ; skos:inScheme m5:PipeJoints ; skos:topConceptOf m5:PipeJoints ;
+    skos:notation "compression" ;
+    skos:prefLabel "Compression"@en , "Klemmring"@de , "À compression"@fr .
+
+m5:PipeJoints-solder a skos:Concept ; skos:inScheme m5:PipeJoints ; skos:topConceptOf m5:PipeJoints ;
+    skos:notation "solder" ;
+    skos:prefLabel "Soldered"@en , "Gelötet"@de , "À souder"@fr .
+
+m5:PipeJoints-push-fit a skos:Concept ; skos:inScheme m5:PipeJoints ; skos:topConceptOf m5:PipeJoints ;
+    skos:notation "push-fit" ;
+    skos:prefLabel "Push-fit"@en , "Steck"@de , "Instantané"@fr .
+
+m5:PipeJoints-glue a skos:Concept ; skos:inScheme m5:PipeJoints ; skos:topConceptOf m5:PipeJoints ;
+    skos:notation "glue" ;
+    skos:prefLabel "Glued"@en , "Geklebt"@de , "À coller"@fr .
+
+m5:WoodMaterials a skos:ConceptScheme ;
+    skos:prefLabel "Woods and boards"@en , "Hölzer und Platten"@de , "Bois et panneaux"@fr .
+
+m5:WoodMaterials-spruce a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "spruce" ;
+    skos:prefLabel "Spruce"@en , "Fichte"@de , "Épicéa"@fr .
+
+m5:WoodMaterials-pine a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "pine" ;
+    skos:prefLabel "Pine"@en , "Kiefer"@de , "Pin"@fr .
+
+m5:WoodMaterials-larch a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "larch" ;
+    skos:prefLabel "Larch"@en , "Lärche"@de , "Mélèze"@fr .
+
+m5:WoodMaterials-douglas a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "douglas" ;
+    skos:prefLabel "Douglas fir"@en , "Douglasie"@de , "Douglas"@fr .
+
+m5:WoodMaterials-oak a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "oak" ;
+    skos:prefLabel "Oak"@en , "Eiche"@de , "Chêne"@fr .
+
+m5:WoodMaterials-beech a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "beech" ;
+    skos:prefLabel "Beech"@en , "Buche"@de , "Hêtre"@fr .
+
+m5:WoodMaterials-birch a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "birch" ;
+    skos:prefLabel "Birch"@en , "Birke"@de , "Bouleau"@fr .
+
+m5:WoodMaterials-poplar a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "poplar" ;
+    skos:prefLabel "Poplar"@en , "Pappel"@de , "Peuplier"@fr .
+
+m5:WoodMaterials-plywood a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "plywood" ;
+    skos:prefLabel "Plywood"@en , "Sperrholz"@de , "Contreplaqué"@fr .
+
+m5:WoodMaterials-mdf a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "mdf" ;
+    skos:prefLabel "MDF"@en , "MDF"@de , "MDF"@fr .
+
+m5:WoodMaterials-osb a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "osb" ;
+    skos:prefLabel "OSB"@en , "OSB"@de , "OSB"@fr .
+
+m5:WoodMaterials-chipboard a skos:Concept ; skos:inScheme m5:WoodMaterials ; skos:topConceptOf m5:WoodMaterials ;
+    skos:notation "chipboard" ;
+    skos:prefLabel "Chipboard"@en , "Spanplatte"@de , "Aggloméré"@fr .
+
 m5:PrintTechnologies a skos:ConceptScheme ;
     skos:prefLabel "Print technologies"@en , "Drucktechniken"@de , "Technologies d’impression"@fr .
 
@@ -963,3 +1239,39 @@ m5:SheetPeripheralsHubsDocks a m5:SheetTemplate ;
 m5:SheetPeripheralsPrinters a m5:SheetTemplate ;
     m5:forCategory m5:CategoryPeripheralsPrinters ;
     m5:asks ( m5:Char-print-technology m5:Char-resolution ) .
+
+m5:SheetInstallation a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryInstallation ;
+    m5:asks ( m5:Char-rated-current m5:Char-poles m5:Char-mounting m5:Char-ip-rating ) .
+
+m5:SheetInstallationProtection a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryInstallationProtection ;
+    m5:asks ( m5:Char-trip-curve m5:Char-breaking-capacity m5:Char-rcd-type m5:Char-sensitivity ) .
+
+m5:SheetInstallationWire a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryInstallationWire ;
+    m5:asks ( m5:Char-wire-type m5:Char-conductor-count m5:Char-cross-section m5:Char-cable-length ) .
+
+m5:SheetPlumbing a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPlumbing ;
+    m5:asks ( m5:Char-pipe-material m5:Char-pipe-size m5:Char-thread m5:Char-joint m5:Char-max-pressure ) .
+
+m5:SheetPlumbingPipes a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryPlumbingPipes ;
+    m5:asks ( m5:Char-outer-diameter m5:Char-wall-thickness ) .
+
+m5:SheetWoodwork a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryWoodwork ;
+    m5:asks ( m5:Char-wood ) .
+
+m5:SheetWoodworkPanels a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryWoodworkPanels ;
+    m5:asks ( m5:Char-thickness ) .
+
+m5:SheetWoodworkTimber a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryWoodworkTimber ;
+    m5:asks ( m5:Char-section ) .
+
+m5:SheetWoodworkHardware a m5:SheetTemplate ;
+    m5:forCategory m5:CategoryWoodworkHardware ;
+    m5:asks ( m5:Char-thread ) .

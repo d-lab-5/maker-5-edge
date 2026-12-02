@@ -7,7 +7,7 @@ from maker_5_edge import usb
 
 
 def dev(root: Path, name: str, *, vendor="1234", product="abcd", cls="00", removable="removable",
-        maker="", title="", serial="", ifaces=()):
+        maker="", title="", serial="", ifaces=(), names=()):
     d = root / name
     d.mkdir(parents=True)
     for k, v in {"idVendor": vendor, "idProduct": product, "bDeviceClass": cls, "removable": removable,
@@ -20,6 +20,8 @@ def dev(root: Path, name: str, *, vendor="1234", product="abcd", cls="00", remov
         i.mkdir()
         (i / "bInterfaceClass").write_text(icls + "\n")
         (i / "bInterfaceProtocol").write_text(proto + "\n")
+        if n < len(names) and names[n]:
+            (i / "interface").write_text(names[n] + "\n")
     return d
 
 
@@ -68,3 +70,17 @@ def test_a_stick_gives_its_size_and_model_never_its_files(tmp_path):
 
 def test_no_sysfs_no_devices(tmp_path):
     assert usb.devices(tmp_path / "missing") == []
+
+
+def test_a_phone_is_known_by_mtp_ptp_or_adb_even_when_it_shares_its_connection(tmp_path):
+    dev(tmp_path, "1-1", title="Example Phone A", serial="PH-0001", ifaces=[("ff", "00")], names=["MTP"])
+    dev(tmp_path, "1-2", title="Example Phone B", ifaces=[("06", "01")])
+    dev(tmp_path, "1-3", title="Example Phone C", ifaces=[("e0", "03"), ("ff", "01")])
+    (tmp_path / "1-3:1.1" / "bInterfaceSubClass").write_text("42\n")
+    n = tmp_path / "1-3:1.0" / "net" / "usb0"
+    n.mkdir(parents=True)
+    (n / "address").write_text("02:00:00:00:00:02\n")
+    got = {d["product"]: d for d in usb.devices(tmp_path)}
+    assert {k: d["category"] for k, d in got.items()} == {
+        "Example Phone A": "controllers/phones", "Example Phone B": "controllers/phones", "Example Phone C": "controllers/phones"}
+    assert got["Example Phone A"]["serial"] == "PH-0001"

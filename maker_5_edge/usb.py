@@ -16,7 +16,9 @@ A storage device gives its size and model only. Nothing here mounts it or
 lists its files: what is on a stick is its owner's. A network adapter often
 has no USB serial; its MAC address is its serial then.
 
-The category is a guess from the classes, for the person to confirm.
+The category is a guess from the classes, for the person to confirm. A
+phone or tablet is known by MTP or PTP (how it shares its files and photos)
+or Android's debug bridge; a camera that speaks PTP is guessed a phone too.
 """
 
 from __future__ import annotations
@@ -31,6 +33,13 @@ HUB, AUDIO, HID, PRINTER, STORAGE, VIDEO, WIRELESS = "09", "01", "03", "07", "08
 NETWORK = ("02", "0a")                               # CDC: USB Ethernet and modems
 HID_KEYBOARD, HID_MOUSE = "01", "02"
 PEN_TABLET_VENDORS = {"056a"}                        # Wacom
+STILL_IMAGE = "06"                                   # PTP and MTP: how a phone or tablet shares its photos and files
+
+
+def _phone(ifaces: List[Dict[str, str]]) -> bool:
+    """A phone or tablet: it offers MTP or PTP (its files, its photos) or Android's debug bridge."""
+    return any(i["class"] == STILL_IMAGE or i.get("name", "").upper() in ("MTP", "PTP", "ADB INTERFACE")
+               or (i["class"] == "ff" and i.get("subclass") == "42" and i["protocol"] == "01") for i in ifaces)
 MAX_TEXT = 120
 
 
@@ -44,8 +53,8 @@ def _read(p: Path) -> str:
 def _interfaces(d: Path) -> List[Dict[str, str]]:
     out = []
     for i in sorted(d.parent.glob(f"{d.name}:*")):
-        out.append({"class": _read(i / "bInterfaceClass").lower(), "protocol": _read(i / "bInterfaceProtocol").lower(),
-                    "path": str(i)})
+        out.append({"class": _read(i / "bInterfaceClass").lower(), "subclass": _read(i / "bInterfaceSubClass").lower(),
+                    "protocol": _read(i / "bInterfaceProtocol").lower(), "name": _read(i / "interface"), "path": str(i)})
     return out
 
 
@@ -77,6 +86,8 @@ def guess(vendor: str, ifaces: List[Dict[str, str]], nets: List[Dict[str, Any]])
     hid = {i["protocol"] for i in ifaces if i["class"] == HID}
     if vendor in PEN_TABLET_VENDORS and HID in classes:
         return "peripherals/pen-tablets"
+    if _phone(ifaces):                               # before nets: a phone that shares its connection is still a phone
+        return "controllers/phones"
     if nets:
         return "communication/networking"
     if VIDEO in classes:
